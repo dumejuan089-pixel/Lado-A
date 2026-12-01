@@ -1,0 +1,16 @@
+{
+  "name": "lado-a-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LADO A: portal de noticias y Redacción para armar placas y publicar en Instagram y Facebook.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "crear-usuario": "node scripts/crear-usuario.js",
+    "generador": "node scripts/empaquetar.js public/redaccion.html ../placas/generador.html --sin-conexion"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

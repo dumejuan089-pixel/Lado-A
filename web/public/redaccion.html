@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redacción · LADO A</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fuentes.css">
+<style>
+:root{
+  --naranja:#FF9A00; --naranja-tx:#B35C00; --tinta:#141414; --bg:#F3F2EF; --panel:#FFFFFF; --campo:#FAF9F7; --linea:#E3DFD8; --suave:#77716A;
+  --ok:#1E7A46; --error:#B3261E;
+  --f:"Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tinta);font:15px/1.45 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:2px}
+.btn{appearance:none;border:0;border-radius:999px;padding:0 20px;min-height:44px;font:700 14px/1 var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  white-space:nowrap;transition:transform .12s,background .15s,box-shadow .15s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-tinta{background:var(--tinta);color:#fff}.btn-tinta:hover{background:#2C2C2C}
+.btn-naranja{background:var(--naranja);color:var(--tinta)}.btn-naranja:hover{background:#FFAB2E}
+.btn-borde{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linea)}.btn-borde:hover{box-shadow:inset 0 0 0 1px #BDB6AC}
+.btn-chico{min-height:38px;padding:0 15px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- Ingreso ---------- */
+.ingreso{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#fff;
+  background-image:repeating-linear-gradient(transparent 0 31px,#F0EDE8 31px 32px)}
+.ingreso-caja{width:min(420px,100%);background:#fff;border:1px solid var(--linea);padding:40px 34px 34px;box-shadow:0 30px 80px -40px rgba(20,20,20,.35);position:relative}
+.ingreso-caja::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--naranja)}
+.ingreso .logo-svg{height:46px;width:auto;display:block;margin:0 0 26px}
+.ingreso h1{margin:0;font:700 30px/1.1 var(--f)}
+.ingreso p{margin:10px 0 24px;color:var(--suave)}
+.campo{display:block;margin-bottom:14px}
+.campo > span{display:flex;justify-content:space-between;align-items:baseline;font:700 12.5px var(--f);margin-bottom:7px;letter-spacing:.04em}
+.campo > span em{font:400 12px var(--f);color:var(--suave);font-style:normal;letter-spacing:0}
+input[type=text],input[type=password],textarea,select{width:100%;background:var(--campo);border:1px solid var(--linea);border-radius:8px;padding:11px 12px;outline:none;transition:border-color .15s,background .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--naranja);background:#fff}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#777 50%),linear-gradient(135deg,#777 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.error{color:var(--error);font-size:13.5px;margin:4px 0 12px}
+.ingreso .btn{width:100%;margin-top:8px}
+.ayuda{font-size:12.5px;color:var(--suave);margin-top:18px}
+code{font:13px var(--f);background:#F3F0EA;padding:1px 5px;border-radius:4px}
+
+/* ---------- Barra ---------- */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.top .logo-svg{height:28px;width:auto;flex:none}
+.etiqueta-top{font:700 11px/1 var(--f);letter-spacing:.18em;color:var(--suave);padding-left:14px;border-left:1px solid var(--linea)}
+.pestanas{display:flex;gap:4px;margin-left:10px}
+.pestanas button{appearance:none;border:0;background:none;padding:10px 12px;border-radius:8px;font:700 13px var(--f);color:var(--suave);cursor:pointer}
+.pestanas button[aria-selected="true"]{background:#F3F0EA;color:var(--tinta)}
+.top-der{margin-left:auto;display:flex;align-items:center;gap:10px}
+.quien{font-size:13px;color:var(--suave)}
+.insignia{font:700 10.5px/1 var(--f);letter-spacing:.14em;padding:7px 10px;border-radius:999px;background:#FFF1DC;color:var(--naranja-tx)}
+
+/* ---------- Armado ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr) 440px;align-items:start}
+.stage{position:sticky;top:61px;height:calc(100vh - 61px);height:calc(100dvh - 61px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.vistas{display:flex;gap:4px;background:#E9E6E0;border-radius:999px;padding:4px}
+.vistas button{appearance:none;border:0;background:none;border-radius:999px;padding:7px 14px;font:700 12.5px var(--f);color:var(--suave);cursor:pointer}
+.vistas button[aria-selected="true"]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lienzo{position:relative;display:flex;justify-content:center;min-height:0;max-width:100%}
+#c{display:block;max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;background:#fff;touch-action:none;cursor:grab;
+  box-shadow:0 30px 80px -30px rgba(20,20,20,.3),0 2px 10px rgba(20,20,20,.05)}
+#c.arrastrando{cursor:grabbing}
+.soltar{position:absolute;inset:0;display:none;place-items:center;border:2px dashed var(--naranja);background:rgba(255,154,0,.08);font:700 13px var(--f);letter-spacing:.14em;color:var(--naranja-tx)}
+.lienzo.encima .soltar{display:grid}
+.meta-lienzo{font-size:12.5px;color:var(--suave)}
+/* vista tipo Instagram */
+.ig{width:min(400px,100%);max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow:auto;background:#fff;border:1px solid var(--linea);border-radius:14px;
+  font:14px/1.4 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111}
+.ig-cab{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ig-cab .tecla{width:32px;height:32px}
+.ig-cab b{font-weight:600}
+.ig img{display:block;width:100%;height:auto;background:#eee}
+.ig-acc{display:flex;gap:14px;padding:10px 12px 4px}
+.ig-acc svg{width:24px;height:24px}
+.ig-copy{padding:4px 12px 14px;white-space:pre-wrap;word-break:break-word}
+.ig-copy b{font-weight:600}
+
+.panel{background:var(--panel);border-left:1px solid var(--linea);min-height:calc(100vh - 61px);padding:6px 24px calc(40px + env(safe-area-inset-bottom))}
+.paso{padding:20px 0;border-bottom:1px solid var(--linea)}
+.paso:last-of-type{border-bottom:0}
+.paso h2{margin:0 0 14px;font:700 12px/1 var(--f);letter-spacing:.18em;display:flex;align-items:center;gap:10px}
+.paso h2 i{font-style:normal;color:var(--naranja-tx)}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rango{display:flex;align-items:center;gap:10px;margin-top:12px}
+.rango span{font:700 12.5px var(--f);min-width:42px}
+input[type=range]{flex:1;accent-color:var(--naranja);height:28px}
+.pista{margin:8px 0 0;font-size:12.5px;color:var(--suave)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#F1EFEB;border-radius:10px;padding:4px;gap:4px}
+.seg button{appearance:none;border:0;background:none;border-radius:7px;min-height:38px;padding:6px 8px;cursor:pointer;font:700 12.5px/1.1 var(--f);color:var(--suave)}
+.seg button small{display:block;font:400 11px var(--f);opacity:.85;margin-top:2px}
+.seg button[aria-checked="true"]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg + .seg,.seg + .campo,.campo + .seg{margin-top:12px}
+.plantillas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.plantillas button{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
+.plantillas canvas{width:100%;height:auto;display:block;box-shadow:0 0 0 1px var(--linea);background:#fff;transition:box-shadow .15s}
+.plantillas span{font:700 11px/1.1 var(--f);color:var(--suave)}
+.plantillas [aria-checked="true"] canvas{box-shadow:0 0 0 2px var(--naranja)}
+.plantillas [aria-checked="true"] span{color:var(--tinta)}
+[data-ver]{display:none}
+.v-noticia [data-ver~="noticia"],.v-urgente [data-ver~="urgente"],.v-cita [data-ver~="cita"],.v-dato [data-ver~="dato"],.v-texto [data-ver~="texto"]{display:block}
+.contador{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:6px}
+.contador .mal{color:var(--error);font-weight:700}
+details{margin-top:12px}
+summary{cursor:pointer;font:700 12.5px var(--f);color:var(--suave)}
+.destinos{display:grid;gap:8px}
+.destino{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--linea);border-radius:10px;cursor:pointer}
+.destino input{width:20px;height:20px;accent-color:var(--naranja);margin:0}
+.destino b{font-size:14px}
+.destino small{display:block;font-size:12px;color:var(--suave)}
+.destino .pill{margin-left:auto;font:700 10.5px var(--f);letter-spacing:.08em;padding:5px 8px;border-radius:999px;background:#E9F5EE;color:var(--ok)}
+.destino .pill.no{background:#F6EDEC;color:var(--error)}
+.destino.apagado{opacity:.6;cursor:not-allowed}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acciones .btn{flex:1}
+
+/* ---------- Publicadas ---------- */
+.lista{max-width:980px;margin:0 auto;padding:26px 20px 60px}
+.lista h1{font:700 26px/1.1 var(--f);margin:0 0 18px}
+.item{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.item img{width:96px;height:120px;object-fit:cover;background:#eee;border:1px solid var(--linea)}
+.item h3{margin:0 0 6px;font:700 17px/1.25 var(--f)}
+.item .datos{font-size:12.5px;color:var(--suave)}
+.marcas{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.marca{font:700 11px var(--f);padding:6px 9px;border-radius:999px;background:#F1EFEB;color:var(--suave);text-decoration:none}
+.marca.ok{background:#E9F5EE;color:var(--ok)}
+.marca.mal{background:#F6EDEC;color:var(--error)}
+.vacio{color:var(--suave);padding:30px 0}
+
+/* ---------- Progreso ---------- */
+dialog{border:0;border-radius:16px;padding:28px;width:min(440px,calc(100vw - 32px));box-shadow:0 40px 100px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 16px;font:700 20px var(--f)}
+.estado{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.estado:last-of-type{border-bottom:0}
+.estado .ic{width:22px;height:22px;flex:none;display:grid;place-items:center}
+.estado .txt{flex:1;min-width:0}
+.estado small{display:block;color:var(--suave);font-size:12.5px;word-break:break-word}
+.estado.ok small{color:var(--ok)}.estado.mal small{color:var(--error)}
+.giro{width:18px;height:18px;border:2px solid var(--linea);border-top-color:var(--naranja);border-radius:50%;animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--tinta);color:#fff;font:700 13.5px var(--f);
+  padding:12px 18px;border-radius:999px;transition:.25s;pointer-events:none;z-index:30;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  .stage{position:static;height:auto;padding:16px 14px 6px}
+  #c{max-height:62vh;max-height:62dvh}
+  .ig{max-height:none}
+  .panel{border-left:0;border-top:1px solid var(--linea);min-height:0}
+  .etiqueta-top,.quien{display:none}
+}
+@media (max-width:560px){
+  .top{gap:8px;padding:10px 12px}
+  .pestanas{margin-left:0}
+  .pestanas button{padding:9px 8px;font-size:12px}
+  .top .logo-svg{height:24px}
+  .plantillas{gap:5px}
+}
+</style>
+</head>
+<body class="v-noticia">
+
+<!-- ===================== Ingreso ===================== -->
+<section class="ingreso" id="ingreso" hidden>
+  <div class="ingreso-caja">
+    <div id="logo-ingreso"></div>
+    <h1>Redacción</h1>
+    <p>Ingresá para armar y publicar las notas de LADO A.</p>
+    <form id="form-ingreso" autocomplete="on">
+      <label class="campo"><span>Usuario</span><input type="text" name="usuario" autocomplete="username" required autocapitalize="none"></label>
+      <label class="campo"><span>Contraseña</span><input type="password" name="clave" autocomplete="current-password" required></label>
+      <p class="error" id="error-ingreso" hidden></p>
+      <button class="btn btn-tinta" type="submit">Entrar</button>
+    </form>
+    <p class="ayuda" id="sin-usuarios" hidden>Todavía no hay usuarios. En el servidor, creá uno con <code>npm run crear-usuario -- nombre</code> o configurá <code>REDACCION_USUARIO</code> y <code>REDACCION_CLAVE</code>.</p>
+  </div>
+</section>
+
+<!-- ===================== Panel ===================== -->
+<div id="panel" hidden>
+  <header class="top">
+    <span id="logo-top"></span>
+    <span class="etiqueta-top">REDACCIÓN</span>
+    <nav class="pestanas" role="tablist">
+      <button role="tab" aria-selected="true" data-pestana="armar">Nueva publicación</button>
+      <button role="tab" aria-selected="false" data-pestana="publicadas" id="tab-publicadas">Publicadas</button>
+    </nav>
+    <div class="top-der">
+      <span class="insignia" id="insignia" hidden>SIN CONEXIÓN</span>
+      <span class="quien" id="quien"></span>
+      <button class="btn btn-borde btn-chico" id="salir" hidden>Salir</button>
+    </div>
+  </header>
+
+  <main class="app" id="armar">
+    <section class="stage" aria-label="Vista previa">
+      <div class="vistas" role="tablist">
+        <button role="tab" aria-selected="true" data-vista="placa">Placa</button>
+        <button role="tab" aria-selected="false" data-vista="ig">Así se ve en Instagram</button>
+      </div>
+      <div class="lienzo" id="lienzo">
+        <canvas id="c" width="1080" height="1350" aria-label="Vista previa de la placa"></canvas>
+        <div class="soltar">SOLTÁ LA FOTO ACÁ</div>
+      </div>
+      <article class="ig" id="ig" hidden aria-label="Vista previa en Instagram">
+        <div class="ig-cab"><span id="ig-tecla"></span><b>ladoa</b></div>
+        <img id="ig-img" alt="">
+        <div class="ig-acc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 3 9 14M22 3l-7 19-3-8-8-3z"/></svg>
+        </div>
+        <div class="ig-copy" id="ig-copy"></div>
+      </article>
+      <div class="meta-lienzo" id="meta">1080 × 1350 · Arrastrá la foto para encuadrarla</div>
+    </section>
+
+    <aside class="panel">
+      <div class="paso">
+        <h2><i>01</i> FOTO</h2>
+        <div class="fila">
+          <button class="btn btn-borde btn-chico" id="elegir-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>Elegir foto</button>
+          <button class="btn btn-borde btn-chico" id="quitar-foto">Quitar</button>
+          <input type="file" id="archivo" accept="image/*" hidden>
+        </div>
+        <div class="rango"><span>Zoom</span><input type="range" id="zoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom de la foto"></div>
+        <div class="seg" role="radiogroup" data-clave="marco" style="margin-top:12px">
+          <button role="radio" data-valor="marco">Con marco blanco</button>
+          <button role="radio" data-valor="sangre">A sangre</button>
+        </div>
+        <p class="pista">Arrastrá la foto en la vista previa para encuadrarla. Que la línea blanca del corte no pase por una cara.</p>
+        <label class="campo" style="margin-top:12px"><span>Crédito de la foto <em>opcional</em></span><input type="text" data-clave="credito" placeholder="Foto: Gentileza"></label>
+      </div>
+
+      <div class="paso">
+        <h2><i>02</i> PLANTILLA Y FORMATO</h2>
+        <div class="plantillas" role="radiogroup" id="plantillas"></div>
+        <div class="seg" role="radiogroup" data-clave="fmt">
+          <button role="radio" data-valor="4:5">Feed<small>4:5</small></button>
+          <button role="radio" data-valor="1:1">Cuadrado<small>1:1</small></button>
+          <button role="radio" data-valor="9:16">Historia<small>9:16</small></button>
+        </div>
+      </div>
+
+      <div class="paso">
+        <h2><i>03</i> LA NOTA</h2>
+        <div class="dos">
+          <label class="campo"><span>Sección</span><select data-clave="seccion" id="sel-seccion"></select></label>
+          <label class="campo"><span>Ciudad</span><select data-clave="ciudad" id="sel-ciudad"></select></label>
+        </div>
+        <div data-ver="urgente"><div class="dos">
+          <label class="campo"><span>Etiqueta</span><input type="text" data-clave="etiqueta" maxlength="22"></label>
+          <label class="campo"><span>Hora</span><input type="text" data-clave="hora" maxlength="8"></label>
+        </div></div>
+        <label class="campo" data-ver="noticia urgente"><span>Título</span><textarea data-clave="titulo" rows="3"></textarea></label>
+        <div data-ver="cita">
+          <label class="campo"><span>Cita textual</span><textarea data-clave="cita" rows="3"></textarea></label>
+          <div class="dos"><label class="campo"><span>Quién lo dijo</span><input type="text" data-clave="autor"></label><label class="campo"><span>Cargo</span><input type="text" data-clave="cargo"></label></div>
+        </div>
+        <div data-ver="dato">
+          <label class="campo"><span>Número</span><input type="text" data-clave="numero" maxlength="10"></label>
+          <label class="campo"><span>Qué significa</span><textarea data-clave="dato" rows="2"></textarea></label>
+          <label class="campo"><span>Fuente</span><input type="text" data-clave="fuente"></label>
+        </div>
+        <div data-ver="texto">
+          <label class="campo"><span>Título de la placa</span><input type="text" data-clave="textoTitulo"></label>
+          <label class="campo"><span>Texto <em>un guion al inicio = viñeta</em></span><textarea data-clave="textoCuerpo" rows="5"></textarea></label>
+          <label class="campo"><span>Número de placa <em>opcional</em></span><input type="text" data-clave="pagina" maxlength="7" placeholder="2/5"></label>
+        </div>
+        <label class="campo" data-ver="noticia urgente"><span>Bajada <em>opcional</em></span><textarea data-clave="bajada" rows="2" placeholder="Un resumen corto con el dato más importante"></textarea></label>
+        <div class="fila" style="justify-content:space-between">
+          <label class="fila" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="conFecha" style="width:18px;height:18px;accent-color:var(--naranja)"> Mostrar fecha</label>
+          <label class="fila" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="deslizar" style="width:18px;height:18px;accent-color:var(--naranja)"> Carrusel: “Deslizá”</label>
+        </div>
+      </div>
+
+      <div class="paso" data-solo-servidor>
+        <h2><i>04</i> COPY</h2>
+        <label class="campo"><span>Texto de la publicación <button class="btn btn-borde btn-chico" type="button" id="armar-copy" style="min-height:30px;padding:0 12px">Armar automático</button></span>
+          <textarea data-clave="copy" id="copy" rows="7" placeholder="Escribí el texto que acompaña la placa en Instagram y Facebook"></textarea></label>
+        <div class="contador"><span id="cuenta-copy">0 / 2200</span><span id="cuenta-hash">0 / 30 hashtags</span></div>
+        <details><summary>Texto completo para la web (opcional)</summary>
+          <label class="campo" style="margin-top:10px"><span>Cuerpo de la nota</span><textarea data-clave="cuerpo" rows="8" placeholder="Si lo dejás vacío, en la web se muestra el copy"></textarea></label>
+        </details>
+      </div>
+
+      <div class="paso" data-solo-servidor>
+        <h2><i>05</i> PUBLICAR EN</h2>
+        <div class="destinos">
+          <label class="destino" id="d-instagram"><input type="checkbox" data-destino="instagram"><span><b>Instagram</b><small id="d-ig-txt">Feed</small></span><span class="pill">CONECTADO</span></label>
+          <label class="destino" id="d-facebook"><input type="checkbox" data-destino="facebook"><span><b>Facebook</b><small>Página</small></span><span class="pill">CONECTADO</span></label>
+          <label class="destino" id="d-web"><input type="checkbox" data-destino="web" checked><span><b>Web de LADO A</b><small>Portada y sección</small></span><span class="pill">LISTO</span></label>
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button class="btn btn-borde" id="descargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar placa</button>
+        <button class="btn btn-tinta" id="publicar" data-solo-servidor><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 9 14M22 3l-7 19-3-8-8-3z"/></svg>Publicar</button>
+      </div>
+      <p class="pista" id="pista-sin-conexion" hidden>Estás usando el generador sin conexión: podés armar y descargar placas. Para publicar en Instagram, Facebook y la web, entrá a la Redacción del sitio.</p>
+    </aside>
+  </main>
+
+  <section class="lista" id="publicadas" hidden>
+    <h1>Publicadas</h1>
+    <div id="lista-publicadas"></div>
+  </section>
+</div>
+
+<dialog id="progreso">
+  <h2 id="progreso-titulo">Publicando…</h2>
+  <div id="progreso-lista"></div>
+  <div class="acciones"><button class="btn btn-tinta" id="cerrar-progreso" hidden>Listo</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/marca.js"></script>
+<script src="assets/placas.js"></script>
+<script>
+'use strict';
+/* =========================================================================
+   LADO A · Redacción
+   Armar la placa, escribir el copy y publicar en Instagram, Facebook y la web.
+   Sin servidor (archivo suelto) funciona como generador: arma y descarga.
+   ========================================================================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const M = window.LADOA_MARCA;
+const FOTO_EJEMPLO = 'assets/foto-ejemplo.jpg';
+const GUARDADO = 'ladoa-redaccion-v1';
+const EJEMPLO = {
+  tpl:'noticia', fmt:'4:5', marco:'marco', seccion:'Policiales', ciudad:'Río Grande',
+  titulo:'Una camioneta terminó adentro de un comercio', bajada:'',
+  etiqueta:'Último momento', hora:'', cita:'Acá va la frase textual, entre comillas y sin editorializar', autor:'Nombre Apellido', cargo:'Cargo o rol',
+  numero:'73%', dato:'Acá va qué mide el número y por qué importa', fuente:'Fuente del dato',
+  textoTitulo:'Lo que se sabe', textoCuerpo:'- Primer dato clave, contado en una frase corta.\n- Segundo dato: lo más importante.\n- Tercer dato o contexto que ayude a entender qué pasó.',
+  pagina:'2/5', credito:'', conFecha:true, deslizar:false, copy:'', cuerpo:''
+};
+let S = Object.assign({}, EJEMPLO);
+let foto = null, fotoArchivo = null;
+const vista = { zoom:1, fx:0, fy:0 };
+let pan = null, servidor = false, redes = {}, primeraVez = true;
+try { const g = JSON.parse(localStorage.getItem(GUARDADO) || 'null'); if (g) { S = Object.assign({}, EJEMPLO, g); primeraVez = false; } } catch (e) {}
+const ahora = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+if (!S.hora) S.hora = ahora();
+S.fecha = Placas.hoy();
+function guardar() { try { const c = Object.assign({}, S); delete c.fecha; localStorage.setItem(GUARDADO, JSON.stringify(c)); } catch (e) {} }
+
+/* ---------------- servidor ---------------- */
+async function api(ruta, opts = {}) {
+  const r = await fetch(ruta, Object.assign({ credentials:'same-origin', headers:{ 'Content-Type':'application/json', 'X-LadoA':'1' } }, opts));
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const e = new Error(j.error || 'Error ' + r.status); e.status = r.status; throw e; }
+  return j;
+}
+async function revisarServidor() {
+  if (document.documentElement.dataset.sinConexion === '1' || location.protocol === 'file:') return null;
+  try { return await api('/api/estado'); } catch (e) { return null; }
+}
+
+/* ---------------- placa ---------------- */
+const cv = $('#c'), ctx = cv.getContext('2d');
+let raf = 0, miniT = 0, igT = 0;
+function dibujar() {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    const H = Placas.alto(S.fmt); if (cv.height !== H) cv.height = H;
+    pan = null;
+    Placas.render(ctx, { tpl:S.tpl, fmt:S.fmt, S, foto, vista, alRegistrar:r => { pan = r; } });
+    const sinFoto = S.tpl === 'dato' || S.tpl === 'texto';
+    $('#meta').textContent = `1080 × ${H} · ` + (sinFoto ? 'Esta plantilla no usa foto' : foto ? 'Arrastrá la foto para encuadrarla' : 'Elegí una foto');
+    clearTimeout(miniT); miniT = setTimeout(miniaturas, 160);
+    clearTimeout(igT); igT = setTimeout(vistaInstagram, 220);
+  });
+}
+function miniaturas() {
+  const H = Placas.alto(S.fmt);
+  $$('#plantillas canvas').forEach(c => {
+    const w = 216, h = Math.round(w * H / 1080); if (c.height !== h) c.height = h;
+    Placas.render(c.getContext('2d'), { tpl:c.dataset.tpl, fmt:S.fmt, S, foto, vista, escala:w / 1080 });
+  });
+}
+function vistaInstagram() {
+  if ($('#ig').hidden) return;
+  $('#ig-img').src = cv.toDataURL('image/jpeg', .8);
+  const copy = (S.copy || '').trim();
+  $('#ig-copy').innerHTML = copy ? '<b>ladoa</b> ' + copy.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c])).replace(/(#[\p{L}\p{N}_]+)/gu, '<span style="color:#00376b">$1</span>') : '<span style="color:#999">El copy aparece acá.</span>';
+}
+
+/* ---------------- formulario ---------------- */
+const NOMBRES = { noticia:'Noticia', urgente:'Último momento', cita:'Cita', dato:'Dato', texto:'Texto' };
+$('#plantillas').innerHTML = Placas.PLANTILLAS.map(t => `<button role="radio" data-tpl="${t}"><canvas data-tpl="${t}" width="216" height="270"></canvas><span>${NOMBRES[t]}</span></button>`).join('');
+$('#sel-seccion').innerHTML = Placas.SECCIONES.map(s => `<option>${s}</option>`).join('');
+$('#sel-ciudad').innerHTML = '<option value="">Toda la provincia</option>' + Placas.CIUDADES.map(c => `<option>${c}</option>`).join('');
+function sincronizar() {
+  document.body.className = 'v-' + S.tpl;
+  $$('#plantillas button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.tpl === S.tpl)));
+  $$('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.valor === S[g.dataset.clave]))));
+  $$('[data-clave]').forEach(el => {
+    if (el.classList.contains('seg')) return;
+    const k = el.dataset.clave;
+    if (el.type === 'checkbox') el.checked = !!S[k];
+    else if (document.activeElement !== el) el.value = S[k] ?? '';
+  });
+  $('#zoom').value = vista.zoom;
+  $('#d-ig-txt').textContent = S.fmt === '9:16' ? 'Historia' : 'Feed';
+  contarCopy();
+}
+function cambiar(k, v) { S[k] = v; guardar(); dibujar(); if (k === 'copy') contarCopy(); }
+$('#plantillas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.tpl = b.dataset.tpl; guardar(); sincronizar(); dibujar(); });
+$$('.seg').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[g.dataset.clave] = b.dataset.valor; guardar(); sincronizar(); dibujar(); }));
+$$('[data-clave]').forEach(el => {
+  if (el.classList.contains('seg')) return;
+  el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => cambiar(el.dataset.clave, el.type === 'checkbox' ? el.checked : el.value));
+});
+function contarCopy() {
+  const t = S.copy || '', n = t.length, h = (t.match(/#[\p{L}\p{N}_]+/gu) || []).length;
+  $('#cuenta-copy').textContent = `${n} / 2200`; $('#cuenta-copy').className = n > 2200 ? 'mal' : '';
+  $('#cuenta-hash').textContent = `${h} / 30 hashtags`; $('#cuenta-hash').className = h > 30 ? 'mal' : '';
+}
+const hashtag = t => '#' + String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '');
+function tituloNota() {
+  if (S.tpl === 'cita') return `“${(S.cita || '').trim()}”${S.autor ? ', dijo ' + S.autor.trim() : ''}`;
+  if (S.tpl === 'dato') return `${(S.numero || '').trim()} ${(S.dato || '').trim()}`.trim();
+  if (S.tpl === 'texto') return (S.textoTitulo || '').trim();
+  return (S.titulo || '').trim();
+}
+$('#armar-copy').addEventListener('click', () => {
+  const partes = [tituloNota()];
+  if ((S.bajada || '').trim() && (S.tpl === 'noticia' || S.tpl === 'urgente')) partes.push(S.bajada.trim());
+  if (S.ciudad) partes.push(`📍 ${S.ciudad}, Tierra del Fuego`);
+  partes.push(['#LadoA', '#TierraDelFuego', S.ciudad ? hashtag(S.ciudad) : '', hashtag(S.seccion)].filter(Boolean).join(' '));
+  cambiar('copy', partes.filter(Boolean).join('\n\n')); sincronizar();
+});
+
+/* ---------------- foto ---------------- */
+function cargarFoto(src, archivo) {
+  const img = new Image();
+  img.onload = () => { foto = img; fotoArchivo = archivo || null; vista.zoom = 1; vista.fx = 0; vista.fy = 0; sincronizar(); dibujar(); if (archivo) aviso('Foto cargada. Arrastrala para encuadrar.'); };
+  img.onerror = () => aviso('No se pudo abrir esa imagen.');
+  img.src = src;
+}
+function cargarArchivo(f) { if (f && /^image\//.test(f.type)) cargarFoto(URL.createObjectURL(f), f); }
+$('#elegir-foto').addEventListener('click', () => $('#archivo').click());
+$('#archivo').addEventListener('change', e => { cargarArchivo(e.target.files[0]); e.target.value = ''; });
+$('#quitar-foto').addEventListener('click', () => { foto = null; fotoArchivo = null; dibujar(); });
+$('#zoom').addEventListener('input', e => { vista.zoom = +e.target.value; dibujar(); });
+const lienzo = $('#lienzo');
+['dragenter', 'dragover'].forEach(t => lienzo.addEventListener(t, e => { e.preventDefault(); lienzo.classList.add('encima'); }));
+['dragleave', 'drop'].forEach(t => lienzo.addEventListener(t, e => { e.preventDefault(); lienzo.classList.remove('encima'); }));
+lienzo.addEventListener('drop', e => cargarArchivo(e.dataTransfer.files[0]));
+window.addEventListener('paste', e => { const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/')); if (it) cargarArchivo(it.getAsFile()); });
+const dedos = new Map(); let pellizco = null;
+cv.addEventListener('pointerdown', e => {
+  if (!foto || S.tpl === 'dato' || S.tpl === 'texto') return;
+  cv.setPointerCapture(e.pointerId); dedos.set(e.pointerId, { x:e.clientX, y:e.clientY }); cv.classList.add('arrastrando');
+  if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d:Math.hypot(a.x - b.x, a.y - b.y), z:vista.zoom }; }
+});
+cv.addEventListener('pointermove', e => {
+  if (!dedos.has(e.pointerId)) return;
+  const p = dedos.get(e.pointerId), k = 1080 / cv.getBoundingClientRect().width, dx = (e.clientX - p.x) * k, dy = (e.clientY - p.y) * k;
+  p.x = e.clientX; p.y = e.clientY;
+  if (dedos.size === 2 && pellizco) { const [a, b] = [...dedos.values()]; vista.zoom = Math.min(3, Math.max(1, pellizco.z * Math.hypot(a.x - b.x, a.y - b.y) / pellizco.d)); $('#zoom').value = vista.zoom; }
+  else if (dedos.size === 1 && pan) { if (pan.mx > .5) vista.fx = Math.min(1, Math.max(-1, vista.fx + dx / pan.mx)); if (pan.my > .5) vista.fy = Math.min(1, Math.max(-1, vista.fy + dy / pan.my)); }
+  dibujar();
+});
+const soltarDedo = e => { dedos.delete(e.pointerId); if (dedos.size < 2) pellizco = null; if (!dedos.size) cv.classList.remove('arrastrando'); };
+cv.addEventListener('pointerup', soltarDedo); cv.addEventListener('pointercancel', soltarDedo);
+
+/* ---------------- vistas ---------------- */
+$$('.vistas button').forEach(b => b.addEventListener('click', () => {
+  $$('.vistas button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  const ig = b.dataset.vista === 'ig';
+  $('#ig').hidden = !ig; $('#lienzo').hidden = ig;
+  if (ig) vistaInstagram();
+}));
+
+/* ---------------- exportar ---------------- */
+function placaFinal(tipo, calidad) {
+  cancelAnimationFrame(raf);
+  const H = Placas.alto(S.fmt); if (cv.height !== H) cv.height = H;
+  Placas.render(ctx, { tpl:S.tpl, fmt:S.fmt, S, foto, vista, alRegistrar:r => { pan = r; } });
+  return cv.toDataURL(tipo, calidad);
+}
+function fotoParaWeb() {                         // la foto original, achicada a 1600 px de ancho, para la nota de la web
+  if (!foto || S.tpl === 'dato' || S.tpl === 'texto') return null;
+  const w = Math.min(1600, foto.naturalWidth), h = Math.round(foto.naturalHeight * w / foto.naturalWidth);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(foto, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', .86);
+}
+function nombreArchivo() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `ladoa-${S.tpl}-${S.fmt.replace(':', 'x')}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.png`;
+}
+$('#descargar').addEventListener('click', () => {
+  placaFinal('image/png');
+  cv.toBlob(b => {
+    if (!b) return aviso('No se pudo generar la imagen.');
+    const a = document.createElement('a'), url = URL.createObjectURL(b), n = nombreArchivo();
+    a.href = url; a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    aviso('Descargada: ' + n);
+  }, 'image/png');
+});
+
+/* ---------------- publicar ---------------- */
+const ICONOS = {
+  ok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1E7A46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
+  mal:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#B3261E" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  giro:'<span class="giro"></span>'
+};
+function filaEstado(nombre, estado, detalle) {
+  return `<div class="estado ${estado}"><span class="ic">${ICONOS[estado] || ICONOS.giro}</span><span class="txt"><b>${nombre}</b><small>${detalle || ''}</small></span></div>`;
+}
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+$('#publicar').addEventListener('click', async () => {
+  const destinos = {}; $$('[data-destino]').forEach(i => { destinos[i.dataset.destino] = i.checked && !i.disabled; });
+  const titulo = tituloNota();
+  if (!titulo) return aviso('Falta el título.');
+  if (!destinos.web && !destinos.instagram && !destinos.facebook) return aviso('Elegí dónde publicar.');
+  if ((destinos.instagram || destinos.facebook) && !(S.copy || '').trim() && !confirm('La publicación no tiene copy. ¿Publicar igual?')) return;
+  const nombres = { instagram:'Instagram', facebook:'Facebook', web:'Web de LADO A' };
+  const dlg = $('#progreso');
+  $('#progreso-titulo').textContent = 'Publicando…'; $('#cerrar-progreso').hidden = true;
+  $('#progreso-lista').innerHTML = Object.keys(nombres).filter(k => destinos[k]).map(k => filaEstado(nombres[k], 'giro', 'Enviando…')).join('');
+  dlg.showModal();
+  try {
+    const r = await api('/api/publicar', { method:'POST', body:JSON.stringify({
+      placa:placaFinal('image/jpeg', .92), foto:fotoParaWeb(), titulo, bajada:(S.tpl === 'noticia' || S.tpl === 'urgente') ? S.bajada : '',
+      seccion:S.seccion, ciudad:S.ciudad, copy:S.copy, cuerpo:S.cuerpo, plantilla:S.tpl, formato:S.fmt, destinos }) });
+    const n = r.nota, filas = [];
+    if (destinos.instagram) filas.push(n.instagram && !n.instagram.error ? filaEstado('Instagram', 'ok', n.instagram.url ? `<a href="${esc(n.instagram.url)}" target="_blank" rel="noopener">Ver publicación</a>` : 'Publicada') : filaEstado('Instagram', 'mal', esc(n.instagram && n.instagram.error)));
+    if (destinos.facebook) filas.push(n.facebook && !n.facebook.error ? filaEstado('Facebook', 'ok', `<a href="${esc(n.facebook.url)}" target="_blank" rel="noopener">Ver publicación</a>`) : filaEstado('Facebook', 'mal', esc(n.facebook && n.facebook.error)));
+    if (destinos.web) filas.push(filaEstado('Web de LADO A', 'ok', `<a href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Ver nota</a>`));
+    $('#progreso-lista').innerHTML = filas.join('');
+    $('#progreso-titulo').textContent = filas.some(f => f.includes('estado mal')) ? 'Publicado con errores' : '¡Publicado!';
+  } catch (e) {
+    if (e.status === 401) { dlg.close(); mostrarIngreso(); return aviso('La sesión venció. Volvé a entrar.'); }
+    $('#progreso-lista').innerHTML = filaEstado('No se pudo publicar', 'mal', esc(e.message));
+    $('#progreso-titulo').textContent = 'Algo salió mal';
+  }
+  $('#cerrar-progreso').hidden = false;
+});
+$('#cerrar-progreso').addEventListener('click', () => $('#progreso').close());
+
+/* ---------------- publicadas ---------------- */
+async function cargarPublicadas() {
+  const cont = $('#lista-publicadas');
+  cont.innerHTML = '<p class="vacio">Cargando…</p>';
+  try {
+    const lista = await api('/api/publicaciones');
+    if (!lista.length) { cont.innerHTML = '<p class="vacio">Todavía no hay publicaciones.</p>'; return; }
+    cont.innerHTML = lista.map(n => {
+      const red = (nom, x) => !x ? '' : x.error ? `<span class="marca mal" title="${esc(x.error)}">${nom} ✕</span>` : `<a class="marca ok" href="${esc(x.url || '#')}" target="_blank" rel="noopener">${nom} ✓</a>`;
+      const f = new Date(n.creada).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' });
+      return `<div class="item"><img src="${esc(n.placa)}" alt="" loading="lazy"><div><h3>${esc(n.titulo)}</h3>
+        <div class="datos">${esc([n.seccion, n.ciudad, f, n.autor].filter(Boolean).join(' · '))}</div>
+        <div class="marcas">${n.web ? `<a class="marca ok" href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Web ✓</a>` : '<span class="marca">Fuera de la web</span>'}${red('Instagram', n.instagram)}${red('Facebook', n.facebook)}
+        ${n.web ? `<button class="marca" data-ocultar="${esc(n.id)}" style="border:0;cursor:pointer">Sacar de la web</button>` : ''}</div></div></div>`;
+    }).join('');
+  } catch (e) { cont.innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+}
+$('#lista-publicadas').addEventListener('click', async e => {
+  const b = e.target.closest('[data-ocultar]'); if (!b) return;
+  if (!confirm('¿Sacar esta nota de la web? En Instagram y Facebook queda publicada.')) return;
+  try { await api(`/api/notas/${encodeURIComponent(b.dataset.ocultar)}/ocultar`, { method:'POST', body:'{}' }); cargarPublicadas(); } catch (er) { aviso(er.message); }
+});
+$$('.pestanas button').forEach(b => b.addEventListener('click', () => {
+  $$('.pestanas button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  const pub = b.dataset.pestana === 'publicadas';
+  $('#armar').hidden = pub; $('#publicadas').hidden = !pub;
+  if (pub) cargarPublicadas();
+}));
+
+/* ---------------- ingreso ---------------- */
+function mostrarIngreso() { $('#panel').hidden = true; $('#ingreso').hidden = false; setTimeout(() => $('#form-ingreso [name=usuario]').focus(), 50); }
+function mostrarPanel(usuario) {
+  $('#ingreso').hidden = true; $('#panel').hidden = false;
+  $('#quien').textContent = usuario ? usuario : ''; $('#salir').hidden = !usuario;
+  sincronizar(); dibujar();
+}
+$('#form-ingreso').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), err = $('#error-ingreso'); err.hidden = true;
+  try {
+    const r = await api('/api/login', { method:'POST', body:JSON.stringify({ usuario:f.get('usuario'), clave:f.get('clave') }) });
+    e.target.reset();
+    const est = await revisarServidor(); if (est) aplicarRedes(est.redes);
+    mostrarPanel(r.usuario);
+  } catch (er) { err.textContent = er.message; err.hidden = false; }
+});
+$('#salir').addEventListener('click', async () => { try { await api('/api/logout', { method:'POST', body:'{}' }); } catch (e) {} mostrarIngreso(); });
+function aplicarRedes(r) {
+  redes = r || {};
+  [['instagram', 'd-instagram'], ['facebook', 'd-facebook']].forEach(([k, id]) => {
+    const ok = !!redes[k] && !!redes.urlAccesible, el = $('#' + id), inp = el.querySelector('input'), pill = el.querySelector('.pill');
+    inp.disabled = !ok; if (!ok) inp.checked = false; el.classList.toggle('apagado', !ok);
+    pill.textContent = ok ? 'CONECTADO' : 'SIN CONECTAR'; pill.classList.toggle('no', !ok);
+    el.title = ok ? '' : (redes[k] ? 'Falta que PUBLIC_URL sea pública y con https' : 'Falta conectar la cuenta (ver README)');
+  });
+}
+
+let avisoT = 0;
+function aviso(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(avisoT); avisoT = setTimeout(() => t.classList.remove('on'), 2800); }
+
+/* ---------------- arranque ---------------- */
+$('#logo-ingreso').innerHTML = M.logo({ color:'#141414' });
+$('#logo-top').innerHTML = M.logo({ color:'#141414' });
+$('#ig-tecla').innerHTML = M.tecla();
+Placas.listo().then(async () => {
+  const est = await revisarServidor();
+  servidor = !!(est && est.servidor);
+  if (!servidor) {                               // generador sin conexión
+    $$('[data-solo-servidor]').forEach(el => el.hidden = true);
+    $('#insignia').hidden = false; $('#pista-sin-conexion').hidden = false; $('#tab-publicadas').hidden = true;
+    $('#descargar').classList.replace('btn-borde', 'btn-tinta');
+    document.title = 'Generador de placas · LADO A';
+    $('.etiqueta-top').textContent = 'GENERADOR DE PLACAS';
+    mostrarPanel('');
+  } else {
+    aplicarRedes(est.redes);
+    $('#sin-usuarios').hidden = est.hayUsuarios;
+    if (est.usuario) mostrarPanel(est.usuario); else mostrarIngreso();
+  }
+  if (primeraVez || !servidor) cargarFoto(FOTO_EJEMPLO);
+  document.documentElement.dataset.listo = '1';
+});
+</script>
+</body>
+</html>
