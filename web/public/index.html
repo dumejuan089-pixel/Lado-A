@@ -809,9 +809,7 @@ function renderB() {
 }
 
 /* ============================ Lado A / Lado B ============================ */
-const MENU_A = [...CIUDADES.map(c => [c.nombre, '#' + c.id]), ['|'], ['Provinciales', '#provinciales'], ['Nacional', '#nacional']];
-/* En el pie van todas las secciones */
-const PIE_SECCIONES = [...CIUDADES.map(c => [c.nombre, '#' + c.id]), ['Últimas', '#ultimas-noticias'], ['Provinciales', '#provinciales'], ['Nacional', '#nacional'], ...SECTORES.map(s => [s, '#' + sinTilde(s)])];
+const MENU_A = [...CIUDADES.map(c => [c.nombre, '#' + c.id]), ['|'], ['Provinciales', '#provinciales'], ['Nacional', '#nacional']];   // el pie repite este menú
 const MENU_B = [['Historias', '#b-hero'], ['Opinión', '#opinion'], ['Agenda', '#agenda']];
 let lado = 'A';
 function pintarMenu() {
@@ -1007,7 +1005,7 @@ function aviso(m) { const t = $('#toast'); t.textContent = m; t.classList.add('o
   [['#lnk-ig', 'instagram'], ['#btn-ig', 'instagram'], ['#pie-ig', 'instagram'], ['#lnk-fb', 'facebook'], ['#pie-fb', 'facebook'], ['#btn-wa', 'whatsapp'], ['#pie-wa', 'whatsapp']].forEach(([s, k]) => {
     const a = $(s); a.href = CONFIG[k]; if (/^https?:/.test(CONFIG[k])) { a.target = '_blank'; a.rel = 'noopener'; }
   });
-  $('#pie-secciones').innerHTML = PIE_SECCIONES.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('');
+  $('#pie-secciones').innerHTML = MENU_A.filter(([t]) => t !== '|').map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('');
   pintarMenu();
   mercados(); setInterval(mercados, 60 * 1000);
   clima(); setInterval(clima, 10 * 60 * 1000);
