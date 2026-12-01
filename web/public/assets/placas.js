@@ -310,7 +310,7 @@
     ctx.fillStyle = C.blanco; ctx.fillRect(0, 0, W, H);
     M.dibujarLogo(ctx, m, yTop, d, C.tinta);
     var pg = (S.pagina || '').trim();
-    if (pg) rotulo(ctx, pg, W - m, yTop + d / 2 + CAP * 20 / 2, 20, C.gris, 700, 'right');
+    if (pg) rotulo(ctx, pg, W - m, yTop + d / 2 + CAP * 26 / 2, 26, C.gris, 700, 'right');
     ctx.fillStyle = C.linea; ctx.fillRect(m, yTop + d + 26, maxW, 2);
     var fil = pie(ctx, W, H, f, S, { sinLogo:true }), txt = (S.textoSimple || '').trim();
     if (o.foto) {

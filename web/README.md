@@ -4,8 +4,8 @@ Portal de noticias de LADO A y la **Redacción**: un panel con usuario y contras
 
 | Dirección | Qué es |
 |---|---|
-| `/` | Portada: dólar y riesgo país en vivo, Lado A / Lado B, teletipo de último momento, clima de las tres ciudades, Provinciales, Política y Economía Nacional, secciones y columnas de Río Grande, Ushuaia y Tolhuin. |
-| `/redaccion` | Ingreso y panel para publicar. |
+| `/` | Portada: dólar y riesgo país en vivo, Lado A / Lado B, teletipo de último momento, columnas de Río Grande, Ushuaia y Tolhuin, las últimas noticias, el canal de WhatsApp y todas las noticias (por secciones o mezcladas). |
+| `/redaccion` | Ingreso y panel para publicar. **No tiene ningún link en la web** (ver punto 2). |
 | `/nota/<id>` | Cada nota, con la vista previa lista para compartir en WhatsApp, Facebook y X. |
 
 ## 1. Probarlo en una computadora
@@ -21,7 +21,17 @@ npm start
 
 Abrí `http://localhost:3000` (portada) y `http://localhost:3000/redaccion` (Redacción).
 
-## 2. Usuarios de la Redacción
+## 2. Entrar a la Redacción
+
+La portada no tiene ningún botón ni link a la Redacción: los lectores no la ven. Para entrar:
+
+- **En la computadora:** escribí la dirección (`tu-sitio.com.ar/redaccion`) y guardala en favoritos.
+- **En el celular:** abrí la dirección y elegí **«Agregar a pantalla de inicio»**. Queda un ícono con la tecla de LADO A que abre la Redacción como una app.
+- **Para que nadie la adivine**, cambiá la dirección en `.env`. Por ejemplo, con `REDACCION_RUTA=sala-de-maquinas` se entra por `tu-sitio.com.ar/sala-de-maquinas` y `/redaccion` deja de existir.
+
+La Redacción le pide a Google que no la muestre en las búsquedas, y sin usuario y contraseña no se puede publicar nada.
+
+## 3. Usuarios de la Redacción
 
 - **Rápido:** en `.env` completá `REDACCION_USUARIO` y `REDACCION_CLAVE`.
 - **Recomendado:** un usuario por persona, con la contraseña guardada cifrada:
@@ -32,7 +42,7 @@ Abrí `http://localhost:3000` (portada) y `http://localhost:3000/redaccion` (Red
 
 Las sesiones duran 12 horas. Después de 8 intentos fallidos, el ingreso se bloquea 15 minutos.
 
-## 3. Ponerlo en internet
+## 4. Ponerlo en internet
 
 Sirve cualquier servicio que corra Node.js: Render, Railway, Fly.io o un servidor propio. Para que todo funcione:
 
@@ -41,7 +51,7 @@ Sirve cualquier servicio que corra Node.js: Render, Railway, Fly.io o un servido
 3. **`SESSION_SECRET`** con una frase larga y secreta.
 4. Comando de inicio: `npm start`.
 
-## 4. Conectar Instagram y Facebook
+## 5. Conectar Instagram y Facebook
 
 La publicación usa la API Graph de Meta (versión `v26.0`, configurable en `META_GRAPH_VERSION`).
 
@@ -65,10 +75,11 @@ Al entrar a la Redacción, Instagram y Facebook figuran como **CONECTADO**.
 
 - Si usás la app solo con tus propias cuentas (sos administrador de la app y de la página), en general alcanza con el modo desarrollo. Si Meta pide una revisión de la app, seguí sus pasos.
 - Las placas en formato Historia (9:16) se publican en las historias de Instagram. Las de 4:5 y 1:1, en el feed.
-- Meta pone un límite diario de publicaciones por API.
-- Documentación oficial: [Publicación de contenido en Instagram](https://developers.facebook.com/docs/instagram-platform/content-publishing) · [Fotos de páginas](https://developers.facebook.com/docs/graph-api/reference/page/photos).
+- **Carruseles:** con 2 a 10 páginas, Instagram recibe un carrusel y Facebook una sola publicación con todas las fotos. En formato Historia, cada página sale como una historia aparte, en orden.
+- Meta pone un límite diario de publicaciones por API. Un carrusel cuenta como una sola publicación.
+- Documentación oficial: [Publicación de contenido en Instagram](https://developers.facebook.com/docs/instagram-platform/content-publishing) · [Fotos de páginas](https://developers.facebook.com/docs/graph-api/reference/page/photos) · [Publicaciones de páginas](https://developers.facebook.com/docs/graph-api/reference/page/feed).
 
-## 5. Datos en vivo
+## 6. Datos en vivo
 
 | Dato | Fuente | Se actualiza |
 |---|---|---|
@@ -78,15 +89,24 @@ Al entrar a la Redacción, Instagram y Facebook figuran como **CONECTADO**.
 
 El servidor guarda los datos en caché, para no pegarle a las fuentes en cada visita, y calcula la variación del día comparando con el último valor del día anterior. Si una fuente se cae, la barra sigue mostrando el último dato con la hora. Si abrís la portada sin el servidor, la página consulta las fuentes directamente.
 
-## 6. Notas de ejemplo
+## 7. Notas de ejemplo
 
 Mientras no haya ninguna nota publicada, la portada muestra notas de ejemplo con un aviso arriba. **Cuando publicás la primera nota desde la Redacción, desaparecen solas.** Se configura en `public/index.html`, en `CONFIG.ejemplos`, con tres valores: `'auto'`, `'nunca'` o `'siempre'`.
 
 En `CONFIG` también van los links de Instagram, Facebook y el canal de WhatsApp.
 
-## 7. Generador sin conexión
+## 8. Noticias por secciones o mezcladas
 
-`../placas/generador.html` es la misma Redacción empaquetada en un solo archivo: arma y descarga placas sin internet y sin iniciar sesión. Si cambiás el diseño, se vuelve a armar con:
+Abajo de las ciudades, las últimas noticias y el canal de WhatsApp, la portada muestra **todas las noticias** de dos maneras. Cada lector elige con los botones **Por secciones** / **Mezcladas**, y la página recuerda su elección:
+
+- **Por secciones:** Provinciales, Política y Economía Nacional, Deportes, Cultura, Policiales y Sociedad.
+- **Mezcladas:** sin secciones y al azar, como recortes pegados sobre la mesa. Cada visita trae otra mezcla; «Mezclar de nuevo» arma otra.
+
+Lo que ve alguien que entra por primera vez se configura en `public/index.html`, en `CONFIG.orden`: `'secciones'` o `'azar'`.
+
+## 9. Generador sin conexión
+
+`../placas/generador.html` es la misma Redacción empaquetada en un solo archivo: arma y descarga placas y carruseles sin internet y sin iniciar sesión. En el celular, el botón de descargar abre el menú de compartir, para guardar las placas en la galería o mandarlas directo a Instagram. Si cambiás el diseño, se vuelve a armar con:
 
 ```bash
 npm run generador

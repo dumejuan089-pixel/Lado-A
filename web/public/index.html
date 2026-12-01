@@ -71,9 +71,6 @@ button{font:inherit;color:inherit}
 .icono{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--tinta);text-decoration:none}
 .icono:hover{background:var(--papel)}
 .icono svg{width:18px;height:18px}
-.ingresar{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:9px 13px;border:1px solid var(--linea);border-radius:999px}
-.ingresar:hover{border-color:var(--tinta)}
-.ingresar svg{width:15px;height:15px}
 
 .mast{border-bottom:1px solid var(--linea)}
 .mast-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding-top:28px;padding-bottom:24px}
@@ -131,28 +128,22 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.cara.gira-sale,.cara.gira-entra{animation:none}.vivo i,.tt-label i,.lema .cursor,.tt .cursor{animation:none}.mer-pista.mover .mer-mov{animation-duration:0s}}
 
 /* ============================ Portada ============================ */
-.portada{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;padding-top:34px;padding-bottom:10px}
-.lead{padding-right:40px}
-.lead > a{display:block;text-decoration:none}
-.lead .corte{aspect-ratio:16/9;--cut:14px}
-.lead a:hover .corte img{transform:scale(1.02)}
-.lead .meta{display:flex;gap:14px;align-items:center;margin:22px 0 12px}
-.lead h1{margin:0;font:700 clamp(30px,4.2vw,56px)/1.08 var(--f);letter-spacing:-.02em;text-wrap:balance}
-.lead p{margin:16px 0 0;max-width:62ch;font-size:17.5px;color:var(--tx2)}
-.lateral{padding-left:32px;border-left:1px solid var(--linea)}
 .sec{display:flex;align-items:center;gap:14px;margin:0 0 20px;font:700 15px/1 var(--f);letter-spacing:.14em;text-transform:uppercase}
 .sec::before{content:"";width:12px;height:12px;background:var(--naranja);flex:none}
 .sec::after{content:"";flex:1;height:1px;background:var(--linea-f)}
 .sec a{order:3;font:400 13px/1 var(--f);letter-spacing:0;text-transform:none;color:var(--tx2);text-decoration:none;white-space:nowrap}
 .sec a:hover{color:var(--tinta);text-decoration:underline}
 .ultimas ol,.top5 ol{list-style:none;margin:0;padding:0}
+.ult-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0}
+.ult-grid .ultimas{padding-right:36px}
+.ult-grid .top5{padding-left:32px;border-left:1px solid var(--linea)}
+#ultimas{columns:2;column-gap:34px}
+.ultimas li{break-inside:avoid}
 .ultimas li a{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed var(--linea);text-decoration:none}
-.ultimas li:first-child a{padding-top:0}
 .ultimas .h{font-size:13px;color:var(--tx3);padding-top:2px}
 .ultimas .c{display:block;font:700 10.5px/1.2 var(--f);letter-spacing:.12em;color:var(--naranja-tx);text-transform:uppercase;margin-bottom:3px}
 .ultimas .t{font:700 15.5px/1.3 var(--f)}
 .ultimas a:hover .t,.top5 a:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--naranja)}
-.top5{margin-top:32px}
 .top5 li a{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linea);text-decoration:none}
 .top5 b{font:700 22px/1 var(--f)}
 .top5 b i{font-style:normal;color:var(--naranja)}
@@ -196,7 +187,8 @@ button{font:inherit;color:inherit}
 .ig-fila a:hover{transform:translateY(-5px)}
 .ig-fila canvas{width:100%;height:auto}
 
-/* Las tres ciudades */
+/* Las tres ciudades: lo primero de la portada */
+.ciudades-top{padding-top:30px}
 .ciudades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--tinta)}
 .ciudad{padding:0 26px 10px;border-left:1px solid var(--linea)}
 .ciudad:first-child{padding-left:0;border-left:0}
@@ -209,7 +201,8 @@ button{font:inherit;color:inherit}
 .cuadros .cuadro{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}
 .cuadros .cuadro h3{font-size:15.5px}
 .cuadros .cuadro:first-child{display:flex}
-.cuadros .cuadro:first-child h3{font-size:19px}
+.cuadros .cuadro:first-child h3{font-size:clamp(19px,1.7vw,23px)}
+.cuadros .cuadro:first-child .corte{aspect-ratio:3/2}
 
 /* WhatsApp */
 .wa{margin-top:60px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);overflow:hidden}
@@ -218,6 +211,45 @@ button{font:inherit;color:inherit}
 .wa p{margin:16px 0 26px;max-width:46ch;color:var(--tx2)}
 .wa-tecla{justify-self:end;width:min(300px,80%);filter:drop-shadow(0 30px 40px rgba(20,20,20,.18));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .wa:hover .wa-tecla{transform:translateY(8px) scale(.96)}
+
+/* Todas las noticias: por secciones o mezcladas al azar */
+.orden{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.orden .sec{flex:1 1 260px;margin:0}
+.orden-sel{display:flex;gap:4px;background:var(--papel);border:1px solid var(--linea);border-radius:999px;padding:4px;flex:none}
+.orden-sel button{appearance:none;border:0;background:none;border-radius:999px;min-height:36px;padding:0 15px;cursor:pointer;font:700 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);display:inline-flex;align-items:center;gap:8px}
+.orden-sel button:hover{color:var(--tinta)}
+.orden-sel button svg{width:15px;height:15px}
+.orden-sel button[aria-checked="true"]{background:var(--tinta);color:#fff}
+#por-secciones > .bloque:first-child{padding-top:26px}
+.mezcla{padding-top:22px}
+.mezcla-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 30px;font-size:14px;color:var(--tx2)}
+.mezcla-cab b{color:var(--tinta)}
+.btn-borde{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linea)}
+.btn-borde:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
+.mosaico{display:flex;gap:30px;align-items:flex-start}
+.mosaico .col{flex:1 1 0;min-width:0}
+.pieza{position:relative;display:flex;flex-direction:column;gap:12px;margin:0 0 36px;text-decoration:none;background:#fff;padding:12px 12px 16px;border:1px solid var(--linea);
+  box-shadow:0 18px 34px -26px rgba(20,20,20,.45);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pieza::before{content:"";position:absolute;top:-11px;left:var(--x,50%);width:74px;height:21px;background:rgba(255,154,0,.45);transform:translateX(-50%) rotate(var(--c,0deg))}
+.pieza:hover,.pieza:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 28px 50px -30px rgba(20,20,20,.55)}
+.pieza .corte{aspect-ratio:var(--ar,4/3)}
+.pieza .corte::after{height:9px;transform:scaleY(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pieza:hover .corte::after{transform:scaleY(1)}
+.pieza .txt{display:flex;flex-direction:column;gap:8px;padding:0 4px}
+.pieza h3{margin:0;font:700 17px/1.28 var(--f);letter-spacing:-.01em;text-wrap:balance}
+.pieza p{margin:0;font-size:14.5px;line-height:1.5;color:var(--tx2)}
+.pieza:hover h3{text-decoration:underline;text-decoration-color:var(--naranja);text-decoration-thickness:2px;text-underline-offset:4px}
+.pieza.g h3{font-size:clamp(23px,2.2vw,30px);line-height:1.12}
+.pieza.a h3{font-size:19px}
+.pieza.t{background:var(--papel) repeating-linear-gradient(transparent 0 27px,#E6E1D9 27px 28px);padding:26px 20px 20px}
+.pieza.t h3{font-size:22px;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.pieza{transition:none}}
+
+/* El carrusel de placas dentro de la nota */
+.car-nota{margin-top:36px}
+.car-fila{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,46%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}
+.car-fila a{scroll-snap-align:start;display:block;box-shadow:0 0 0 1px var(--linea);background:#fff}
+.car-fila img{width:100%;height:auto}
 
 /* Lado B */
 .b-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:40px;padding-bottom:10px}
@@ -308,10 +340,9 @@ button{font:inherit;color:inherit}
   .pie-in{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){
-  .portada{grid-template-columns:1fr}
-  .lead{padding-right:0}
-  .lateral{padding-left:0;border-left:0;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
-  .lateral .top5{margin-top:0}
+  .ult-grid{grid-template-columns:1fr}
+  .ult-grid .ultimas{padding-right:0}
+  .ult-grid .top5{padding-left:0;border-left:0;margin-top:34px}
   .nac{grid-template-columns:1fr;gap:30px}
   .mast-in{grid-template-columns:1fr;justify-items:center}
   .mast .logo,.lema,.lados{grid-column:1;grid-row:auto;justify-self:center}
@@ -329,9 +360,17 @@ button{font:inherit;color:inherit}
   .util .clima .viento,.util .fecha{display:none}
   .clima{gap:10px;font-size:12px;overflow-x:auto;scrollbar-width:none}
   .aviso-ej .largo{display:none}.aviso-ej .corto{display:inline}
-  .ingresar span{display:none}
-  .lateral{grid-template-columns:1fr}
-  .lateral .top5{margin-top:30px}
+  #ultimas{columns:1}
+  .mosaico{gap:16px}
+  .pieza{padding:9px 9px 12px;margin-bottom:28px}
+  .pieza h3,.pieza.a h3{font-size:15px}
+  .pieza.g h3{font-size:19px}
+  .pieza.t{padding:20px 12px 14px}
+  .pieza.t h3{font-size:17px}
+  .pieza p{display:none}
+  .orden-sel{width:100%}
+  .orden-sel button{flex:1;justify-content:center;padding:0 10px}
+  .car-fila{grid-auto-columns:78%}
   .g4,.sectores{grid-template-columns:1fr;gap:0}
   .g4 .cuadro,.sectores .cuadro{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea)}
   .sectores > div{margin-bottom:24px}
@@ -375,7 +414,6 @@ button{font:inherit;color:inherit}
       <button class="icono" id="abrir-buscador" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
       <a class="icono" id="lnk-ig" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
       <a class="icono" id="lnk-fb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.4V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a>
-      <a class="ingresar" href="redaccion" title="Ingresar a la Redacción"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><span>Redacción</span></a>
     </div>
   </div>
 </div>
@@ -402,38 +440,55 @@ button{font:inherit;color:inherit}
 <main id="contenido">
   <!-- ======================= LADO A ======================= -->
   <div class="cara" id="cara-a">
-    <section class="wrap portada" id="inicio" aria-label="Portada">
-      <article class="lead" id="lead"></article>
-      <aside class="lateral">
-        <section class="ultimas" aria-labelledby="h-ult"><h2 class="sec" id="h-ult">Las últimas</h2><ol id="ultimas"></ol></section>
-        <section class="top5" aria-labelledby="h-top"><h2 class="sec" id="h-top">Lo más leído</h2><ol id="top5"></ol></section>
-      </aside>
+    <!-- 1. Las tres ciudades, lo primero -->
+    <section class="wrap ciudades-top" id="ciudades" aria-label="Río Grande, Ushuaia y Tolhuin"><div class="ciudades" id="g-ciudades"></div></section>
+
+    <!-- 2. Las últimas noticias y lo más leído -->
+    <section class="wrap bloque" id="ultimas-noticias" aria-labelledby="h-ult">
+      <div class="ult-grid">
+        <div class="ultimas"><h2 class="sec" id="h-ult">Las últimas noticias</h2><ol id="ultimas"></ol></div>
+        <aside class="top5" aria-labelledby="h-top"><h2 class="sec" id="h-top">Lo más leído</h2><ol id="top5"></ol></aside>
+      </div>
     </section>
 
-    <section class="wrap bloque" id="provinciales" aria-labelledby="h-prov"><h2 class="sec" id="h-prov">Provinciales</h2><div class="g4" id="g-provinciales"></div></section>
-
-    <section class="wrap bloque" id="nacional" aria-labelledby="h-nac"><h2 class="sec" id="h-nac">Política y Economía Nacional</h2>
-      <div class="nac"><div><h3 class="sub">Política</h3><div id="g-politica"></div></div><div><h3 class="sub">Economía</h3><div id="g-economia"></div></div></div>
+    <!-- 3. Canal de WhatsApp -->
+    <section class="wa" id="whatsapp" aria-labelledby="h-wa">
+      <div class="wrap wa-in">
+        <div><span class="kicker">Canal de WhatsApp</span><h2 id="h-wa">Las noticias de LADO A, directo a tu WhatsApp</h2><p>Sumate al canal y recibí lo más importante del día, sin ruido y sin cadenas.</p>
+          <a class="btn btn-tinta" id="btn-wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Unirme al canal</a></div>
+        <div class="wa-tecla" id="wa-tecla" aria-hidden="true"></div>
+      </div>
     </section>
 
-    <section class="wrap bloque" id="sectores" aria-label="Más secciones"><div class="sectores" id="g-sectores"></div></section>
+    <!-- 4. Todas las noticias: por secciones o mezcladas al azar -->
+    <section class="wrap bloque" id="noticias" aria-labelledby="h-todas">
+      <div class="orden"><h2 class="sec" id="h-todas">Todas las noticias</h2>
+        <div class="orden-sel" role="radiogroup" aria-label="Cómo acomodar las noticias">
+          <button role="radio" data-orden="secciones" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Por secciones</button>
+          <button role="radio" data-orden="azar" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Mezcladas</button>
+        </div>
+      </div>
+      <div id="por-secciones">
+        <section class="bloque" id="provinciales" aria-labelledby="h-prov"><h2 class="sec" id="h-prov">Provinciales</h2><div class="g4" id="g-provinciales"></div></section>
+        <section class="bloque" id="nacional" aria-labelledby="h-nac"><h2 class="sec" id="h-nac">Política y Economía Nacional</h2>
+          <div class="nac"><div><h3 class="sub">Política</h3><div id="g-politica"></div></div><div><h3 class="sub">Economía</h3><div id="g-economia"></div></div></div>
+        </section>
+        <section class="bloque" id="sectores" aria-label="Más secciones"><div class="sectores" id="g-sectores"></div></section>
+      </div>
+      <div class="mezcla" id="mezcla" hidden>
+        <div class="mezcla-cab"><span><b>Sin secciones:</b> las noticias se acomodan al azar, como recortes sobre la mesa. Cada vez que entrás quedan distintas.</span>
+          <button class="btn btn-borde" id="remezclar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Mezclar de nuevo</button></div>
+        <div class="mosaico" id="mosaico"></div>
+      </div>
+    </section>
 
+    <!-- 5. Instagram -->
     <section class="ig" id="instagram" aria-labelledby="h-ig">
       <div class="wrap">
         <h2 class="sec" id="h-ig">En Instagram</h2>
         <div class="ig-intro"><p>Cada nota sale también como placa: la misma letra de máquina, la foto cortada como nuestra A y la tecla naranja.</p>
           <a class="btn btn-tinta" id="btn-ig" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Seguinos</a></div>
         <div class="ig-fila" id="ig-fila"></div>
-      </div>
-    </section>
-
-    <section class="wrap bloque" id="ciudades" aria-label="Las tres ciudades"><div class="ciudades" id="g-ciudades"></div></section>
-
-    <section class="wa" aria-labelledby="h-wa">
-      <div class="wrap wa-in">
-        <div><span class="kicker">Canal de WhatsApp</span><h2 id="h-wa">Las noticias de LADO A, directo a tu WhatsApp</h2><p>Sumate al canal y recibí lo más importante del día, sin ruido y sin cadenas.</p>
-          <a class="btn btn-tinta" id="btn-wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Unirme al canal</a></div>
-        <div class="wa-tecla" id="wa-tecla" aria-hidden="true"></div>
       </div>
     </section>
   </div>
@@ -452,7 +507,7 @@ button{font:inherit;color:inherit}
     <div class="pie-in">
       <div><a href="#" id="logo-pie" aria-label="LADO A"></a><p>Medio de comunicación de Tierra del Fuego AIAS. Periodismo de cercanía, chequeado y sin vueltas.</p></div>
       <div><h3>SECCIONES</h3><ul id="pie-secciones"></ul></div>
-      <div><h3>LADO A</h3><ul><li><a href="#">Quiénes somos</a></li><li><a href="#">Manual de estilo</a></li><li><a href="#">Publicitá con nosotros</a></li><li><a href="redaccion">Redacción (ingresar)</a></li></ul></div>
+      <div><h3>LADO A</h3><ul><li><a href="#">Quiénes somos</a></li><li><a href="#">Manual de estilo</a></li><li><a href="#">Publicitá con nosotros</a></li></ul></div>
       <div><h3>SEGUINOS</h3><ul><li><a href="#" id="pie-ig">Instagram</a></li><li><a href="#" id="pie-fb">Facebook</a></li><li><a href="#" id="pie-wa">Canal de WhatsApp</a></li></ul></div>
     </div>
     <div class="pie-base"><span>© <span id="anio"></span> LADO A · Tierra del Fuego AIAS, Argentina.</span><span>Cotizaciones: DolarApi.com y ArgentinaDatos · Clima: Open-Meteo</span></div>
@@ -492,6 +547,7 @@ const CONFIG = {
   facebook: 'https://www.facebook.com/',     // link a tu página de Facebook
   whatsapp: '#',                             // link al canal de WhatsApp
   ejemplos: 'auto',      // 'auto' = solo mientras no haya notas publicadas · 'nunca' · 'siempre'
+  orden: 'secciones',    // cómo se ven "Todas las noticias" la primera vez: 'secciones' o 'azar' (mezcladas). Cada lector puede cambiarlo.
 };
 const FUENTES = {          // se usan si el servidor no está (por ejemplo, abriendo el archivo suelto)
   dolar: 'https://dolarapi.com/v1/dolares',
@@ -499,7 +555,7 @@ const FUENTES = {          // se usan si el servidor no está (por ejemplo, abri
   clima: 'https://api.open-meteo.com/v1/forecast',
 };
 const CIUDADES = [{ nombre:'Río Grande', id:'rio-grande', lat:-53.787, lon:-67.709 }, { nombre:'Ushuaia', id:'ushuaia', lat:-54.807, lon:-68.304 }, { nombre:'Tolhuin', id:'tolhuin', lat:-54.511, lon:-67.196 }];
-const SECTORES = ['Policiales', 'Sociedad', 'Deportes', 'Cultura'];
+const SECTORES = ['Deportes', 'Cultura', 'Policiales', 'Sociedad'];
 
 /* ===================================================================== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -515,6 +571,10 @@ function hace(min) {
   const h = Math.floor(min / 60);
   if (h < 24) return `Hace ${h} h`;
   return h < 48 ? 'Ayer' : `Hace ${Math.floor(h / 24)} días`;
+}
+function cuando(min) {                 // la hora si es de hoy; si no, el día
+  const d = new Date(Date.now() - min * 60000);
+  return d.toDateString() === new Date().toDateString() ? horaDe(min) : d.toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' });
 }
 function horaDe(min) { return new Date(Date.now() - min * 60000).toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit', hour12:false }); }
 function fechaLarga(d) { const s = new Intl.DateTimeFormat('es-AR', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(d).replace(',', ''); return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -608,7 +668,7 @@ async function cargarNotas() {
   try {
     const r = await fetch('/api/notas', { cache:'no-store' });
     if (r.ok) { servidor = true; reales = (await r.json()).map(n => ({ id:n.id, sec:n.seccion || 'Noticias', ciudad:n.ciudad || '', titulo:n.titulo, bajada:n.bajada,
-      img:n.foto || n.placa, placa:n.placa, cuerpo:n.cuerpo, autor:n.autor, vistas:n.vistas || 0, min:(Date.now() - new Date(n.creada)) / 60000,
+      img:n.foto || n.placa, placa:n.placa, placas:n.placas || [], cuerpo:n.cuerpo, autor:n.autor, vistas:n.vistas || 0, min:(Date.now() - new Date(n.creada)) / 60000,
       lado:(n.seccion === 'Opinión' || n.seccion === 'Historias') ? 'B' : 'A', opinion:n.seccion === 'Opinión', real:true })); }
   } catch (e) {}
   usandoEjemplos = CONFIG.ejemplos === 'siempre' || (CONFIG.ejemplos !== 'nunca' && !reales.length);
@@ -621,44 +681,99 @@ const deLado = l => NOTAS.filter(n => (n.lado || 'A') === l);
 /* ============================ Portada (Lado A) ============================ */
 function renderA() {
   const A = deLado('A');
-  const lead = A.find(n => n.destacada) || A.find(n => n.img) || A[0];
-  if (!lead) { $('#lead').innerHTML = '<p>Todavía no hay notas.</p>'; return; }
-  $('#lead').innerHTML = `<a href="${href(lead)}"><figure class="corte">${media(lead)}<span class="tab">${esc(lead.sec)}</span></figure>
-    <div class="meta"><span class="kicker">${esc(lead.ciudad || 'Tierra del Fuego AIAS')}</span><span class="tiempo">${hace(lead.min)} · ${esc(lead.autor || 'Redacción LADO A')}</span></div>
-    <h1>${esc(lead.titulo)}</h1>${lead.bajada ? `<p>${esc(lead.bajada)}</p>` : ''}</a>`;
-  $('#ultimas').innerHTML = A.filter(n => n !== lead).slice(0, 6).map(n => `<li><a href="${href(n)}"><span class="h">${horaDe(n.min)}</span><span><span class="c">${esc(n.ciudad || n.sec)}</span><span class="t">${esc(n.titulo)}</span></span></a></li>`).join('');
-  const leidas = [...A].sort((a, b) => (b.vistas || 0) - (a.vistas || 0) || a.min - b.min).slice(0, 5);
-  $('#top5').innerHTML = leidas.map((n, i) => `<li><a href="${href(n)}"><b><i>A</i>${i + 1}</b><span class="t">${esc(n.titulo)}</span></a></li>`).join('');
-
-  const usadas = new Set([lead.id]);
-  const tomar = (filtro, k) => { const r = A.filter(n => filtro(n) && !usadas.has(n.id)).slice(0, k); r.forEach(n => usadas.add(n.id)); return r; };
-  const prov = tomar(n => n.sec === 'Provinciales', 4);
-  $('#g-provinciales').innerHTML = prov.map((n, i) => cuadro(n, i + 1)).join('');
-  $('#provinciales').hidden = !prov.length;
-  const nac = (sec, cont) => {
-    const l = tomar(n => n.sec === sec, 3), p = l[0];
-    $(cont).innerHTML = p ? `<a class="principal" href="${href(p)}"><figure class="corte">${media(p, 2)}</figure><div><span class="tiempo">${hace(p.min)}</span><h3>${esc(p.titulo)}</h3>${p.bajada ? `<p>${esc(p.bajada)}</p>` : ''}</div></a>` + l.slice(1).map(item).join('') : '<p class="tiempo">Sin notas por ahora.</p>';
-    return l.length;
-  };
-  const nNac = nac('Política nacional', '#g-politica') + nac('Economía nacional', '#g-economia');
-  $('#nacional').hidden = !nNac;
-  $('#g-sectores').innerHTML = SECTORES.map((s, k) => {
-    const l = tomar(n => n.sec === s || (s === 'Sociedad' && n.sec === 'Servicios'), 3);
-    if (!l.length) return '';
-    return `<div id="${sinTilde(s)}"><h2 class="sec">${s}</h2>${cuadro(l[0], k)}${l.slice(1).map(item).join('')}</div>`;
-  }).join('');
-
+  /* 1. Las tres ciudades, con sus cuadraditos */
   $('#g-ciudades').innerHTML = CIUDADES.map((c, k) => {
     const l = A.filter(n => n.ciudad === c.nombre).slice(0, 5);
     return `<div class="ciudad" id="${c.id}"><header><h2>${c.nombre}</h2><p class="cl" data-clima="${c.nombre}">El tiempo, cargando…</p></header>
       <div class="cuadros">${l.length ? l.map((n, i) => cuadro(n, i + k)).join('') : '<p class="tiempo">Todavía no hay notas de esta ciudad.</p>'}</div></div>`;
   }).join('');
   pintarClimaCiudades();
-  renderInstagram(A, lead);
+  /* 2. Las últimas noticias y lo más leído */
+  $('#ultimas').innerHTML = A.slice(0, 8).map(n => `<li><a href="${href(n)}"><span class="h">${cuando(n.min)}</span><span><span class="c">${esc(n.ciudad || n.sec)}</span><span class="t">${esc(n.titulo)}</span></span></a></li>`).join('');
+  const leidas = [...A].sort((a, b) => (b.vistas || 0) - (a.vistas || 0) || a.min - b.min).slice(0, 5);
+  $('#top5').innerHTML = leidas.map((n, i) => `<li><a href="${href(n)}"><b><i>A</i>${i + 1}</b><span class="t">${esc(n.titulo)}</span></a></li>`).join('');
+  /* 4. Todas las noticias: por secciones y mezcladas */
+  renderSecciones(A);
+  aplicarOrden();
+  renderInstagram(A);
+}
+function renderSecciones(A) {
+  const de = (filtro, k) => A.filter(filtro).slice(0, k);
+  const prov = de(n => n.sec === 'Provinciales', 4);
+  $('#g-provinciales').innerHTML = prov.map((n, i) => cuadro(n, i + 1)).join('');
+  $('#provinciales').hidden = !prov.length;
+  const nac = (sec, cont) => {
+    const l = de(n => n.sec === sec, 3), p = l[0];
+    $(cont).innerHTML = p ? `<a class="principal" href="${href(p)}"><figure class="corte">${media(p, 2)}</figure><div><span class="tiempo">${hace(p.min)}</span><h3>${esc(p.titulo)}</h3>${p.bajada ? `<p>${esc(p.bajada)}</p>` : ''}</div></a>` + l.slice(1).map(item).join('') : '<p class="tiempo">Sin notas por ahora.</p>';
+    return l.length;
+  };
+  const nNac = nac('Política nacional', '#g-politica') + nac('Economía nacional', '#g-economia');
+  $('#nacional').hidden = !nNac;
+  $('#g-sectores').innerHTML = SECTORES.map((s, k) => {
+    const l = de(n => n.sec === s || (s === 'Sociedad' && n.sec === 'Servicios'), 3);
+    if (!l.length) return '';
+    return `<div id="${sinTilde(s)}"><h2 class="sec">${s}</h2>${cuadro(l[0], k)}${l.slice(1).map(item).join('')}</div>`;
+  }).join('');
 }
 
+/* Mezcladas: todas las noticias al azar, sin secciones, como recortes sobre la mesa de la redacción.
+   Cada visita trae otra mezcla; "Mezclar de nuevo" arma otra. */
+let semilla = Math.floor(Math.random() * 1e9);
+function azar(s) {                       // números al azar repetibles a partir de una semilla
+  return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+let colsMezcla = 0;
+const columnasMezcla = w => w < 600 ? 2 : w < 940 ? 3 : 4;
+function renderMezcla(A) {
+  const cont = $('#mosaico'), r = azar(semilla), l = A.slice(0, 30);
+  for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+  const piezas = l.map((n, i) => {
+    const x = r(), tipo = i === 0 || x < .16 ? 'g' : x < .36 ? 'a' : x < .52 ? 't' : 'n';
+    const ar = tipo === 'g' ? '4/5' : ['4/3', '1/1', '3/2'][Math.floor(r() * 3)];
+    const estilo = `--r:${((r() - .5) * 1.8).toFixed(2)}deg;--c:${((r() - .5) * 12).toFixed(1)}deg;--x:${Math.round(28 + r() * 44)}%;--ar:${ar};view-transition-name:p-${String(n.id).replace(/[^\w-]/g, '-')}`;
+    const foto = tipo === 't' ? '' : `<figure class="corte">${media(n, i)}</figure>`;
+    const bajada = (tipo === 'g' || tipo === 'a' || tipo === 't') && n.bajada ? `<p>${esc(n.bajada)}</p>` : '';
+    return `<a class="pieza ${tipo}" href="${href(n)}" style="${estilo}">${foto}<div class="txt"><span class="kicker">${esc(etiqueta(n))}</span><h3>${esc(n.titulo)}</h3>${bajada}<span class="tiempo">${hace(n.min)}</span></div></a>`;
+  });
+  /* Columnas parejas: cada recorte va a la columna más corta */
+  const k = colsMezcla = columnasMezcla(cont.clientWidth || innerWidth);
+  cont.innerHTML = '<div class="col"></div>'.repeat(k);
+  const cols = [...cont.children], alto = new Array(k).fill(0);
+  cols[0].innerHTML = piezas.join('');
+  [...cols[0].children].map(el => [el, el.offsetHeight]).forEach(([el, h]) => {
+    const i = alto.indexOf(Math.min(...alto)); cols[i].appendChild(el); alto[i] += h + 36;
+  });
+}
+addEventListener('resize', () => {
+  if (orden === 'azar' && !$('#mezcla').hidden && columnasMezcla($('#mosaico').clientWidth) !== colsMezcla) renderMezcla(deLado('A'));
+});
+let orden = (() => { try { return localStorage.getItem('ladoa-orden'); } catch (e) { return null; } })() || CONFIG.orden;
+function aplicarOrden() {
+  const mezcla = orden === 'azar';
+  $('#por-secciones').hidden = mezcla; $('#mezcla').hidden = !mezcla;
+  $$('.orden-sel button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.orden === orden)));
+  if (mezcla) renderMezcla(deLado('A'));          // se arma visible, para medir las columnas
+}
+function conTransicion(fn) {
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(fn); else fn();
+}
+function ponerOrden(o) { orden = o; try { localStorage.setItem('ladoa-orden', o); } catch (e) {} }
+function remezclar() { semilla = Math.floor(Math.random() * 1e9); conTransicion(() => renderMezcla(deLado('A'))); }
+$$('.orden-sel button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.orden === orden) { if (orden === 'azar') remezclar(); return; }
+  ponerOrden(b.dataset.orden); conTransicion(aplicarOrden);
+}));
+$('#remezclar').addEventListener('click', remezclar);
+/* Si las noticias están mezcladas y alguien toca una sección del menú, se vuelve a "Por secciones" */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || orden !== 'azar') return;
+  const destino = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+  if (!destino || !$('#por-secciones').contains(destino)) return;
+  e.preventDefault(); ponerOrden('secciones'); aplicarOrden(); destino.scrollIntoView({ behavior:'smooth' });
+});
+
 /* Placas de Instagram dibujadas con el motor de la Redacción */
-async function renderInstagram(A, lead) {
+async function renderInstagram(A) {
   const fila = $('#ig-fila');
   const conFoto = A.filter(n => n.img).slice(0, 2);
   const hoy = Placas.hoy();
@@ -694,7 +809,7 @@ function renderB() {
 }
 
 /* ============================ Lado A / Lado B ============================ */
-const MENU_A = [['Inicio', '#inicio'], ['Provinciales', '#provinciales'], ['Nacional', '#nacional'], ...SECTORES.map(s => [s, '#' + sinTilde(s)]), ['|'], ...CIUDADES.map(c => [c.nombre, '#' + c.id])];
+const MENU_A = [...CIUDADES.map(c => [c.nombre, '#' + c.id]), ['|'], ['Últimas', '#ultimas-noticias'], ['Provinciales', '#provinciales'], ['Nacional', '#nacional'], ...SECTORES.map(s => [s, '#' + sinTilde(s)])];
 const MENU_B = [['Historias', '#b-hero'], ['Opinión', '#opinion'], ['Agenda', '#agenda']];
 let lado = 'A';
 function pintarMenu() {
@@ -828,7 +943,9 @@ function abrirNota(id) {
         <button type="button" id="copiar" aria-label="Copiar enlace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
       </div></div>
     ${n.opinion ? '' : `<figure class="nota-fig"><div class="corte">${media(n, 1)}<span class="tab">${esc(n.sec)}</span></div><figcaption>${n.img ? (n.ejemplo ? 'Epígrafe: qué muestra la foto y quién la tomó.' : '') : 'Imagen ilustrativa.'}</figcaption></figure>`}
-    <div class="cuerpo">${n.real ? (parrafos(n.cuerpo) || '') : GUIA}</div>`;
+    <div class="cuerpo">${n.real ? (parrafos(n.cuerpo) || '') : GUIA}</div>
+    ${(n.placas || []).length > 1 ? `<section class="car-nota" aria-labelledby="h-car"><h2 class="sec" id="h-car">Las ${n.placas.length} placas de esta nota</h2>
+      <div class="car-fila">${n.placas.map((src, i) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="Placa ${i + 1} de ${n.placas.length}" loading="lazy"></a>`).join('')}</div></section>` : ''}`;
   const cp = $('#nota .cuerpo p'); if (cp && n.real) cp.classList.add('copete');
   const rel = NOTAS.filter(x => x.id !== n.id && (x.lado || 'A') === (n.lado || 'A') && (x.sec === n.sec || x.ciudad && x.ciudad === n.ciudad)).slice(0, 4);
   $('#relacionadas').innerHTML = rel.map((x, i) => cuadro(x, i + 2)).join('');
@@ -888,7 +1005,7 @@ function aviso(m) { const t = $('#toast'); t.textContent = m; t.classList.add('o
   [['#lnk-ig', 'instagram'], ['#btn-ig', 'instagram'], ['#pie-ig', 'instagram'], ['#lnk-fb', 'facebook'], ['#pie-fb', 'facebook'], ['#btn-wa', 'whatsapp'], ['#pie-wa', 'whatsapp']].forEach(([s, k]) => {
     const a = $(s); a.href = CONFIG[k]; if (/^https?:/.test(CONFIG[k])) { a.target = '_blank'; a.rel = 'noopener'; }
   });
-  $('#pie-secciones').innerHTML = MENU_A.filter(([t]) => t !== '|').slice(1).map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('');
+  $('#pie-secciones').innerHTML = MENU_A.filter(([t]) => t !== '|').map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('');
   pintarMenu();
   mercados(); setInterval(mercados, 60 * 1000);
   clima(); setInterval(clima, 10 * 60 * 1000);

@@ -16,7 +16,7 @@ LADO A, medio de Tierra del Fuego AIAS: marca nueva, placas para Instagram y Fac
 |---|---|
 | `marca/` | Tecla, logotipo, avatar de Instagram (SVG y PNG) y guía de marca. |
 | `placas/generador.html` | Generador de placas en un solo archivo. Funciona sin internet. |
-| `placas/ejemplos/` | Una placa de cada plantilla y la placa anterior (`antes.jpg`) para comparar. |
+| `placas/ejemplos/` | Una placa de cada plantilla, un carrusel de ejemplo (`09-carrusel.png`) y la placa anterior (`antes.jpg`) para comparar. |
 | `web/` | Portal de noticias + Redacción (iniciar sesión, armar la placa, escribir el copy y publicar en Instagram, Facebook y la web). **Instalación y conexión con Meta: [web/README.md](web/README.md).** |
 
 ## La portada
@@ -25,18 +25,32 @@ LADO A, medio de Tierra del Fuego AIAS: marca nueva, placas para Instagram y Fac
 - **Lado A / Lado B:** la página se da vuelta como un disco. El Lado A trae las noticias; el Lado B, historias, opinión y agenda.
 - **Teletipo de último momento:** los títulos se escriben letra por letra.
 - **El clima de Río Grande, Ushuaia y Tolhuin**, con el viento.
-- Secciones en este orden: nota principal, las últimas y lo más leído (A1 a A5) → **Provinciales** → **Política y Economía Nacional** → Policiales, Sociedad, Deportes y Cultura → placas de Instagram → **columnas de Río Grande, Ushuaia y Tolhuin**.
-- Lector de notas con barra de progreso, buscador y enlaces que se comparten con vista previa.
+- El Lado A, en este orden:
+  1. **Las columnas de Río Grande, Ushuaia y Tolhuin**, con sus cuadraditos.
+  2. **Las últimas noticias** y lo más leído (A1 a A5).
+  3. **El canal de WhatsApp.**
+  4. **Todas las noticias**, de dos maneras:
+     - **Por secciones:** Provinciales, Política y Economía Nacional, Deportes, Cultura, Policiales y Sociedad.
+     - **Mezcladas:** sin secciones, al azar, como recortes pegados sobre la mesa de la redacción. Cada visita trae otra mezcla y el botón «Mezclar de nuevo» las vuelve a acomodar.
+  5. Las placas de Instagram.
+- Lector de notas con barra de progreso, buscador y enlaces que se comparten con vista previa. Si la nota salió como carrusel, abajo se ven todas sus placas.
+- **La Redacción no aparece en la web:** no hay ningún botón para entrar. Se entra escribiendo su dirección (ver [web/README.md](web/README.md#2-entrar-a-la-redacción)).
+
 
 ## Las placas
 
-Cinco plantillas en formato post 4:5, cuadrado 1:1 e historia 9:16:
+Seis plantillas en formato post 4:5, cuadrado 1:1 e historia 9:16:
 
 - **Noticia:** foto cortada y pestaña de sección.
 - **Último momento:** marco naranja.
 - **Cita**
 - **Dato:** un número grande y qué significa.
-- **Texto:** para los carruseles.
+- **Texto:** título y viñetas.
+- **Simple:** solo LADO A y el texto. La foto es opcional.
+
+**Carruseles de hasta 10 páginas:** cada página lleva su propia plantilla y su foto. Por ejemplo, la 1 un Dato, la 2 una Cita y la 3 una Simple. El número de página y el «Deslizá» se ponen solos. Si elegís varias fotos juntas, cada una suma una página.
+
+![Carrusel de ejemplo](placas/ejemplos/09-carrusel.png)
 
 ## Colores y letra
 

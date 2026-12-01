@@ -84,8 +84,12 @@ setInterval(() => {
   try { fs.writeFileSync(ARCH_VISTAS, JSON.stringify(vistas)); vistasSinGuardar = false; } catch {}
 }, 30000).unref();
 
+/* Si la nota no tiene cuerpo, en la web va el copy sin lo que es solo para las redes:
+   el título y la bajada repetidos, los hashtags y el "Deslizá" */
+const cuerpoDesdeCopy = n => String(n.copy || '').split(/\n{2,}/).map(p => p.trim())
+  .filter(p => p && p !== n.titulo && p !== n.bajada && !/^(#[\p{L}\p{N}_]+\s*)+$/u.test(p) && !/^deslizá/i.test(p)).join('\n\n');
 const publica = n => ({ id: n.id, creada: n.creada, titulo: n.titulo, bajada: n.bajada, seccion: n.seccion, ciudad: n.ciudad,
-  foto: n.foto, placa: n.placa, placas: n.placas || (n.placa ? [n.placa] : []), cuerpo: n.cuerpo || n.copy || '', autor: n.firma || 'Redacción LADO A', vistas: vistas[n.id] || 0 });
+  foto: n.foto, placa: n.placa, placas: n.placas || (n.placa ? [n.placa] : []), cuerpo: n.cuerpo || cuerpoDesdeCopy(n), autor: n.firma || 'Redacción LADO A', vistas: vistas[n.id] || 0 });
 app.post('/api/notas/:id/vista', auth.requiereEncabezado, (req, res) => {
   const id = String(req.params.id).slice(0, 60), clave = req.ip + '|' + id;
   if (Date.now() - (vistoReciente.get(clave) || 0) > 10 * 60 * 1000 && datos.leerNotas().some(n => n.id === id && n.web)) {
