@@ -456,7 +456,7 @@ function dibujar() {
     pan = null;
     Placas.render(ctx, opciones(actual, { alRegistrar:r => { pan = r; } }));
     const t = P().tpl;
-    $('#meta').textContent = `1080 × ${H} · ` + (SIN_FOTO(t) ? 'Esta plantilla no usa foto' : fotos[actual] ? 'Arrastrá la foto para encuadrarla' : t === 'simple' ? 'La foto es opcional' : 'Elegí una foto');
+    $('#meta').textContent = `1080 × ${H} · ` + (SIN_FOTO(t) ? 'Esta plantilla no usa foto' : fotos[actual] ? 'Arrastrá la foto para encuadrarla' : t === 'noticia' ? 'Elegí una foto' : 'La foto es opcional');
     clearTimeout(tiraT); tiraT = setTimeout(tira, 90);
     clearTimeout(miniT); miniT = setTimeout(miniaturas, 160);
     clearTimeout(igT); igT = setTimeout(vistaInstagram, 220);
