@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Redacción · LADO A</title>
 <meta name="theme-color" content="#FFFFFF">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="redaccion.webmanifest">
+<link rel="apple-touch-icon" href="assets/icono-192.png">
 <link rel="stylesheet" href="assets/fuentes.css">
 <style>
 :root{
@@ -68,14 +70,40 @@ code{font:13px var(--f);background:#F3F0EA;padding:1px 5px;border-radius:4px}
 .vistas button{appearance:none;border:0;background:none;border-radius:999px;padding:7px 14px;font:700 12.5px var(--f);color:var(--suave);cursor:pointer}
 .vistas button[aria-selected="true"]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .lienzo{position:relative;display:flex;justify-content:center;min-height:0;max-width:100%}
-#c{display:block;max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;background:#fff;touch-action:none;cursor:grab;
+#c{display:block;max-width:100%;max-height:calc(100vh - 236px);max-height:calc(100dvh - 236px);width:auto;height:auto;background:#fff;touch-action:none;cursor:grab;
   box-shadow:0 30px 80px -30px rgba(20,20,20,.3),0 2px 10px rgba(20,20,20,.05)}
 #c.arrastrando{cursor:grabbing}
 .soltar{position:absolute;inset:0;display:none;place-items:center;border:2px dashed var(--naranja);background:rgba(255,154,0,.08);font:700 13px var(--f);letter-spacing:.14em;color:var(--naranja-tx)}
 .lienzo.encima .soltar{display:grid}
 .meta-lienzo{font-size:12.5px;color:var(--suave)}
+/* páginas del carrusel */
+.paginas{display:flex;align-items:center;gap:8px;max-width:100%;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin}
+.pag{appearance:none;border:0;background:none;padding:0;cursor:pointer;position:relative;flex:none}
+.pag canvas{display:block;width:56px;height:auto;background:#fff;box-shadow:0 0 0 1px var(--linea);transition:box-shadow .15s}
+.pag[aria-current="true"] canvas{box-shadow:0 0 0 2px var(--naranja)}
+.pag b{position:absolute;left:3px;top:3px;font:700 10px/1 var(--f);background:var(--tinta);color:#fff;border-radius:4px;padding:3px 4px}
+.pag-mas{appearance:none;flex:none;width:56px;align-self:stretch;min-height:70px;border:1.5px dashed #C9C2B7;border-radius:4px;background:#fff;cursor:pointer;
+  font:700 12px/1.2 var(--f);color:var(--suave);display:grid;place-items:center;text-align:center;padding:4px}
+.pag-mas:hover{border-color:var(--naranja);color:var(--tinta)}
+.pag-mas[disabled]{opacity:.4;cursor:not-allowed}
+.pag-mas small{font:400 11px var(--f);margin-left:4px}
+.paginas.una #pag-lista{display:none}
+.paginas.una .pag-mas{width:auto;min-height:36px;border-radius:999px;padding:0 16px;display:inline-flex;align-items:center;font-size:12.5px}
+.app.multi #c,.app.multi .ig{max-height:calc(100vh - 324px);max-height:calc(100dvh - 324px)}
+.pag-acc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.pag-acc button{appearance:none;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer;font:700 12px var(--f);color:var(--tinta)}
+.pag-acc button:hover{box-shadow:inset 0 0 0 1px #BDB6AC}
+.pag-acc button[disabled]{opacity:.35;cursor:not-allowed}
+.pag-acc span{font-size:12px;color:var(--suave);margin-right:4px}
+.ig-nav{display:flex;justify-content:center;gap:5px;padding:8px 0 0}
+.ig-nav i{width:6px;height:6px;border-radius:50%;background:#CFCFCF}
+.ig-nav i.on{background:#3897F0}
+.ig-foto{position:relative}
+.ig-foto button{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;font:700 15px/1 sans-serif;color:#333}
+.ig-foto .ant{left:8px}.ig-foto .sig{right:8px}
+.ig-foto .cuenta{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font:600 11px/1 -apple-system,sans-serif;padding:5px 8px;border-radius:999px}
 /* vista tipo Instagram */
-.ig{width:min(400px,100%);max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow:auto;background:#fff;border:1px solid var(--linea);border-radius:14px;
+.ig{width:min(400px,100%);max-height:calc(100vh - 236px);max-height:calc(100dvh - 236px);overflow:auto;background:#fff;border:1px solid var(--linea);border-radius:14px;
   font:14px/1.4 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111}
 .ig-cab{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .ig-cab .tecla{width:32px;height:32px}
@@ -91,6 +119,7 @@ code{font:13px var(--f);background:#F3F0EA;padding:1px 5px;border-radius:4px}
 .paso:last-of-type{border-bottom:0}
 .paso h2{margin:0 0 14px;font:700 12px/1 var(--f);letter-spacing:.18em;display:flex;align-items:center;gap:10px}
 .paso h2 i{font-style:normal;color:var(--naranja-tx)}
+.paso h2 .h-pag{font-weight:400;letter-spacing:.06em;color:var(--suave)}
 .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rango{display:flex;align-items:center;gap:10px;margin-top:12px}
@@ -102,14 +131,15 @@ input[type=range]{flex:1;accent-color:var(--naranja);height:28px}
 .seg button small{display:block;font:400 11px var(--f);opacity:.85;margin-top:2px}
 .seg button[aria-checked="true"]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .seg + .seg,.seg + .campo,.campo + .seg{margin-top:12px}
-.plantillas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.plantillas{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:12px}
 .plantillas button{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
 .plantillas canvas{width:100%;height:auto;display:block;box-shadow:0 0 0 1px var(--linea);background:#fff;transition:box-shadow .15s}
 .plantillas span{font:700 11px/1.1 var(--f);color:var(--suave)}
 .plantillas [aria-checked="true"] canvas{box-shadow:0 0 0 2px var(--naranja)}
 .plantillas [aria-checked="true"] span{color:var(--tinta)}
 [data-ver]{display:none}
-.v-noticia [data-ver~="noticia"],.v-urgente [data-ver~="urgente"],.v-cita [data-ver~="cita"],.v-dato [data-ver~="dato"],.v-texto [data-ver~="texto"]{display:block}
+.v-noticia [data-ver~="noticia"],.v-urgente [data-ver~="urgente"],.v-cita [data-ver~="cita"],.v-dato [data-ver~="dato"],.v-texto [data-ver~="texto"],.v-simple [data-ver~="simple"]{display:block}
+.solo-una[hidden]{display:none !important}
 .contador{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:6px}
 .contador .mal{color:var(--error);font-weight:700}
 details{margin-top:12px}
@@ -129,7 +159,9 @@ summary{cursor:pointer;font:700 12.5px var(--f);color:var(--suave)}
 .lista{max-width:980px;margin:0 auto;padding:26px 20px 60px}
 .lista h1{font:700 26px/1.1 var(--f);margin:0 0 18px}
 .item{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--linea)}
-.item img{width:96px;height:120px;object-fit:cover;background:#eee;border:1px solid var(--linea)}
+.item img{width:96px;height:120px;object-fit:cover;background:#eee;border:1px solid var(--linea);display:block}
+.item .mini{position:relative;width:96px}
+.item .mini .n{position:absolute;left:6px;bottom:6px;background:rgba(20,20,20,.85);color:#fff;font:700 10.5px/1 var(--f);padding:4px 6px;border-radius:999px}
 .item h3{margin:0 0 6px;font:700 17px/1.25 var(--f)}
 .item .datos{font-size:12.5px;color:var(--suave)}
 .marcas{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -157,8 +189,8 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
 @media (max-width:980px){
   .app{grid-template-columns:1fr}
   .stage{position:static;height:auto;padding:16px 14px 6px}
-  #c{max-height:62vh;max-height:62dvh}
-  .ig{max-height:none}
+  #c,.app.multi #c{max-height:62vh;max-height:62dvh}
+  .ig,.app.multi .ig{max-height:none}
   .panel{border-left:0;border-top:1px solid var(--linea);min-height:0}
   .etiqueta-top,.quien{display:none}
 }
@@ -217,7 +249,8 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
       </div>
       <article class="ig" id="ig" hidden aria-label="Vista previa en Instagram">
         <div class="ig-cab"><span id="ig-tecla"></span><b>ladoa</b></div>
-        <img id="ig-img" alt="">
+        <div class="ig-foto"><img id="ig-img" alt=""><button class="ant" id="ig-ant" aria-label="Página anterior">‹</button><button class="sig" id="ig-sig" aria-label="Página siguiente">›</button><span class="cuenta" id="ig-cuenta"></span></div>
+        <div class="ig-nav" id="ig-nav"></div>
         <div class="ig-acc" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
@@ -226,27 +259,37 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
         <div class="ig-copy" id="ig-copy"></div>
       </article>
       <div class="meta-lienzo" id="meta">1080 × 1350 · Arrastrá la foto para encuadrarla</div>
+      <div class="paginas" id="paginas" aria-label="Páginas de la publicación">
+        <div class="paginas" id="pag-lista" style="padding:0;overflow:visible"></div>
+        <button class="pag-mas" id="pag-mas" title="Agregar una página al carrusel">+<br>Página</button>
+      </div>
+      <div class="pag-acc" id="pag-acc">
+        <span id="pag-info">Página 1 de 1</span>
+        <button data-acc="izq" title="Mover a la izquierda">◀</button><button data-acc="der" title="Mover a la derecha">▶</button>
+        <button data-acc="dup">Duplicar</button><button data-acc="borrar">Borrar</button>
+      </div>
     </section>
 
     <aside class="panel">
       <div class="paso">
-        <h2><i>01</i> FOTO</h2>
+        <h2><i>01</i> FOTO <span class="h-pag"></span></h2>
         <div class="fila">
           <button class="btn btn-borde btn-chico" id="elegir-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>Elegir foto</button>
           <button class="btn btn-borde btn-chico" id="quitar-foto">Quitar</button>
-          <input type="file" id="archivo" accept="image/*" hidden>
+          <input type="file" id="archivo" accept="image/*" multiple hidden>
         </div>
         <div class="rango"><span>Zoom</span><input type="range" id="zoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom de la foto"></div>
         <div class="seg" role="radiogroup" data-clave="marco" style="margin-top:12px">
           <button role="radio" data-valor="marco">Con marco blanco</button>
           <button role="radio" data-valor="sangre">A sangre</button>
         </div>
-        <p class="pista">Arrastrá la foto en la vista previa para encuadrarla. Que la línea blanca del corte no pase por una cara.</p>
+        <p class="pista" id="pista-sin-foto" hidden>Esta plantilla no lleva foto. Si cargás una, queda guardada para esta página.</p>
+        <p class="pista">Arrastrá la foto en la vista previa para encuadrarla. Que la línea blanca del corte no pase por una cara. Si elegís varias fotos juntas, cada una suma una página al carrusel.</p>
         <label class="campo" style="margin-top:12px"><span>Crédito de la foto <em>opcional</em></span><input type="text" data-clave="credito" placeholder="Foto: Gentileza"></label>
       </div>
 
       <div class="paso">
-        <h2><i>02</i> PLANTILLA Y FORMATO</h2>
+        <h2><i>02</i> PLANTILLA <span class="h-pag"></span></h2>
         <div class="plantillas" role="radiogroup" id="plantillas"></div>
         <div class="seg" role="radiogroup" data-clave="fmt">
           <button role="radio" data-valor="4:5">Feed<small>4:5</small></button>
@@ -278,12 +321,13 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
         <div data-ver="texto">
           <label class="campo"><span>Título de la placa</span><input type="text" data-clave="textoTitulo"></label>
           <label class="campo"><span>Texto <em>un guion al inicio = viñeta</em></span><textarea data-clave="textoCuerpo" rows="5"></textarea></label>
-          <label class="campo"><span>Número de placa <em>opcional</em></span><input type="text" data-clave="pagina" maxlength="7" placeholder="2/5"></label>
+          <label class="campo"><span>Número de placa <em>en carruseles va solo</em></span><input type="text" data-clave="pagina" maxlength="7" placeholder="2/5"></label>
         </div>
+        <label class="campo" data-ver="simple"><span>Texto <em>LADO A + este texto · foto opcional</em></span><textarea data-clave="textoSimple" rows="6" placeholder="Escribí el texto de esta página"></textarea></label>
         <label class="campo" data-ver="noticia urgente"><span>Bajada <em>opcional</em></span><textarea data-clave="bajada" rows="2" placeholder="Un resumen corto con el dato más importante"></textarea></label>
         <div class="fila" style="justify-content:space-between">
           <label class="fila" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="conFecha" style="width:18px;height:18px;accent-color:var(--naranja)"> Mostrar fecha</label>
-          <label class="fila" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="deslizar" style="width:18px;height:18px;accent-color:var(--naranja)"> Carrusel: “Deslizá”</label>
+          <label class="fila solo-una" id="op-deslizar" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="deslizar" style="width:18px;height:18px;accent-color:var(--naranja)"> “Deslizá”</label>
         </div>
       </div>
 
@@ -301,13 +345,13 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
         <h2><i>05</i> PUBLICAR EN</h2>
         <div class="destinos">
           <label class="destino" id="d-instagram"><input type="checkbox" data-destino="instagram"><span><b>Instagram</b><small id="d-ig-txt">Feed</small></span><span class="pill">CONECTADO</span></label>
-          <label class="destino" id="d-facebook"><input type="checkbox" data-destino="facebook"><span><b>Facebook</b><small>Página</small></span><span class="pill">CONECTADO</span></label>
+          <label class="destino" id="d-facebook"><input type="checkbox" data-destino="facebook"><span><b>Facebook</b><small id="d-fb-txt">Página</small></span><span class="pill">CONECTADO</span></label>
           <label class="destino" id="d-web"><input type="checkbox" data-destino="web" checked><span><b>Web de LADO A</b><small>Portada y sección</small></span><span class="pill">LISTO</span></label>
         </div>
       </div>
 
       <div class="acciones">
-        <button class="btn btn-borde" id="descargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar placa</button>
+        <button class="btn btn-borde" id="descargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="txt-descargar">Descargar placa</span></button>
         <button class="btn btn-tinta" id="publicar" data-solo-servidor><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 9 14M22 3l-7 19-3-8-8-3z"/></svg>Publicar</button>
       </div>
       <p class="pista" id="pista-sin-conexion" hidden>Estás usando el generador sin conexión: podés armar y descargar placas. Para publicar en Instagram, Facebook y la web, entrá a la Redacción del sitio.</p>
@@ -339,24 +383,47 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const M = window.LADOA_MARCA;
 const FOTO_EJEMPLO = 'assets/foto-ejemplo.jpg';
-const GUARDADO = 'ladoa-redaccion-v1';
+const GUARDADO = 'ladoa-redaccion-v2';
+const MAX_PAGINAS = 10;
+const COMUNES = ['fmt', 'seccion', 'ciudad', 'conFecha', 'copy', 'cuerpo'];   // valen para toda la publicación
+const BASE_PAGINA = { tpl:'simple', marco:'marco', titulo:'', bajada:'', etiqueta:'Último momento', hora:'', cita:'', autor:'', cargo:'',
+  numero:'', dato:'', fuente:'', textoTitulo:'', textoCuerpo:'', pagina:'', textoSimple:'', credito:'', deslizar:false };
 const EJEMPLO = {
-  tpl:'noticia', fmt:'4:5', marco:'marco', seccion:'Policiales', ciudad:'Río Grande',
-  titulo:'Una camioneta terminó adentro de un comercio', bajada:'',
-  etiqueta:'Último momento', hora:'', cita:'Acá va la frase textual, entre comillas y sin editorializar', autor:'Nombre Apellido', cargo:'Cargo o rol',
-  numero:'73%', dato:'Acá va qué mide el número y por qué importa', fuente:'Fuente del dato',
-  textoTitulo:'Lo que se sabe', textoCuerpo:'- Primer dato clave, contado en una frase corta.\n- Segundo dato: lo más importante.\n- Tercer dato o contexto que ayude a entender qué pasó.',
-  pagina:'2/5', credito:'', conFecha:true, deslizar:false, copy:'', cuerpo:''
+  comun:{ fmt:'4:5', seccion:'Policiales', ciudad:'Río Grande', conFecha:true, copy:'', cuerpo:'' },
+  paginas:[Object.assign({}, BASE_PAGINA, { tpl:'noticia', titulo:'Una camioneta terminó adentro de un comercio' })]
 };
-let S = Object.assign({}, EJEMPLO);
-let foto = null, fotoArchivo = null;
-const vista = { zoom:1, fx:0, fy:0 };
+const PLANTILLA_NUEVA = {
+  noticia:{ titulo:'Título de la nota' }, urgente:{ titulo:'Título urgente' },
+  cita:{ cita:'Acá va la frase textual, entre comillas y sin editorializar', autor:'Nombre Apellido', cargo:'Cargo o rol' },
+  dato:{ numero:'73%', dato:'Acá va qué mide el número y por qué importa', fuente:'Fuente del dato' },
+  texto:{ textoTitulo:'Lo que se sabe', textoCuerpo:'- Primer dato clave.\n- Segundo dato.\n- Tercer dato.' },
+  simple:{ textoSimple:'Escribí acá el texto de esta página.' }
+};
+let D = JSON.parse(JSON.stringify(EJEMPLO));
+let actual = 0;
+let fotos = [null];                       // por página: Image o null
+let vistas = [{ zoom:1, fx:0, fy:0 }];    // encuadre de la foto de cada página
 let pan = null, servidor = false, redes = {}, primeraVez = true;
-try { const g = JSON.parse(localStorage.getItem(GUARDADO) || 'null'); if (g) { S = Object.assign({}, EJEMPLO, g); primeraVez = false; } } catch (e) {}
+try {
+  const g = JSON.parse(localStorage.getItem(GUARDADO) || 'null');
+  if (g && g.comun && Array.isArray(g.paginas) && g.paginas.length) {
+    D = { comun:Object.assign({}, EJEMPLO.comun, g.comun), paginas:g.paginas.slice(0, MAX_PAGINAS).map(p => Object.assign({}, BASE_PAGINA, p)) };
+    fotos = D.paginas.map(() => null); vistas = D.paginas.map(() => ({ zoom:1, fx:0, fy:0 })); primeraVez = false;
+  }
+} catch (e) {}
 const ahora = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-if (!S.hora) S.hora = ahora();
-S.fecha = Placas.hoy();
-function guardar() { try { const c = Object.assign({}, S); delete c.fecha; localStorage.setItem(GUARDADO, JSON.stringify(c)); } catch (e) {} }
+D.paginas.forEach(p => { if (!p.hora) p.hora = ahora(); });
+function guardar() { try { localStorage.setItem(GUARDADO, JSON.stringify(D)); } catch (e) {} }
+const P = () => D.paginas[actual];
+const valor = k => COMUNES.includes(k) ? D.comun[k] : P()[k];
+/* Estado completo de una página: datos comunes + los suyos + número de página y "Deslizá" automáticos */
+function estado(i) {
+  const N = D.paginas.length, p = D.paginas[i];
+  const s = Object.assign({}, D.comun, p, { fecha:Placas.hoy() });
+  if (N > 1) { s.deslizar = i < N - 1; if (!(p.pagina || '').trim()) s.pagina = `${i + 1}/${N}`; }
+  return s;
+}
+const vistaDe = i => vistas[i] || (vistas[i] = { zoom:1, fx:0, fy:0 });
 
 /* ---------------- servidor ---------------- */
 async function api(ruta, opts = {}) {
@@ -372,108 +439,216 @@ async function revisarServidor() {
 
 /* ---------------- placa ---------------- */
 const cv = $('#c'), ctx = cv.getContext('2d');
-let raf = 0, miniT = 0, igT = 0;
+const NOMBRES = { noticia:'Noticia', urgente:'Último momento', cita:'Cita', dato:'Dato', texto:'Texto', simple:'Simple' };
+const SIN_FOTO = t => t === 'dato' || t === 'texto';
+let raf = 0, miniT = 0, tiraT = 0, igT = 0;
+const opciones = (i, extra) => Object.assign({ tpl:D.paginas[i].tpl, fmt:D.comun.fmt, S:estado(i), foto:fotos[i], vista:vistaDe(i) }, extra);
+/* Completa los campos vacíos de una plantilla con el texto de ejemplo */
+function conEjemplo(s, tpl) {
+  const n = PLANTILLA_NUEVA[tpl] || {}, r = Object.assign({}, s);
+  Object.keys(n).forEach(k => { if (!String(r[k] || '').trim()) r[k] = n[k]; });
+  return r;
+}
 function dibujar() {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(() => {
-    const H = Placas.alto(S.fmt); if (cv.height !== H) cv.height = H;
+    const H = Placas.alto(D.comun.fmt); if (cv.height !== H) cv.height = H;
     pan = null;
-    Placas.render(ctx, { tpl:S.tpl, fmt:S.fmt, S, foto, vista, alRegistrar:r => { pan = r; } });
-    const sinFoto = S.tpl === 'dato' || S.tpl === 'texto';
-    $('#meta').textContent = `1080 × ${H} · ` + (sinFoto ? 'Esta plantilla no usa foto' : foto ? 'Arrastrá la foto para encuadrarla' : 'Elegí una foto');
+    Placas.render(ctx, opciones(actual, { alRegistrar:r => { pan = r; } }));
+    const t = P().tpl;
+    $('#meta').textContent = `1080 × ${H} · ` + (SIN_FOTO(t) ? 'Esta plantilla no usa foto' : fotos[actual] ? 'Arrastrá la foto para encuadrarla' : t === 'simple' ? 'La foto es opcional' : 'Elegí una foto');
+    clearTimeout(tiraT); tiraT = setTimeout(tira, 90);
     clearTimeout(miniT); miniT = setTimeout(miniaturas, 160);
     clearTimeout(igT); igT = setTimeout(vistaInstagram, 220);
   });
 }
 function miniaturas() {
-  const H = Placas.alto(S.fmt);
+  const S = estado(actual), w = 216, h = Math.round(w * Placas.alto(D.comun.fmt) / 1080);
   $$('#plantillas canvas').forEach(c => {
-    const w = 216, h = Math.round(w * H / 1080); if (c.height !== h) c.height = h;
-    Placas.render(c.getContext('2d'), { tpl:c.dataset.tpl, fmt:S.fmt, S, foto, vista, escala:w / 1080 });
+    if (c.height !== h) c.height = h;
+    Placas.render(c.getContext('2d'), { tpl:c.dataset.tpl, fmt:D.comun.fmt, S:conEjemplo(S, c.dataset.tpl), foto:fotos[actual], vista:vistaDe(actual), escala:w / 1080 });
   });
 }
 function vistaInstagram() {
   if ($('#ig').hidden) return;
+  const N = D.paginas.length;
   $('#ig-img').src = cv.toDataURL('image/jpeg', .8);
-  const copy = (S.copy || '').trim();
+  $('#ig-ant').hidden = actual === 0; $('#ig-sig').hidden = actual >= N - 1;
+  $('#ig-cuenta').hidden = $('#ig-nav').hidden = N < 2;
+  $('#ig-cuenta').textContent = `${actual + 1}/${N}`;
+  $('#ig-nav').innerHTML = D.paginas.map((_, i) => `<i class="${i === actual ? 'on' : ''}"></i>`).join('');
+  const copy = (D.comun.copy || '').trim();
   $('#ig-copy').innerHTML = copy ? '<b>ladoa</b> ' + copy.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c])).replace(/(#[\p{L}\p{N}_]+)/gu, '<span style="color:#00376b">$1</span>') : '<span style="color:#999">El copy aparece acá.</span>';
 }
+$('#ig-ant').addEventListener('click', () => irA(actual - 1));
+$('#ig-sig').addEventListener('click', () => irA(actual + 1));
+
+/* ---------------- páginas del carrusel ---------------- */
+function armarTira() {
+  $('#pag-lista').innerHTML = D.paginas.map((p, i) => `<button class="pag" data-i="${i}" aria-label="Página ${i + 1}: ${NOMBRES[p.tpl]}"><canvas width="112" height="140"></canvas><b>${i + 1}</b></button>`).join('');
+  tira();
+}
+function tira() {
+  const bs = $$('#pag-lista .pag');
+  if (bs.length !== D.paginas.length) return armarTira();
+  if (bs.length < 2) return;
+  const w = 112, h = Math.round(w * Placas.alto(D.comun.fmt) / 1080);
+  bs.forEach((b, i) => {
+    b.setAttribute('aria-current', String(i === actual));
+    b.setAttribute('aria-label', `Página ${i + 1}: ${NOMBRES[D.paginas[i].tpl]}`);
+    const c = b.querySelector('canvas'); if (c.height !== h) c.height = h;
+    Placas.render(c.getContext('2d'), opciones(i, { escala:w / 1080 }));
+  });
+}
+function irA(i) {
+  actual = Math.max(0, Math.min(D.paginas.length - 1, i));
+  sincronizar(true); dibujar();
+}
+const LIMITE = `Instagram acepta hasta ${MAX_PAGINAS} páginas por publicación.`;
+const paginaNueva = extra => Object.assign({}, BASE_PAGINA, { marco:P().marco, hora:ahora() }, extra);
+function agregarPagina(p) { D.paginas.push(p); fotos.push(null); vistas.push({ zoom:1, fx:0, fy:0 }); return D.paginas.length - 1; }
+$('#pag-lista').addEventListener('click', e => { const b = e.target.closest('.pag'); if (b) irA(+b.dataset.i); });
+$('#pag-mas').addEventListener('click', () => {
+  if (D.paginas.length >= MAX_PAGINAS) return aviso(LIMITE);
+  const i = agregarPagina(paginaNueva(PLANTILLA_NUEVA.simple));
+  guardar(); irA(i);
+  aviso(`Página ${i + 1} agregada. Elegí su plantilla.`);
+});
+$('#pag-acc').addEventListener('click', e => {
+  const b = e.target.closest('[data-acc]'); if (!b || b.disabled) return;
+  const N = D.paginas.length, i = actual, listas = [D.paginas, fotos, vistas];
+  const mover = a => { listas.forEach(l => l.splice(a, 0, l.splice(i, 1)[0])); actual = a; };
+  switch (b.dataset.acc) {
+    case 'izq': if (i > 0) mover(i - 1); break;
+    case 'der': if (i < N - 1) mover(i + 1); break;
+    case 'dup':
+      if (N >= MAX_PAGINAS) return aviso(LIMITE);
+      D.paginas.splice(i + 1, 0, JSON.parse(JSON.stringify(D.paginas[i])));
+      fotos.splice(i + 1, 0, fotos[i]); vistas.splice(i + 1, 0, Object.assign({}, vistaDe(i)));
+      actual = i + 1; break;
+    case 'borrar':
+      if (N < 2 || !confirm(`¿Borrar la página ${i + 1}?`)) return;
+      listas.forEach(l => l.splice(i, 1)); actual = Math.min(i, N - 2); break;
+  }
+  guardar(); armarTira(); sincronizar(true); dibujar();
+});
 
 /* ---------------- formulario ---------------- */
-const NOMBRES = { noticia:'Noticia', urgente:'Último momento', cita:'Cita', dato:'Dato', texto:'Texto' };
 $('#plantillas').innerHTML = Placas.PLANTILLAS.map(t => `<button role="radio" data-tpl="${t}"><canvas data-tpl="${t}" width="216" height="270"></canvas><span>${NOMBRES[t]}</span></button>`).join('');
 $('#sel-seccion').innerHTML = Placas.SECCIONES.map(s => `<option>${s}</option>`).join('');
 $('#sel-ciudad').innerHTML = '<option value="">Toda la provincia</option>' + Placas.CIUDADES.map(c => `<option>${c}</option>`).join('');
-function sincronizar() {
-  document.body.className = 'v-' + S.tpl;
-  $$('#plantillas button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.tpl === S.tpl)));
-  $$('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.valor === S[g.dataset.clave]))));
+function sincronizar(forzar) {
+  const p = P(), N = D.paginas.length, historia = D.comun.fmt === '9:16';
+  document.body.className = 'v-' + p.tpl;
+  $('#armar').classList.toggle('multi', N > 1);
+  $$('#plantillas button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.tpl === p.tpl)));
+  $$('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.valor === valor(g.dataset.clave)))));
   $$('[data-clave]').forEach(el => {
     if (el.classList.contains('seg')) return;
-    const k = el.dataset.clave;
-    if (el.type === 'checkbox') el.checked = !!S[k];
-    else if (document.activeElement !== el) el.value = S[k] ?? '';
+    const v = valor(el.dataset.clave);
+    if (el.type === 'checkbox') el.checked = !!v;
+    else if (forzar || document.activeElement !== el) el.value = v ?? '';
   });
-  $('#zoom').value = vista.zoom;
-  $('#d-ig-txt').textContent = S.fmt === '9:16' ? 'Historia' : 'Feed';
+  $('#zoom').value = vistaDe(actual).zoom;
+  $('#d-ig-txt').textContent = N > 1 ? (historia ? `${N} historias, una por página` : `Carrusel de ${N} fotos`) : (historia ? 'Historia' : 'Feed');
+  $('#d-fb-txt').textContent = N > 1 ? `Publicación con ${N} fotos` : 'Página';
+  $('#op-deslizar').hidden = N > 1;
+  $('#pista-sin-foto').hidden = !SIN_FOTO(p.tpl);
+  $$('.h-pag').forEach(el => { el.textContent = N > 1 ? `· página ${actual + 1} de ${N}` : ''; });
+  $('#paginas').classList.toggle('una', N < 2);
+  $('#pag-mas').innerHTML = N < 2 ? '+ Agregar página <small>(carrusel)</small>' : '+<br>Página';
+  $('#pag-mas').disabled = N >= MAX_PAGINAS;
+  $('#pag-acc').hidden = N < 2;
+  $('#pag-info').textContent = `Página ${actual + 1} de ${N}`;
+  $('[data-acc="izq"]').disabled = actual === 0;
+  $('[data-acc="der"]').disabled = actual >= N - 1;
+  $('[data-acc="dup"]').disabled = N >= MAX_PAGINAS;
+  $('#txt-descargar').textContent = N > 1 ? `Descargar las ${N} placas` : 'Descargar placa';
   contarCopy();
 }
-function cambiar(k, v) { S[k] = v; guardar(); dibujar(); if (k === 'copy') contarCopy(); }
-$('#plantillas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.tpl = b.dataset.tpl; guardar(); sincronizar(); dibujar(); });
-$$('.seg').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[g.dataset.clave] = b.dataset.valor; guardar(); sincronizar(); dibujar(); }));
+function poner(k, v) { if (COMUNES.includes(k)) D.comun[k] = v; else P()[k] = v; }
+function cambiar(k, v) { poner(k, v); guardar(); dibujar(); if (k === 'copy') contarCopy(); }
+$('#plantillas').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = P(); if (p.tpl === b.dataset.tpl) return;
+  p.tpl = b.dataset.tpl; Object.assign(p, conEjemplo(p, p.tpl));
+  guardar(); sincronizar(true); dibujar();
+});
+$$('.seg').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; poner(g.dataset.clave, b.dataset.valor); guardar(); sincronizar(); dibujar(); }));
 $$('[data-clave]').forEach(el => {
   if (el.classList.contains('seg')) return;
   el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => cambiar(el.dataset.clave, el.type === 'checkbox' ? el.checked : el.value));
 });
 function contarCopy() {
-  const t = S.copy || '', n = t.length, h = (t.match(/#[\p{L}\p{N}_]+/gu) || []).length;
+  const t = D.comun.copy || '', n = t.length, h = (t.match(/#[\p{L}\p{N}_]+/gu) || []).length;
   $('#cuenta-copy').textContent = `${n} / 2200`; $('#cuenta-copy').className = n > 2200 ? 'mal' : '';
   $('#cuenta-hash').textContent = `${h} / 30 hashtags`; $('#cuenta-hash').className = h > 30 ? 'mal' : '';
 }
 const hashtag = t => '#' + String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '');
-function tituloNota() {
-  if (S.tpl === 'cita') return `“${(S.cita || '').trim()}”${S.autor ? ', dijo ' + S.autor.trim() : ''}`;
-  if (S.tpl === 'dato') return `${(S.numero || '').trim()} ${(S.dato || '').trim()}`.trim();
-  if (S.tpl === 'texto') return (S.textoTitulo || '').trim();
-  return (S.titulo || '').trim();
+const recortar = (t, n) => t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…';
+function tituloDe(p) {
+  if (p.tpl === 'cita') return (p.cita || '').trim() ? `“${p.cita.trim()}”${(p.autor || '').trim() ? ', dijo ' + p.autor.trim() : ''}` : '';
+  if (p.tpl === 'dato') return `${(p.numero || '').trim()} ${(p.dato || '').trim()}`.trim();
+  if (p.tpl === 'texto') return (p.textoTitulo || '').trim();
+  if (p.tpl === 'simple') return recortar(((p.textoSimple || '').trim().split('\n')[0] || '').trim(), 180);
+  return (p.titulo || '').trim();
 }
+const tituloNota = () => D.paginas.map(tituloDe).find(Boolean) || '';
 $('#armar-copy').addEventListener('click', () => {
-  const partes = [tituloNota()];
-  if ((S.bajada || '').trim() && (S.tpl === 'noticia' || S.tpl === 'urgente')) partes.push(S.bajada.trim());
-  if (S.ciudad) partes.push(`📍 ${S.ciudad}, Tierra del Fuego AIAS`);
-  partes.push(['#LadoA', '#TierraDelFuegoAIAS', S.ciudad ? hashtag(S.ciudad) : '', hashtag(S.seccion)].filter(Boolean).join(' '));
+  const p0 = D.paginas[0], c = D.comun, partes = [tituloNota()];
+  if ((p0.bajada || '').trim() && (p0.tpl === 'noticia' || p0.tpl === 'urgente')) partes.push(p0.bajada.trim());
+  if (D.paginas.length > 1 && c.fmt !== '9:16') partes.push('Deslizá para ver más 👉');
+  if (c.ciudad) partes.push(`📍 ${c.ciudad}, Tierra del Fuego AIAS`);
+  partes.push(['#LadoA', '#TierraDelFuegoAIAS', c.ciudad ? hashtag(c.ciudad) : '', hashtag(c.seccion)].filter(Boolean).join(' '));
   cambiar('copy', partes.filter(Boolean).join('\n\n')); sincronizar();
 });
+/* Textos de ejemplo que no deberían salir publicados */
+const TEXTOS_EJEMPLO = new Set(Object.entries(PLANTILLA_NUEVA).flatMap(([t, o]) => Object.entries(o).filter(([k]) => k !== 'numero' && k !== 'textoTitulo').map(([, v]) => v)));
+const paginaConEjemplo = () => D.paginas.findIndex(p => Object.keys(PLANTILLA_NUEVA[p.tpl] || {}).some(k => TEXTOS_EJEMPLO.has(String(p[k] || '').trim())));
 
 /* ---------------- foto ---------------- */
-function cargarFoto(src, archivo) {
+function cargarFoto(src, i, avisar) {
   const img = new Image();
-  img.onload = () => { foto = img; fotoArchivo = archivo || null; vista.zoom = 1; vista.fx = 0; vista.fy = 0; sincronizar(); dibujar(); if (archivo) aviso('Foto cargada. Arrastrala para encuadrar.'); };
+  img.onload = () => {
+    fotos[i] = img; vistas[i] = { zoom:1, fx:0, fy:0 };
+    if (i === actual) sincronizar();
+    dibujar();
+    if (avisar) aviso(SIN_FOTO(D.paginas[i].tpl) ? 'Foto cargada. Esta plantilla no lleva foto: probá Noticia, Cita o Simple.' : 'Foto cargada. Arrastrala para encuadrar.');
+  };
   img.onerror = () => aviso('No se pudo abrir esa imagen.');
   img.src = src;
 }
-function cargarArchivo(f) { if (f && /^image\//.test(f.type)) cargarFoto(URL.createObjectURL(f), f); }
+/* Una foto va a la página actual; si son varias, cada una suma una página al carrusel */
+function cargarArchivos(lista) {
+  const imgs = [...(lista || [])].filter(f => f && /^image\//.test(f.type));
+  if (!imgs.length) return;
+  cargarFoto(URL.createObjectURL(imgs[0]), actual, imgs.length === 1);
+  const lugar = MAX_PAGINAS - D.paginas.length, extra = imgs.slice(1, 1 + lugar);
+  extra.forEach(f => cargarFoto(URL.createObjectURL(f), agregarPagina(paginaNueva({ tpl:'simple' })), false));
+  if (extra.length) { guardar(); armarTira(); sincronizar(); }
+  if (imgs.length > 1) aviso(imgs.length - 1 > lugar ? `${LIMITE} Quedaron afuera ${imgs.length - 1 - lugar} fotos.` : `Listo: ${extra.length} páginas nuevas con foto.`);
+}
 $('#elegir-foto').addEventListener('click', () => $('#archivo').click());
-$('#archivo').addEventListener('change', e => { cargarArchivo(e.target.files[0]); e.target.value = ''; });
-$('#quitar-foto').addEventListener('click', () => { foto = null; fotoArchivo = null; dibujar(); });
-$('#zoom').addEventListener('input', e => { vista.zoom = +e.target.value; dibujar(); });
+$('#archivo').addEventListener('change', e => { cargarArchivos(e.target.files); e.target.value = ''; });
+$('#quitar-foto').addEventListener('click', () => { fotos[actual] = null; dibujar(); });
+$('#zoom').addEventListener('input', e => { vistaDe(actual).zoom = +e.target.value; dibujar(); });
 const lienzo = $('#lienzo');
 ['dragenter', 'dragover'].forEach(t => lienzo.addEventListener(t, e => { e.preventDefault(); lienzo.classList.add('encima'); }));
 ['dragleave', 'drop'].forEach(t => lienzo.addEventListener(t, e => { e.preventDefault(); lienzo.classList.remove('encima'); }));
-lienzo.addEventListener('drop', e => cargarArchivo(e.dataTransfer.files[0]));
-window.addEventListener('paste', e => { const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/')); if (it) cargarArchivo(it.getAsFile()); });
+lienzo.addEventListener('drop', e => cargarArchivos(e.dataTransfer.files));
+window.addEventListener('paste', e => { const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/')); if (it) cargarArchivos([it.getAsFile()]); });
 const dedos = new Map(); let pellizco = null;
 cv.addEventListener('pointerdown', e => {
-  if (!foto || S.tpl === 'dato' || S.tpl === 'texto') return;
+  if (!fotos[actual] || SIN_FOTO(P().tpl)) return;
   cv.setPointerCapture(e.pointerId); dedos.set(e.pointerId, { x:e.clientX, y:e.clientY }); cv.classList.add('arrastrando');
-  if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d:Math.hypot(a.x - b.x, a.y - b.y), z:vista.zoom }; }
+  if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pellizco = { d:Math.hypot(a.x - b.x, a.y - b.y), z:vistaDe(actual).zoom }; }
 });
 cv.addEventListener('pointermove', e => {
   if (!dedos.has(e.pointerId)) return;
-  const p = dedos.get(e.pointerId), k = 1080 / cv.getBoundingClientRect().width, dx = (e.clientX - p.x) * k, dy = (e.clientY - p.y) * k;
+  const p = dedos.get(e.pointerId), k = 1080 / cv.getBoundingClientRect().width, dx = (e.clientX - p.x) * k, dy = (e.clientY - p.y) * k, v = vistaDe(actual);
   p.x = e.clientX; p.y = e.clientY;
-  if (dedos.size === 2 && pellizco) { const [a, b] = [...dedos.values()]; vista.zoom = Math.min(3, Math.max(1, pellizco.z * Math.hypot(a.x - b.x, a.y - b.y) / pellizco.d)); $('#zoom').value = vista.zoom; }
-  else if (dedos.size === 1 && pan) { if (pan.mx > .5) vista.fx = Math.min(1, Math.max(-1, vista.fx + dx / pan.mx)); if (pan.my > .5) vista.fy = Math.min(1, Math.max(-1, vista.fy + dy / pan.my)); }
+  if (dedos.size === 2 && pellizco) { const [a, b] = [...dedos.values()]; v.zoom = Math.min(3, Math.max(1, pellizco.z * Math.hypot(a.x - b.x, a.y - b.y) / pellizco.d)); $('#zoom').value = v.zoom; }
+  else if (dedos.size === 1 && pan) { if (pan.mx > .5) v.fx = Math.min(1, Math.max(-1, v.fx + dx / pan.mx)); if (pan.my > .5) v.fy = Math.min(1, Math.max(-1, v.fy + dy / pan.my)); }
   dibujar();
 });
 const soltarDedo = e => { dedos.delete(e.pointerId); if (dedos.size < 2) pellizco = null; if (!dedos.size) cv.classList.remove('arrastrando'); };
@@ -488,30 +663,43 @@ $$('.vistas button').forEach(b => b.addEventListener('click', () => {
 }));
 
 /* ---------------- exportar ---------------- */
-function placaFinal(tipo, calidad) {
-  cancelAnimationFrame(raf);
-  const H = Placas.alto(S.fmt); if (cv.height !== H) cv.height = H;
-  Placas.render(ctx, { tpl:S.tpl, fmt:S.fmt, S, foto, vista, alRegistrar:r => { pan = r; } });
-  return cv.toDataURL(tipo, calidad);
+function imagenDe(i, tipo, calidad) {                // la placa de una página, a tamaño real
+  const c = document.createElement('canvas'); c.width = 1080; c.height = Placas.alto(D.comun.fmt);
+  Placas.render(c.getContext('2d'), opciones(i));
+  return c.toDataURL(tipo, calidad);
 }
-function fotoParaWeb() {                         // la foto original, achicada a 1600 px de ancho, para la nota de la web
-  if (!foto || S.tpl === 'dato' || S.tpl === 'texto') return null;
-  const w = Math.min(1600, foto.naturalWidth), h = Math.round(foto.naturalHeight * w / foto.naturalWidth);
-  const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(foto, 0, 0, w, h);
+function fotoParaWeb() {                             // la primera foto del carrusel, achicada a 1600 px, para la nota de la web
+  const i = D.paginas.findIndex((p, k) => fotos[k] && !SIN_FOTO(p.tpl));
+  if (i < 0) return null;
+  const f = fotos[i], w = Math.min(1600, f.naturalWidth), h = Math.round(f.naturalHeight * w / f.naturalWidth);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(f, 0, 0, w, h);
   return c.toDataURL('image/jpeg', .86);
 }
-function nombreArchivo() {
-  const d = new Date(), p = n => String(n).padStart(2, '0');
-  return `ladoa-${S.tpl}-${S.fmt.replace(':', 'x')}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.png`;
+function nombreArchivo(i) {
+  const d = new Date(), p = n => String(n).padStart(2, '0'), N = D.paginas.length, tpl = D.paginas[i].tpl, fmt = D.comun.fmt.replace(':', 'x');
+  const cuando = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+  return N > 1 ? `ladoa-${fmt}-${cuando}-${p(i + 1)}-de-${p(N)}-${tpl}.png` : `ladoa-${tpl}-${fmt}-${cuando}.png`;
 }
-$('#descargar').addEventListener('click', () => {
-  placaFinal('image/png');
-  cv.toBlob(b => {
-    if (!b) return aviso('No se pudo generar la imagen.');
-    const a = document.createElement('a'), url = URL.createObjectURL(b), n = nombreArchivo();
-    a.href = url; a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    aviso('Descargada: ' + n);
-  }, 'image/png');
+function blobDe(dataUrl) {
+  const [cab, b64] = dataUrl.split(','), bin = atob(b64), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new Blob([u], { type:cab.slice(5, cab.indexOf(';')) });
+}
+const espera = ms => new Promise(r => setTimeout(r, ms));
+$('#descargar').addEventListener('click', async () => {
+  const N = D.paginas.length;
+  const archivos = D.paginas.map((_, i) => new File([blobDe(imagenDe(i, 'image/png'))], nombreArchivo(i), { type:'image/png' }));
+  dibujar();
+  /* En el celular: el menú de compartir, para guardarlas en la galería o mandarlas directo a Instagram */
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files:archivos })) {
+    try { await navigator.share({ files:archivos }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  for (let i = 0; i < N; i++) {
+    const a = document.createElement('a'), url = URL.createObjectURL(archivos[i]);
+    a.href = url; a.download = archivos[i].name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 8000);
+    if (i < N - 1) await espera(450);
+  }
+  aviso(N > 1 ? `Listo: ${N} placas descargadas.` : 'Descargada: ' + archivos[0].name);
 });
 
 /* ---------------- publicar ---------------- */
@@ -526,22 +714,31 @@ function filaEstado(nombre, estado, detalle) {
 const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 $('#publicar').addEventListener('click', async () => {
   const destinos = {}; $$('[data-destino]').forEach(i => { destinos[i.dataset.destino] = i.checked && !i.disabled; });
-  const titulo = tituloNota();
+  const titulo = tituloNota(), N = D.paginas.length, historia = D.comun.fmt === '9:16', p0 = D.paginas[0];
   if (!titulo) return aviso('Falta el título.');
   if (!destinos.web && !destinos.instagram && !destinos.facebook) return aviso('Elegí dónde publicar.');
-  if ((destinos.instagram || destinos.facebook) && !(S.copy || '').trim() && !confirm('La publicación no tiene copy. ¿Publicar igual?')) return;
-  const nombres = { instagram:'Instagram', facebook:'Facebook', web:'Web de LADO A' };
+  const ej = paginaConEjemplo();
+  if (ej >= 0 && !confirm(N > 1 ? `La página ${ej + 1} todavía tiene texto de ejemplo. ¿Publicar igual?` : 'La placa todavía tiene texto de ejemplo. ¿Publicar igual?')) return irA(ej);
+  if ((destinos.instagram || destinos.facebook) && !(D.comun.copy || '').trim() && !confirm('La publicación no tiene copy. ¿Publicar igual?')) return;
+  const envio = {
+    instagram:['Instagram', N > 1 ? (historia ? `Subiendo ${N} historias…` : `Subiendo el carrusel de ${N} fotos…`) : 'Enviando…'],
+    facebook:['Facebook', N > 1 ? `Subiendo ${N} fotos…` : 'Enviando…'],
+    web:['Web de LADO A', 'Guardando…']
+  };
   const dlg = $('#progreso');
   $('#progreso-titulo').textContent = 'Publicando…'; $('#cerrar-progreso').hidden = true;
-  $('#progreso-lista').innerHTML = Object.keys(nombres).filter(k => destinos[k]).map(k => filaEstado(nombres[k], 'giro', 'Enviando…')).join('');
+  $('#progreso-lista').innerHTML = Object.keys(envio).filter(k => destinos[k]).map(k => filaEstado(envio[k][0], 'giro', envio[k][1])).join('');
   dlg.showModal();
+  await espera(40);                                   // que se vea el diálogo antes de armar las imágenes
   try {
     const r = await api('/api/publicar', { method:'POST', body:JSON.stringify({
-      placa:placaFinal('image/jpeg', .92), foto:fotoParaWeb(), titulo, bajada:(S.tpl === 'noticia' || S.tpl === 'urgente') ? S.bajada : '',
-      seccion:S.seccion, ciudad:S.ciudad, copy:S.copy, cuerpo:S.cuerpo, plantilla:S.tpl, formato:S.fmt, destinos }) });
+      placas:D.paginas.map((_, i) => imagenDe(i, 'image/jpeg', .9)), foto:fotoParaWeb(), titulo,
+      bajada:(p0.tpl === 'noticia' || p0.tpl === 'urgente') ? p0.bajada : '',
+      seccion:D.comun.seccion, ciudad:D.comun.ciudad, copy:D.comun.copy, cuerpo:D.comun.cuerpo, plantilla:p0.tpl, formato:D.comun.fmt, destinos }) });
     const n = r.nota, filas = [];
-    if (destinos.instagram) filas.push(n.instagram && !n.instagram.error ? filaEstado('Instagram', 'ok', n.instagram.url ? `<a href="${esc(n.instagram.url)}" target="_blank" rel="noopener">Ver publicación</a>` : 'Publicada') : filaEstado('Instagram', 'mal', esc(n.instagram && n.instagram.error)));
-    if (destinos.facebook) filas.push(n.facebook && !n.facebook.error ? filaEstado('Facebook', 'ok', `<a href="${esc(n.facebook.url)}" target="_blank" rel="noopener">Ver publicación</a>`) : filaEstado('Facebook', 'mal', esc(n.facebook && n.facebook.error)));
+    const ver = (x, txt) => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${txt}</a>` : 'Publicada';
+    if (destinos.instagram) filas.push(n.instagram && !n.instagram.error ? filaEstado('Instagram', 'ok', ver(n.instagram, n.instagram.historias > 1 ? `${n.instagram.historias} historias publicadas` : 'Ver publicación')) : filaEstado('Instagram', 'mal', esc(n.instagram && n.instagram.error)));
+    if (destinos.facebook) filas.push(n.facebook && !n.facebook.error ? filaEstado('Facebook', 'ok', ver(n.facebook, 'Ver publicación')) : filaEstado('Facebook', 'mal', esc(n.facebook && n.facebook.error)));
     if (destinos.web) filas.push(filaEstado('Web de LADO A', 'ok', `<a href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Ver nota</a>`));
     $('#progreso-lista').innerHTML = filas.join('');
     $('#progreso-titulo').textContent = filas.some(f => f.includes('estado mal')) ? 'Publicado con errores' : '¡Publicado!';
@@ -563,8 +760,8 @@ async function cargarPublicadas() {
     if (!lista.length) { cont.innerHTML = '<p class="vacio">Todavía no hay publicaciones.</p>'; return; }
     cont.innerHTML = lista.map(n => {
       const red = (nom, x) => !x ? '' : x.error ? `<span class="marca mal" title="${esc(x.error)}">${nom} ✕</span>` : `<a class="marca ok" href="${esc(x.url || '#')}" target="_blank" rel="noopener">${nom} ✓</a>`;
-      const f = new Date(n.creada).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' });
-      return `<div class="item"><img src="${esc(n.placa)}" alt="" loading="lazy"><div><h3>${esc(n.titulo)}</h3>
+      const f = new Date(n.creada).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' }), np = (n.placas || []).length;
+      return `<div class="item"><div class="mini"><img src="${esc(n.placa)}" alt="" loading="lazy">${np > 1 ? `<span class="n" title="Carrusel de ${np} placas">${np} placas</span>` : ''}</div><div><h3>${esc(n.titulo)}</h3>
         <div class="datos">${esc([n.seccion, n.ciudad, f, n.autor].filter(Boolean).join(' · '))}</div>
         <div class="marcas">${n.web ? `<a class="marca ok" href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Web ✓</a>` : '<span class="marca">Fuera de la web</span>'}${red('Instagram', n.instagram)}${red('Facebook', n.facebook)}
         ${n.web ? `<button class="marca" data-ocultar="${esc(n.id)}" style="border:0;cursor:pointer">Sacar de la web</button>` : ''}</div></div></div>`;
@@ -588,7 +785,7 @@ function mostrarIngreso() { $('#panel').hidden = true; $('#ingreso').hidden = fa
 function mostrarPanel(usuario) {
   $('#ingreso').hidden = true; $('#panel').hidden = false;
   $('#quien').textContent = usuario ? usuario : ''; $('#salir').hidden = !usuario;
-  sincronizar(); dibujar();
+  sincronizar(true); dibujar();
 }
 $('#form-ingreso').addEventListener('submit', async e => {
   e.preventDefault();
@@ -612,7 +809,7 @@ function aplicarRedes(r) {
 }
 
 let avisoT = 0;
-function aviso(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(avisoT); avisoT = setTimeout(() => t.classList.remove('on'), 2800); }
+function aviso(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(avisoT); avisoT = setTimeout(() => t.classList.remove('on'), 3200); }
 
 /* ---------------- arranque ---------------- */
 $('#logo-ingreso').innerHTML = M.logo({ color:'#141414' });
@@ -633,7 +830,7 @@ Placas.listo().then(async () => {
     $('#sin-usuarios').hidden = est.hayUsuarios;
     if (est.usuario) mostrarPanel(est.usuario); else mostrarIngreso();
   }
-  if (primeraVez || !servidor) cargarFoto(FOTO_EJEMPLO);
+  if (primeraVez || !servidor) cargarFoto(FOTO_EJEMPLO, 0);
   document.documentElement.dataset.listo = '1';
 });
 </script>

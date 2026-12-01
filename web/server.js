@@ -19,7 +19,7 @@ const PUBLICO = path.join(__dirname, 'public');
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);                         // detrás de un proxy con https (Render, Railway, Nginx...)
-app.use(express.json({ limit: '25mb' }));
+app.use(express.json({ limit: '40mb' }));                 // hasta 10 placas por publicación
 app.use((req, res, next) => {
   res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' });
   next();
@@ -28,7 +28,26 @@ app.use((req, res, next) => {
 /* ---------------------------- archivos ---------------------------- */
 app.use('/assets', express.static(path.join(PUBLICO, 'assets'), { maxAge: '1d' }));
 app.use('/subidas', express.static(datos.SUBIDAS, { maxAge: '30d', fallthrough: false }));
-app.get(['/redaccion', '/redaccion.html'], (req, res) => res.sendFile(path.join(PUBLICO, 'redaccion.html')));
+/* La Redacción no tiene ningún link en la web: se entra escribiendo la dirección (o desde el ícono en el celular).
+   La dirección se cambia con REDACCION_RUTA. */
+const RUTA = cfg.rutaRedaccion;
+app.get(RUTA === '/redaccion' ? ['/redaccion', '/redaccion.html'] : [RUTA], (req, res) => {
+  const html = fs.readFileSync(path.join(PUBLICO, 'redaccion.html'), 'utf8')
+    .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">')
+    .replace('href="redaccion.webmanifest"', `href="${RUTA.slice(1)}.webmanifest"`);
+  res.set({ 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-cache' }).type('html').send(html);
+});
+app.get(RUTA + '.webmanifest', (req, res) => {          // para instalarla como app en el celular
+  res.set({ 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-cache' }).type('application/manifest+json').send(JSON.stringify({
+    name: 'Redacción · LADO A', short_name: 'Redacción', start_url: RUTA, display: 'standalone',
+    background_color: '#FFFFFF', theme_color: '#FFFFFF', lang: 'es-AR',
+    icons: [
+      { src: '/assets/icono-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/assets/icono-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/assets/icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  }));
+});
 app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(PUBLICO, 'index.html')));
 
 /* Página de una nota: la portada con las etiquetas para compartir (vista previa en WhatsApp, Facebook, X) */
@@ -66,7 +85,7 @@ setInterval(() => {
 }, 30000).unref();
 
 const publica = n => ({ id: n.id, creada: n.creada, titulo: n.titulo, bajada: n.bajada, seccion: n.seccion, ciudad: n.ciudad,
-  foto: n.foto, placa: n.placa, cuerpo: n.cuerpo || n.copy || '', autor: n.firma || 'Redacción LADO A', vistas: vistas[n.id] || 0 });
+  foto: n.foto, placa: n.placa, placas: n.placas || (n.placa ? [n.placa] : []), cuerpo: n.cuerpo || n.copy || '', autor: n.firma || 'Redacción LADO A', vistas: vistas[n.id] || 0 });
 app.post('/api/notas/:id/vista', auth.requiereEncabezado, (req, res) => {
   const id = String(req.params.id).slice(0, 60), clave = req.ip + '|' + id;
   if (Date.now() - (vistoReciente.get(clave) || 0) > 10 * 60 * 1000 && datos.leerNotas().some(n => n.id === id && n.web)) {
@@ -109,6 +128,7 @@ app.get('/api/publicaciones', auth.requiereSesion, (req, res) => {
 });
 
 const limpiarTexto = (t, max) => String(t || '').replace(/\r/g, '').trim().slice(0, max);
+const MAX_PLACAS = 10;                              // el máximo de un carrusel de Instagram
 app.post('/api/publicar', auth.requiereEncabezado, auth.requiereSesion, async (req, res) => {
   const b = req.body || {};
   const destinos = b.destinos || {};
@@ -122,26 +142,33 @@ app.post('/api/publicar', auth.requiereEncabezado, auth.requiereSesion, async (r
     return res.status(400).json({ error: 'Para publicar en redes, PUBLIC_URL tiene que ser la dirección pública del sitio con https (ver README).' });
   }
 
-  const id = datos.nuevoId();
-  let placa, foto;
+  const imagenes = Array.isArray(b.placas) ? b.placas : [b.placa];   // una placa o un carrusel
+  if (!imagenes.length || !imagenes[0]) return res.status(400).json({ error: 'Falta la placa.' });
+  if (imagenes.length > MAX_PLACAS) return res.status(400).json({ error: `Una publicación puede tener hasta ${MAX_PLACAS} placas.` });
+
+  const id = datos.nuevoId(), guardadas = [];
+  let placas, foto;
   try {
-    placa = datos.guardarImagen(b.placa, id + '-placa');
-    foto = b.foto ? datos.guardarImagen(b.foto, id + '-foto') : placa;
-  } catch (e) { return res.status(400).json({ error: e.message }); }
+    placas = imagenes.map((img, i) => { const u = datos.guardarImagen(img, imagenes.length > 1 ? `${id}-placa-${i + 1}` : `${id}-placa`); guardadas.push(u); return u; });
+    foto = b.foto ? datos.guardarImagen(b.foto, id + '-foto') : placas[0];
+  } catch (e) {
+    guardadas.forEach(u => { try { fs.unlinkSync(path.join(datos.SUBIDAS, path.basename(u))); } catch {} });
+    return res.status(400).json({ error: e.message });
+  }
 
   const nota = {
     id, creada: new Date().toISOString(), autor: req.usuario, titulo,
     bajada: limpiarTexto(b.bajada, 400), seccion: limpiarTexto(b.seccion, 40), ciudad: limpiarTexto(b.ciudad, 40),
     copy, cuerpo: limpiarTexto(b.cuerpo, 20000), plantilla: limpiarTexto(b.plantilla, 20), formato: limpiarTexto(b.formato, 8),
-    placa, foto, web: Boolean(destinos.web), facebook: null, instagram: null,
+    placa: placas[0], placas, foto, web: Boolean(destinos.web), facebook: null, instagram: null,
   };
-  const urlImagen = cfg.urlPublica + placa;
+  const urlsImagenes = placas.map(p => cfg.urlPublica + p);
   if (destinos.facebook) {
-    try { nota.facebook = await meta.publicarFacebook({ urlImagen, mensaje: copy }); }
+    try { nota.facebook = await meta.publicarFacebook({ urlsImagenes, mensaje: copy }); }
     catch (e) { nota.facebook = { error: e.message }; console.error('[Facebook]', e.message, e.detalle || ''); }
   }
   if (destinos.instagram) {
-    try { nota.instagram = await meta.publicarInstagram({ urlImagen, copy, historia: nota.formato === '9:16' }); }
+    try { nota.instagram = await meta.publicarInstagram({ urlsImagenes, copy, historia: nota.formato === '9:16' }); }
     catch (e) { nota.instagram = { error: e.message }; console.error('[Instagram]', e.message, e.detalle || ''); }
   }
   const lista = datos.leerNotas();
@@ -168,7 +195,7 @@ app.use((err, req, res, next) => {             // errores (por ejemplo, un cuerp
 if (require.main === module) {
   app.listen(cfg.puerto, () => {
     const r = meta.estado();
-    console.log(`LADO A en http://localhost:${cfg.puerto}  ·  Redacción: /redaccion`);
+    console.log(`LADO A en http://localhost:${cfg.puerto}  ·  Redacción: ${RUTA}  (no tiene links en la web: guardala en favoritos)`);
     console.log(`  Datos: ${cfg.dirDatos}`);
     console.log(`  Usuarios: ${auth.hayUsuarios() ? 'listo' : 'FALTA crear uno (npm run crear-usuario o REDACCION_USUARIO/REDACCION_CLAVE)'}`);
     console.log(`  Facebook: ${r.facebook ? 'conectado' : 'sin conectar'}  ·  Instagram: ${r.instagram ? 'conectado' : 'sin conectar'}`);

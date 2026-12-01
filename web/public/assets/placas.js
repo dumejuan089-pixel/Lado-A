@@ -88,7 +88,7 @@
     opts = opts || {};
     var yb = H - f.bottom, d = 40;
     ctx.fillStyle = C.linea; ctx.fillRect(f.m, yb - d - 22, W - 2 * f.m, 2);
-    M.dibujarLogo(ctx, f.m, yb - d, d, C.tinta);
+    if (!opts.sinLogo) M.dibujarLogo(ctx, f.m, yb - d, d, C.tinta);
     if (S.deslizar) {
       var al = 34, ym = yb - d / 2;
       rotulo(ctx, 'Deslizá', W - f.m - al - 16, ym + CAP * 18 / 2, 18, C.naranjaTexto, 700, 'right');
@@ -140,14 +140,16 @@
     var cy = Math.round(r.y + r.h * .72);
     ctx.fillStyle = C.blanco; ctx.fillRect(r.x - 1, cy, r.w + 2, f.cut);
     if (o.etiqueta) pestana(ctx, Math.max(r.x, f.m), cy + f.cut / 2, f.tab, o.etiqueta);
-    var cred = (o.S.credito || '').trim();
-    if (cred) {
-      ctx.save(); fuente(ctx, 400, 17); ctx.textBaseline = 'alphabetic';
-      var inset = r.x > 0;
-      ctx.translate(inset ? r.x + r.w + 30 : r.x + r.w - 18, r.y + r.h); ctx.rotate(-Math.PI / 2);
-      if (!inset) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6; }
-      ctx.fillStyle = inset ? C.gris : C.blanco; ctx.fillText(cred, 0, 0); ctx.restore();
-    }
+    credito(ctx, r, o.S);
+  }
+  function credito(ctx, r, S) {                 // crédito de la foto, de costado
+    var cred = (S.credito || '').trim();
+    if (!cred) return;
+    ctx.save(); fuente(ctx, 400, 17); ctx.textBaseline = 'alphabetic';
+    var inset = r.x > 0;
+    ctx.translate(inset ? r.x + r.w + 30 : r.x + r.w - 18, r.y + r.h); ctx.rotate(-Math.PI / 2);
+    if (!inset) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6; }
+    ctx.fillStyle = inset ? C.gris : C.blanco; ctx.fillText(cred, 0, 0); ctx.restore();
   }
   function etiquetaSeccion(S) { return S.seccion || 'Noticias'; }
 
@@ -301,7 +303,32 @@
     });
   }
 
-  var TPL = { noticia:noticia, urgente:urgente, cita:cita, dato:dato, texto:texto };
+  /* SIMPLE: el logo de LADO A y el texto. Con foto, la foto arriba y el texto abajo (o la foto sola).
+     Sirve para cualquier página de un carrusel. */
+  function simple(ctx, W, H, f, o) {
+    var S = o.S, m = f.m, maxW = W - 2 * m, d = Math.round(f.tab * 1.45), yTop = f.top;
+    ctx.fillStyle = C.blanco; ctx.fillRect(0, 0, W, H);
+    M.dibujarLogo(ctx, m, yTop, d, C.tinta);
+    var pg = (S.pagina || '').trim();
+    if (pg) rotulo(ctx, pg, W - m, yTop + d / 2 + CAP * 20 / 2, 20, C.gris, 700, 'right');
+    ctx.fillStyle = C.linea; ctx.fillRect(m, yTop + d + 26, maxW, 2);
+    var fil = pie(ctx, W, H, f, S, { sinLogo:true }), txt = (S.textoSimple || '').trim();
+    if (o.foto) {
+      var top = yTop + d + 56, bot = fil - 38;
+      var T = txt ? ajustar(ctx, txt, { peso:400, max:f.x.bmax + 4, min:f.x.bmin, maxW:maxW, maxLines:7, maxH:(bot - top) * .34, lh:1.3, equilibrar:false }) : null;
+      var r = { x:m, y:top, w:maxW, h:(T ? bot - T.h - 36 : bot) - top };
+      cubrir(ctx, o.foto, o.vista, r, o.alRegistrar);
+      credito(ctx, r, S);
+      if (T) escribir(ctx, T, m, r.y + r.h + 36, C.tinta);
+      return;
+    }
+    var regTop = yTop + d + 70, regBot = fil - 40;
+    var B = ajustar(ctx, txt || ' ', { peso:400, max:f.x.hmax - 6, min:26, maxW:maxW, maxLines:40, maxH:regBot - regTop, lh:1.32, equilibrar:false });
+    var y = Math.round(regTop + Math.max(0, (regBot - regTop - B.h) * .42));
+    escribir(ctx, B, m, y, C.tinta);
+  }
+
+  var TPL = { noticia:noticia, urgente:urgente, cita:cita, dato:dato, texto:texto, simple:simple };
 
   /* opts: { tpl, fmt, S, foto, vista:{zoom,fx,fy}, escala, alRegistrar } */
   function render(ctx, opts) {
@@ -324,7 +351,7 @@
   }
   window.Placas = {
     render:render, listo:listo, hoy:hoy, alto:function (fmt) { return (F[fmt] || F['4:5']).H; },
-    FORMATOS:F, COLORES:C, PLANTILLAS:['noticia', 'urgente', 'cita', 'dato', 'texto'],
+    FORMATOS:F, COLORES:C, PLANTILLAS:['noticia', 'urgente', 'cita', 'dato', 'texto', 'simple'],
     SECCIONES:['Provinciales', 'Política nacional', 'Economía nacional', 'Policiales', 'Sociedad', 'Deportes', 'Cultura', 'Servicios', 'Opinión', 'Historias'],
     CIUDADES:['Río Grande', 'Ushuaia', 'Tolhuin']
   };

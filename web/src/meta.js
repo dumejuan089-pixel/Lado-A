@@ -40,31 +40,67 @@ async function llamar(metodo, ruta, params = {}) {
 }
 const pausa = ms => new Promise(r => setTimeout(r, ms));
 
-/* Foto con texto en la página de Facebook */
-async function publicarFacebook({ urlImagen, mensaje }) {
+/* Facebook: una foto con texto en la página. Con varias fotos, se suben sin publicar
+   y después salen juntas en una sola publicación (attached_media). */
+async function publicarFacebook({ urlsImagenes, mensaje }) {
   if (!estado().facebook) throw new Error('Facebook no está conectado (faltan FACEBOOK_PAGE_ID y FACEBOOK_PAGE_TOKEN).');
-  const j = await llamar('POST', `${cfg.meta.paginaId}/photos`, { url: urlImagen, message: mensaje || '' });
-  const id = j.post_id || j.id;
-  return { id, url: `https://www.facebook.com/${id}` };
+  const pagina = cfg.meta.paginaId;
+  if (urlsImagenes.length === 1) {
+    const j = await llamar('POST', `${pagina}/photos`, { url: urlsImagenes[0], message: mensaje || '' });
+    const id = j.post_id || j.id;
+    return { id, url: `https://www.facebook.com/${id}` };
+  }
+  const fotos = [];
+  for (const url of urlsImagenes) fotos.push((await llamar('POST', `${pagina}/photos`, { url, published: 'false' })).id);
+  const params = { message: mensaje || '' };
+  fotos.forEach((id, i) => { params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
+  const j = await llamar('POST', `${pagina}/feed`, params);
+  return { id: j.id, url: `https://www.facebook.com/${j.id}`, fotos: fotos.length };
 }
 
-/* Instagram: crea el contenedor, espera a que Meta procese la imagen y publica.
-   historia = true publica en historias (formato 9:16). La imagen tiene que ser JPG. */
-async function publicarInstagram({ urlImagen, copy, historia }) {
-  if (!estado().instagram) throw new Error('Instagram no está conectado (faltan INSTAGRAM_USER_ID y FACEBOOK_PAGE_TOKEN).');
-  const p = { image_url: urlImagen };
-  if (historia) p.media_type = 'STORIES'; else p.caption = copy || '';
-  const contenedor = await llamar('POST', `${cfg.meta.instagramId}/media`, p);
+/* Instagram procesa cada imagen antes de publicarla: hay que esperar a que el contenedor diga FINISHED */
+async function esperar(contenedor) {
   for (let i = 0; i < 20; i++) {
-    const s = await llamar('GET', contenedor.id, { fields: 'status_code' });
-    if (s.status_code === 'FINISHED') break;
+    const s = await llamar('GET', contenedor, { fields: 'status_code' });
+    if (s.status_code === 'FINISHED') return;
     if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error('Instagram no pudo procesar la imagen.');
     await pausa(i < 3 ? 1000 : 2500);
   }
-  const pub = await llamar('POST', `${cfg.meta.instagramId}/media_publish`, { creation_id: contenedor.id });
-  let url = '';
-  try { url = (await llamar('GET', pub.id, { fields: 'permalink' })).permalink || ''; } catch {}
-  return { id: pub.id, url };
+}
+async function enlace(id) {
+  try { return (await llamar('GET', id, { fields: 'permalink' })).permalink || ''; } catch { return ''; }
+}
+async function contenedorListo(params) {
+  const c = await llamar('POST', `${cfg.meta.instagramId}/media`, params);
+  await esperar(c.id);
+  return c.id;
+}
+const publicar = async creation_id => (await llamar('POST', `${cfg.meta.instagramId}/media_publish`, { creation_id })).id;
+
+/* Instagram: una foto, un carrusel (hasta 10) o historias (formato 9:16: una historia por página).
+   Las imágenes tienen que ser JPG y estar en una dirección pública con https. */
+async function publicarInstagram({ urlsImagenes, copy, historia }) {
+  if (!estado().instagram) throw new Error('Instagram no está conectado (faltan INSTAGRAM_USER_ID y FACEBOOK_PAGE_TOKEN).');
+  if (historia) {
+    const ids = [];
+    for (const image_url of urlsImagenes) {
+      try { ids.push(await publicar(await contenedorListo({ image_url, media_type: 'STORIES' }))); }
+      catch (e) {
+        if (ids.length) e.message = `Se publicaron ${ids.length} de ${urlsImagenes.length} historias. ${e.message}`;
+        throw e;
+      }
+    }
+    return { id: ids[ids.length - 1], ids, url: await enlace(ids[ids.length - 1]), historias: ids.length };
+  }
+  if (urlsImagenes.length === 1) {
+    const id = await publicar(await contenedorListo({ image_url: urlsImagenes[0], caption: copy || '' }));
+    return { id, url: await enlace(id) };
+  }
+  const hijos = [];
+  for (const image_url of urlsImagenes) hijos.push((await llamar('POST', `${cfg.meta.instagramId}/media`, { image_url, is_carousel_item: 'true' })).id);
+  for (const h of hijos) await esperar(h);
+  const id = await publicar(await contenedorListo({ media_type: 'CAROUSEL', children: hijos.join(','), caption: copy || '' }));
+  return { id, url: await enlace(id), fotos: hijos.length };
 }
 
 module.exports = { estado, publicarFacebook, publicarInstagram };

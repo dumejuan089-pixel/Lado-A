@@ -16,6 +16,18 @@ function cargarEnv(archivo) {
 cargarEnv(path.join(__dirname, '..', '.env'));
 const e = process.env;
 
+/* Dirección de la Redacción. Se puede cambiar por una difícil de adivinar con REDACCION_RUTA (por ejemplo, sala-de-maquinas). */
+const RESERVADAS = ['api', 'assets', 'subidas', 'nota', 'index.html'];
+function rutaRedaccion(r) {
+  r = String(r || '').trim().replace(/^\/+|\/+$/g, '');
+  if (!r) return '/redaccion';
+  if (!/^[A-Za-z0-9_-]{3,60}$/.test(r) || RESERVADAS.includes(r.toLowerCase())) {
+    console.warn(`[LADO A] REDACCION_RUTA="${r}" no sirve (solo letras, números, - y _). Se usa /redaccion.`);
+    return '/redaccion';
+  }
+  return '/' + r;
+}
+
 module.exports = {
   puerto: Number(e.PORT) || 3000,
   urlPublica: (e.PUBLIC_URL || '').replace(/\/+$/, ''),
@@ -23,6 +35,7 @@ module.exports = {
   secreto: e.SESSION_SECRET || '',
   usuario: e.REDACCION_USUARIO || '',
   clave: e.REDACCION_CLAVE || '',
+  rutaRedaccion: rutaRedaccion(e.REDACCION_RUTA),
   meta: {
     version: e.META_GRAPH_VERSION || 'v26.0',
     base: (e.META_GRAPH_BASE || 'https://graph.facebook.com').replace(/\/+$/, ''),
