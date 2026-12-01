@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LADO A · Noticias</title>
-<meta name="description" content="LADO A: noticias de Tierra del Fuego. Río Grande, Ushuaia y Tolhuin.">
+<meta name="description" content="LADO A: noticias de Tierra del Fuego AIAS. Río Grande, Ushuaia y Tolhuin.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23141414'/%3E%3Ccircle cx='50' cy='50' r='42' fill='%23FF9A00'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fuentes.css">
@@ -383,7 +383,7 @@ button{font:inherit;color:inherit}
 <header class="mast" id="mast">
   <div class="wrap mast-in">
     <a class="logo" href="#" id="logo" aria-label="LADO A, ir a la portada"></a>
-    <p class="lema" id="lema">Noticias de Tierra del Fuego<span class="cursor" aria-hidden="true"></span></p>
+    <p class="lema" id="lema">Noticias de Tierra del Fuego AIAS<span class="cursor" aria-hidden="true"></span></p>
     <div class="lados" role="tablist" aria-label="Elegí el lado">
       <button role="tab" aria-selected="true" data-lado="A"><span class="k">A</span><span>Lado A<small>Noticias</small></span></button>
       <button role="tab" aria-selected="false" data-lado="B"><span class="k">B</span><span>Lado B<small>Historias y opinión</small></span></button>
@@ -450,12 +450,12 @@ button{font:inherit;color:inherit}
 <footer class="pie">
   <div class="wrap">
     <div class="pie-in">
-      <div><a href="#" id="logo-pie" aria-label="LADO A"></a><p>Medio de comunicación de Tierra del Fuego. Periodismo de cercanía, chequeado y sin vueltas.</p></div>
+      <div><a href="#" id="logo-pie" aria-label="LADO A"></a><p>Medio de comunicación de Tierra del Fuego AIAS. Periodismo de cercanía, chequeado y sin vueltas.</p></div>
       <div><h3>SECCIONES</h3><ul id="pie-secciones"></ul></div>
       <div><h3>LADO A</h3><ul><li><a href="#">Quiénes somos</a></li><li><a href="#">Manual de estilo</a></li><li><a href="#">Publicitá con nosotros</a></li><li><a href="redaccion">Redacción (ingresar)</a></li></ul></div>
       <div><h3>SEGUINOS</h3><ul><li><a href="#" id="pie-ig">Instagram</a></li><li><a href="#" id="pie-fb">Facebook</a></li><li><a href="#" id="pie-wa">Canal de WhatsApp</a></li></ul></div>
     </div>
-    <div class="pie-base"><span>© <span id="anio"></span> LADO A · Tierra del Fuego, Argentina.</span><span>Cotizaciones: DolarApi.com y ArgentinaDatos · Clima: Open-Meteo</span></div>
+    <div class="pie-base"><span>© <span id="anio"></span> LADO A · Tierra del Fuego AIAS, Argentina.</span><span>Cotizaciones: DolarApi.com y ArgentinaDatos · Clima: Open-Meteo</span></div>
   </div>
 </footer>
 
@@ -624,7 +624,7 @@ function renderA() {
   const lead = A.find(n => n.destacada) || A.find(n => n.img) || A[0];
   if (!lead) { $('#lead').innerHTML = '<p>Todavía no hay notas.</p>'; return; }
   $('#lead').innerHTML = `<a href="${href(lead)}"><figure class="corte">${media(lead)}<span class="tab">${esc(lead.sec)}</span></figure>
-    <div class="meta"><span class="kicker">${esc(lead.ciudad || 'Tierra del Fuego')}</span><span class="tiempo">${hace(lead.min)} · ${esc(lead.autor || 'Redacción LADO A')}</span></div>
+    <div class="meta"><span class="kicker">${esc(lead.ciudad || 'Tierra del Fuego AIAS')}</span><span class="tiempo">${hace(lead.min)} · ${esc(lead.autor || 'Redacción LADO A')}</span></div>
     <h1>${esc(lead.titulo)}</h1>${lead.bajada ? `<p>${esc(lead.bajada)}</p>` : ''}</a>`;
   $('#ultimas').innerHTML = A.filter(n => n !== lead).slice(0, 6).map(n => `<li><a href="${href(n)}"><span class="h">${horaDe(n.min)}</span><span><span class="c">${esc(n.ciudad || n.sec)}</span><span class="t">${esc(n.titulo)}</span></span></a></li>`).join('');
   const leidas = [...A].sort((a, b) => (b.vistas || 0) - (a.vistas || 0) || a.min - b.min).slice(0, 5);

@@ -1,6 +1,6 @@
 # LADO A · Sistema visual 3.0 (escrito a máquina)
 
-LADO A, medio de Tierra del Fuego: marca nueva, placas para Instagram y Facebook, y una web con Redacción propia para publicar en las redes con un solo botón.
+LADO A, medio de Tierra del Fuego AIAS: marca nueva, placas para Instagram y Facebook, y una web con Redacción propia para publicar en las redes con un solo botón.
 
 ![Guía de marca](marca/guia-de-marca.png)
 
@@ -35,7 +35,7 @@ Cinco plantillas en formato post 4:5, cuadrado 1:1 e historia 9:16:
 - **Noticia:** foto cortada y pestaña de sección.
 - **Último momento:** marco naranja.
 - **Cita**
-- **Dato:** número cortado como la A.
+- **Dato:** un número grande y qué significa.
 - **Texto:** para los carruseles.
 
 ## Colores y letra

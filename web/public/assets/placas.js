@@ -252,9 +252,7 @@
     var D = ajustar(ctx, S.dato || ' ', { peso:700, max:f.d.max, min:f.d.min, maxW:maxW, maxLines:f.d.lines, maxH:(regBot - regTop) - nCap - 60 - fuenteH, lh:1.16 });
     var gh = nCap + 60 + D.h + fuenteH, y = Math.round(regTop + Math.max(0, (regBot - regTop - gh) * .45));
     fuente(ctx, 700, nS); ctx.fillStyle = C.tinta; ctx.textBaseline = 'alphabetic'; ctx.fillText(num, m - nS * .02, y + nCap);
-    var nw = ctx.measureText(num).width, cy = y + nCap * .515, ch = nCap * .114;
-    ctx.fillStyle = C.blanco; ctx.fillRect(m - nS * .1, cy, nw + nS * .2, ch);       // el corte de la A
-    ctx.fillStyle = C.naranja; ctx.fillRect(m, cy + ch / 2 - 2, maxW, 4);
+    ctx.fillStyle = C.naranja; ctx.fillRect(m, y + nCap + 26, Math.min(120, maxW), 8);   // subrayado corto debajo del número
     y += nCap + 60;
     escribir(ctx, D, m, y, C.tinta);
     y += D.h;

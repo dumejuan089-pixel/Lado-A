@@ -41,7 +41,7 @@ app.get('/nota/:id', (req, res) => {
     const og = [
       `<meta property="og:type" content="article">`,
       `<meta property="og:title" content="${esc(n.titulo)}">`,
-      `<meta property="og:description" content="${esc(n.bajada || 'LADO A · Noticias de Tierra del Fuego')}">`,
+      `<meta property="og:description" content="${esc(n.bajada || 'LADO A · Noticias de Tierra del Fuego AIAS')}">`,
       `<meta property="og:image" content="${esc(base + (n.placa || n.foto))}">`,
       `<meta property="og:url" content="${esc(base + '/nota/' + n.id)}">`,
       `<meta name="twitter:card" content="summary_large_image">`,

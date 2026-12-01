@@ -440,8 +440,8 @@ function tituloNota() {
 $('#armar-copy').addEventListener('click', () => {
   const partes = [tituloNota()];
   if ((S.bajada || '').trim() && (S.tpl === 'noticia' || S.tpl === 'urgente')) partes.push(S.bajada.trim());
-  if (S.ciudad) partes.push(`📍 ${S.ciudad}, Tierra del Fuego`);
-  partes.push(['#LadoA', '#TierraDelFuego', S.ciudad ? hashtag(S.ciudad) : '', hashtag(S.seccion)].filter(Boolean).join(' '));
+  if (S.ciudad) partes.push(`📍 ${S.ciudad}, Tierra del Fuego AIAS`);
+  partes.push(['#LadoA', '#TierraDelFuegoAIAS', S.ciudad ? hashtag(S.ciudad) : '', hashtag(S.seccion)].filter(Boolean).join(' '));
   cambiar('copy', partes.filter(Boolean).join('\n\n')); sincronizar();
 });
 
