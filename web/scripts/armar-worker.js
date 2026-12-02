@@ -23,6 +23,11 @@ for (const rel of archivos) {
   const ext = path.extname(rel).toLowerCase(), buf = fs.readFileSync(path.join(PUBLICO, rel));
   ASSETS[rel] = TEXTO.has(ext) ? { t: TIPOS[ext], s: buf.toString('utf8') } : { t: TIPOS[ext] || 'application/octet-stream', b: buf.toString('base64') };
 }
+/* Versión de los archivos: cuando cambian, las páginas piden la versión nueva y el navegador no usa la vieja guardada */
+const version = require('crypto').createHash('sha1').update(JSON.stringify(ASSETS)).digest('hex').slice(0, 10);
+for (const pag of ['index.html', 'redaccion.html']) {
+  ASSETS[pag].s = ASSETS[pag].s.replace(/((?:src|href)=")(assets\/[^"?]+)(")/g, (_, a, ruta, c) => `${a}${ruta}?v=${version}${c}`);
+}
 const plantilla = fs.readFileSync(path.join(RAIZ, 'cloudflare', 'worker.js'), 'utf8');
 const salida = plantilla.replace('/*__ASSETS__*/', () => 'const ASSETS = ' + JSON.stringify(ASSETS) + ';');   // con función: los $ del código no se interpretan
 fs.mkdirSync(path.join(RAIZ, 'cloudflare', 'dist'), { recursive: true });
