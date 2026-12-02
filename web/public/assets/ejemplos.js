@@ -5,7 +5,6 @@
    "min" = hace cuántos minutos se publicó · "arte" = ilustración de reemplazo
    ========================================================================= */
 window.LADOA_EJEMPLOS = [
-  { id:'ej-camioneta', sec:'Policiales', ciudad:'Río Grande', titulo:'Una camioneta terminó adentro de un comercio', bajada:'Mirá las imágenes del lugar y todo lo que se sabe hasta ahora.', min:25, img:'assets/foto-ejemplo.jpg', destacada:true },
   { id:'ej-viento', sec:'Servicios', ciudad:'Río Grande', titulo:'Alerta por vientos fuertes: las recomendaciones para hoy', bajada:'Qué hacer en casa y en la calle mientras dure el aviso.', min:41, arte:'clima' },
   { id:'ej-legislatura', sec:'Provinciales', ciudad:'Ushuaia', titulo:'La Legislatura debatirá el presupuesto provincial en la próxima sesión', bajada:'La discusión arranca en comisión y llegaría al recinto antes de fin de año.', min:58, arte:'politica' },
   { id:'ej-moto', sec:'Policiales', ciudad:'Ushuaia', titulo:'Recuperaron una moto robada tras un operativo en el centro', min:74, arte:'policiales' },
