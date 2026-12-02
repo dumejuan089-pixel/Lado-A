@@ -65,13 +65,13 @@ Seis plantillas en formato post 4:5, cuadrado 1:1 e historia 9:16:
 
 Dos letras, las dos gratuitas (licencia OFL):
 
-- **Courier Prime** (máquina de escribir): los títulos de la web y todas las placas.
-- **Inter** (palo seco): los textos de la web, como bajadas, notas, menú, fechas y cotizaciones.
+- **Courier Prime** (máquina de escribir): los títulos, en la web y en las placas.
+- **Inter** (palo seco): los textos de la web (bajadas, notas, menú, fechas y cotizaciones) y las bajadas de las placas.
 
 ## Reglas de oro
 
 1. Los títulos van de un solo color: tinta sobre blanco.
-2. Los títulos, con Courier Prime; los textos de la web, con Inter.
+2. Los títulos, con Courier Prime; los textos y las bajadas, con Inter.
 3. La tecla no se estira, no se gira ni cambia de colores.
 4. El corte blanco de la foto no pasa por una cara.
 5. El naranja, con medida: tecla, pestañas, marcos y detalles.
