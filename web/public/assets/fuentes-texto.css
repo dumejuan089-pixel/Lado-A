@@ -1,0 +1,2 @@
+/* Palo seco para los textos de la web (los títulos van con Courier Prime, en fuentes.css) */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fuentes/inter-latin-variable.woff2) format('woff2');}

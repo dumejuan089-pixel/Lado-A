@@ -7,7 +7,7 @@ LADO A, medio de Tierra del Fuego AIAS: marca nueva, placas para Instagram y Fac
 ## La idea
 
 - **El logo es la tecla A de una máquina de escribir.** El contorno negro es el aro de la tecla; adentro, la A conserva el corte de siempre.
-- **Todo se escribe a máquina**, con Courier Prime. Los títulos van de un solo color.
+- **Los títulos se escriben a máquina**, con Courier Prime, y van de un solo color. En la web, el resto de los textos va en palo seco (Inter), para leer cómodo.
 - **La foto lleva el corte de la A:** una línea blanca la parte en dos, y sobre ese corte se apoya la pestaña naranja con la sección.
 
 ## Qué hay en el repositorio
@@ -63,12 +63,15 @@ Seis plantillas en formato post 4:5, cuadrado 1:1 e historia 9:16:
 | Naranja chico | `#B35C00` | Rótulos chicos en naranja (se leen mejor). |
 | Papel | `#F6F5F2` | Fondos suaves. |
 
-La letra es **Courier Prime**: Bold para títulos y rótulos, Regular para textos, Itálica para citas. Es gratuita (Google Fonts).
+Dos letras, las dos gratuitas (licencia OFL):
+
+- **Courier Prime** (máquina de escribir): los títulos de la web y todas las placas.
+- **Inter** (palo seco): los textos de la web, como bajadas, notas, menú, fechas y cotizaciones.
 
 ## Reglas de oro
 
 1. Los títulos van de un solo color: tinta sobre blanco.
-2. Todo se escribe con Courier Prime.
+2. Los títulos, con Courier Prime; los textos de la web, con Inter.
 3. La tecla no se estira, no se gira ni cambia de colores.
 4. El corte blanco de la foto no pasa por una cara.
 5. El naranja, con medida: tecla, pestañas, marcos y detalles.
