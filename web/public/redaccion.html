@@ -537,7 +537,7 @@ $('#pag-acc').addEventListener('click', e => {
 /* ---------------- formulario ---------------- */
 $('#plantillas').innerHTML = Placas.PLANTILLAS.map(t => `<button role="radio" data-tpl="${t}"><canvas data-tpl="${t}" width="216" height="270"></canvas><span>${NOMBRES[t]}</span></button>`).join('');
 $('#sel-seccion').innerHTML = Placas.SECCIONES.map(s => `<option>${s}</option>`).join('');
-$('#sel-ciudad').innerHTML = '<option value="">Toda la provincia</option>' + Placas.CIUDADES.map(c => `<option>${c}</option>`).join('');
+$('#sel-ciudad').innerHTML = '<option value="">Sin ciudad (nacional o provincial)</option>' + Placas.CIUDADES.map(c => `<option>${c}</option>`).join('');
 function sincronizar(forzar) {
   const p = P(), N = D.paginas.length, historia = D.comun.fmt === '9:16';
   document.body.className = 'v-' + p.tpl;
@@ -578,7 +578,11 @@ $('#plantillas').addEventListener('click', e => {
 $$('.seg').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; poner(g.dataset.clave, b.dataset.valor); guardar(); sincronizar(); dibujar(); }));
 $$('[data-clave]').forEach(el => {
   if (el.classList.contains('seg')) return;
-  el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => cambiar(el.dataset.clave, el.type === 'checkbox' ? el.checked : el.value));
+  el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
+    cambiar(el.dataset.clave, el.type === 'checkbox' ? el.checked : el.value);
+    /* Una nota nacional no lleva ciudad */
+    if (el.dataset.clave === 'seccion' && /nacional/i.test(el.value) && D.comun.ciudad) { cambiar('ciudad', ''); sincronizar(); }
+  });
 });
 function contarCopy() {
   const t = D.comun.copy || '', n = t.length, h = (t.match(/#[\p{L}\p{N}_]+/gu) || []).length;
