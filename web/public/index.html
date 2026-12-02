@@ -477,6 +477,7 @@ button{font:inherit;color:inherit}
         <section class="bloque" id="nacional" aria-labelledby="h-nac"><h2 class="sec" id="h-nac">Política y Economía Nacional</h2>
           <div class="nac"><div><h3 class="sub">Política</h3><div id="g-politica"></div></div><div><h3 class="sub">Economía</h3><div id="g-economia"></div></div></div>
         </section>
+        <section class="bloque" id="internacional" aria-labelledby="h-int"><h2 class="sec" id="h-int">Internacional</h2><div class="g4" id="g-internacional"></div></section>
         <section class="bloque" id="sectores" aria-label="Más secciones"><div class="sectores" id="g-sectores"></div></section>
       </div>
       <div class="mezcla" id="mezcla" hidden>
@@ -703,6 +704,9 @@ function renderSecciones(A) {
   };
   const nNac = nac('Política nacional', '#g-politica') + nac('Economía nacional', '#g-economia');
   $('#nacional').hidden = !nNac;
+  const inter = de(n => n.sec === 'Internacional', 4);
+  $('#g-internacional').innerHTML = inter.map((n, i) => cuadro(n, i + 2)).join('');
+  $('#internacional').hidden = !inter.length;
   $('#g-sectores').innerHTML = SECTORES.map((s, k) => {
     const l = de(n => n.sec === s, 3);
     if (!l.length) return '';
@@ -781,7 +785,7 @@ function renderB() {
 }
 
 /* ============================ Lado A / Lado B ============================ */
-const MENU_A = [...CIUDADES.map(c => [c.nombre, '#' + c.id]), ['|'], ['Provinciales', '#provinciales'], ['Nacional', '#nacional']];   // el pie repite este menú
+const MENU_A = [...CIUDADES.map(c => [c.nombre, '#' + c.id]), ['|'], ['Provinciales', '#provinciales'], ['Nacional', '#nacional'], ['Internacional', '#internacional']];   // el pie repite este menú
 const MENU_B = [['Historias', '#b-hero'], ['Opinión', '#opinion'], ['Agenda', '#agenda']];
 let lado = 'A';
 function pintarMenu() {

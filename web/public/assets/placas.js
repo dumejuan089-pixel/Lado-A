@@ -358,7 +358,7 @@
   window.Placas = {
     render:render, listo:listo, hoy:hoy, alto:function (fmt) { return (F[fmt] || F['4:5']).H; },
     FORMATOS:F, COLORES:C, PLANTILLAS:['noticia', 'urgente', 'cita', 'dato', 'texto', 'simple'],
-    SECCIONES:['Provinciales', 'Política nacional', 'Economía nacional', 'Policiales', 'Sociedad', 'Deportes', 'Cultura', 'Servicios', 'Opinión', 'Historias'],
+    SECCIONES:['Provinciales', 'Política nacional', 'Economía nacional', 'Internacional', 'Policiales', 'Sociedad', 'Deportes', 'Cultura', 'Servicios', 'Opinión', 'Historias'],
     CIUDADES:['Río Grande', 'Ushuaia', 'Tolhuin']
   };
 })();
