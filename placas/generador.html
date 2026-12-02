@@ -834,7 +834,7 @@ let D = JSON.parse(JSON.stringify(EJEMPLO));
 let actual = 0;
 let fotos = [null];                       // por página: Image o null
 let vistas = [{ zoom:1, fx:0, fy:0 }];    // encuadre de la foto de cada página
-let pan = null, servidor = false, redes = {}, primeraVez = true;
+let pan = null, servidor = false, multipart = false, redes = {}, primeraVez = true;
 try {
   const g = JSON.parse(localStorage.getItem(GUARDADO) || 'null');
   if (g && g.comun && Array.isArray(g.paginas) && g.paginas.length) {
@@ -1162,10 +1162,20 @@ $('#publicar').addEventListener('click', async () => {
   dlg.showModal();
   await espera(40);                                   // que se vea el diálogo antes de armar las imágenes
   try {
-    const r = await api('/api/publicar', { method:'POST', body:JSON.stringify({
-      placas:D.paginas.map((_, i) => imagenDe(i, 'image/jpeg', .9)), foto:fotoParaWeb(), titulo,
-      bajada:(p0.tpl === 'noticia' || p0.tpl === 'urgente') ? p0.bajada : '',
-      seccion:D.comun.seccion, ciudad:D.comun.ciudad, copy:D.comun.copy, cuerpo:D.comun.cuerpo, plantilla:p0.tpl, formato:D.comun.fmt, destinos }) });
+    const datos = { titulo, bajada:(p0.tpl === 'noticia' || p0.tpl === 'urgente') ? p0.bajada : '',
+      seccion:D.comun.seccion, ciudad:D.comun.ciudad, copy:D.comun.copy, cuerpo:D.comun.cuerpo, plantilla:p0.tpl, formato:D.comun.fmt, destinos };
+    const placas = D.paginas.map((_, i) => imagenDe(i, 'image/jpeg', .9)), foto = fotoParaWeb();
+    let r;
+    if (multipart) {                                  // servidor en Cloudflare: las imágenes van como archivos
+      const fd = new FormData();
+      fd.append('datos', JSON.stringify(datos));
+      placas.forEach((u, i) => fd.append('placa', blobDe(u), `placa-${i + 1}.jpg`));
+      if (foto) fd.append('foto', blobDe(foto), 'foto.jpg');
+      const resp = await fetch('/api/publicar', { method:'POST', credentials:'same-origin', headers:{ 'X-LadoA':'1' }, body:fd });
+      let j = {}; try { j = await resp.json(); } catch (e) {}
+      if (!resp.ok) { const e = new Error(j.error || 'Error ' + resp.status); e.status = resp.status; throw e; }
+      r = j;
+    } else r = await api('/api/publicar', { method:'POST', body:JSON.stringify(Object.assign({ placas, foto }, datos)) });
     const n = r.nota, filas = [];
     const ver = (x, txt) => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${txt}</a>` : 'Publicada';
     if (destinos.instagram) filas.push(n.instagram && !n.instagram.error ? filaEstado('Instagram', 'ok', ver(n.instagram, n.instagram.historias > 1 ? `${n.instagram.historias} historias publicadas` : 'Ver publicación')) : filaEstado('Instagram', 'mal', esc(n.instagram && n.instagram.error)));
@@ -1248,7 +1258,7 @@ $('#logo-top').innerHTML = M.logo({ color:'#141414' });
 $('#ig-tecla').innerHTML = M.tecla();
 Placas.listo().then(async () => {
   const est = await revisarServidor();
-  servidor = !!(est && est.servidor);
+  servidor = !!(est && est.servidor); multipart = !!(est && est.multipart);
   if (!servidor) {                               // generador sin conexión
     $$('[data-solo-servidor]').forEach(el => el.hidden = true);
     $('#insignia').hidden = false; $('#pista-sin-conexion').hidden = false; $('#tab-publicadas').hidden = true;

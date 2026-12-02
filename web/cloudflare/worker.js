@@ -1,0 +1,271 @@
+/* =========================================================================
+   LADO A · Servidor en Cloudflare Workers
+   La misma página que server.js (portada, Redacción, notas, publicación en
+   Instagram y Facebook), pero corriendo en Cloudflare:
+   - Las notas y las imágenes se guardan en Workers KV (binding DATOS).
+   - Los archivos de la web van adentro del Worker (los agrega
+     scripts/armar-worker.js en ASSETS).
+   Variables: PUBLIC_URL, REDACCION_RUTA, META_GRAPH_VERSION.
+   Secretos: SESSION_SECRET, REDACCION_USUARIO, REDACCION_CLAVE,
+   FACEBOOK_PAGE_ID, FACEBOOK_PAGE_TOKEN, INSTAGRAM_USER_ID.
+   ========================================================================= */
+/*__ASSETS__*/
+
+const COOKIE = 'ladoa_sesion';
+const DURACION = 12 * 60 * 60;          // 12 horas, en segundos
+const MAX_PLACAS = 10;
+const enc = new TextEncoder();
+
+/* ---------------------------- utilidades ---------------------------- */
+const json = (o, status = 200, extra = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...extra } });
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const limpiarTexto = (t, max) => String(t || '').replace(/\r/g, '').trim().slice(0, max);
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const desdeB64url = s => atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+function bytesDe(b64) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+const cacheAssets = new Map();
+function asset(ruta) {
+  const a = ASSETS[ruta]; if (!a) return null;
+  if (!cacheAssets.has(ruta)) cacheAssets.set(ruta, a.s != null ? a.s : bytesDe(a.b));
+  return { tipo: a.t, cuerpo: cacheAssets.get(ruta) };
+}
+function iguales(a, b) {
+  a = String(a); b = String(b);
+  let d = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return d === 0;
+}
+const seguridad = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' };
+const rutaRedaccion = env => {
+  const r = String(env.REDACCION_RUTA || '').trim().replace(/^\/+|\/+$/g, '');
+  return /^[A-Za-z0-9_-]{3,60}$/.test(r) && !['api', 'assets', 'subidas', 'nota'].includes(r.toLowerCase()) ? '/' + r : '/redaccion';
+};
+const urlPublica = (env, req) => String(env.PUBLIC_URL || new URL(req.url).origin).replace(/\/+$/, '');
+
+/* ---------------------------- sesiones ---------------------------- */
+async function clave(env) {
+  return crypto.subtle.importKey('raw', enc.encode(env.SESSION_SECRET || 'falta-SESSION_SECRET'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+}
+async function firmar(env, datos) {
+  const p = b64url(enc.encode(JSON.stringify(datos)));
+  return p + '.' + b64url(await crypto.subtle.sign('HMAC', await clave(env), enc.encode(p)));
+}
+async function usuarioDe(req, env) {
+  const c = (req.headers.get('cookie') || '').split(';').map(x => x.trim()).find(x => x.startsWith(COOKIE + '='));
+  if (!c) return null;
+  const t = decodeURIComponent(c.slice(COOKIE.length + 1)), [p, f] = t.split('.');
+  if (!p || !f) return null;
+  const esperada = b64url(await crypto.subtle.sign('HMAC', await clave(env), enc.encode(p)));
+  if (!iguales(f, esperada)) return null;
+  try { const d = JSON.parse(desdeB64url(p)); return d.exp > Date.now() ? d.u : null; } catch { return null; }
+}
+const cookie = (valor, maxAge) => `${COOKIE}=${valor}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+
+/* ---------------------------- datos (KV) ---------------------------- */
+async function leerNotas(env) { return (await env.DATOS.get('notas', 'json')) || []; }
+async function guardarNotas(env, lista) { await env.DATOS.put('notas', JSON.stringify(lista.slice(0, 1000))); }
+function nuevoId() {
+  const r = crypto.getRandomValues(new Uint8Array(4));
+  return new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + [...r].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+/* Guarda una imagen (archivo del formulario): solo JPG o PNG reales, hasta 12 MB */
+async function guardarImagen(env, archivo, nombre) {
+  if (!archivo || typeof archivo.arrayBuffer !== 'function') throw new Error('Falta la imagen.');
+  const buf = await archivo.arrayBuffer(), u = new Uint8Array(buf);
+  if (buf.byteLength > 12 * 1024 * 1024) throw new Error('La imagen pesa demasiado (máximo 12 MB).');
+  const esJpg = u[0] === 0xFF && u[1] === 0xD8 && u[2] === 0xFF;
+  const esPng = u[0] === 0x89 && u[1] === 0x50 && u[2] === 0x4E && u[3] === 0x47;
+  if (!esJpg && !esPng) throw new Error('El archivo no es una imagen JPG o PNG.');
+  const nombreArch = `${nombre}.${esJpg ? 'jpg' : 'png'}`;
+  await env.DATOS.put('img:' + nombreArch, buf, { metadata: { tipo: esJpg ? 'image/jpeg' : 'image/png' } });
+  return '/subidas/' + nombreArch;
+}
+const cuerpoDesdeCopy = n => String(n.copy || '').split(/\n{2,}/).map(p => p.trim())
+  .filter(p => p && p !== n.titulo && p !== n.bajada && !/^(#[\p{L}\p{N}_]+\s*)+$/u.test(p) && !/^deslizá/i.test(p)).join('\n\n');
+const publica = n => ({ id: n.id, creada: n.creada, titulo: n.titulo, bajada: n.bajada, seccion: n.seccion, ciudad: n.ciudad,
+  foto: n.foto, placa: n.placa, placas: n.placas || (n.placa ? [n.placa] : []), cuerpo: n.cuerpo || cuerpoDesdeCopy(n), autor: n.firma || 'Redacción LADO A', vistas: 0 });
+
+/* ---------------------------- Meta (Instagram y Facebook) ---------------------------- */
+function estadoMeta(env, req) {
+  const conToken = Boolean(env.FACEBOOK_PAGE_TOKEN), url = urlPublica(env, req);
+  return { facebook: conToken && Boolean(env.FACEBOOK_PAGE_ID), instagram: conToken && Boolean(env.INSTAGRAM_USER_ID),
+    urlPublica: url, urlAccesible: /^https:\/\//.test(url) && !/localhost|127\.0\.0\.1/.test(url) };
+}
+function traducir(err, status) {
+  if (!err) return `Meta respondió con un error (${status}).`;
+  const c = err.code;
+  if (c === 190) return 'El token de Meta venció o no es válido. Generá uno nuevo.';
+  if (c === 10 || c === 200 || c === 3) return 'A la app de Meta le falta un permiso: ' + err.message;
+  if (c === 4 || c === 17 || c === 32 || c === 613) return 'Meta frenó la publicación por el límite de uso. Probá de nuevo en un rato.';
+  if (c === 9004 || /download|fetch|image url|media url/i.test(err.message || '')) return 'Instagram no pudo descargar la imagen. Revisá que el dominio esté activo y con https.';
+  return err.error_user_msg || err.message || 'Error de Meta.';
+}
+function meta(env) {
+  const base = `https://graph.facebook.com/${env.META_GRAPH_VERSION || 'v26.0'}/`;
+  const pausa = ms => new Promise(r => setTimeout(r, ms));
+  async function llamar(metodo, ruta, params = {}) {
+    const cuerpo = new URLSearchParams({ ...params, access_token: env.FACEBOOK_PAGE_TOKEN });
+    const r = metodo === 'GET' ? await fetch(`${base}${ruta}?${cuerpo}`) : await fetch(base + ruta, { method: 'POST', body: cuerpo });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) throw new Error(traducir(j.error, r.status));
+    return j;
+  }
+  async function esperar(id) {
+    for (let i = 0; i < 20; i++) {
+      const s = await llamar('GET', id, { fields: 'status_code' });
+      if (s.status_code === 'FINISHED') return;
+      if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error('Instagram no pudo procesar la imagen.');
+      await pausa(i < 3 ? 1000 : 2500);
+    }
+  }
+  const enlace = async id => { try { return (await llamar('GET', id, { fields: 'permalink' })).permalink || ''; } catch { return ''; } };
+  const ig = env.INSTAGRAM_USER_ID, pagina = env.FACEBOOK_PAGE_ID;
+  const contenedor = async p => { const c = await llamar('POST', `${ig}/media`, p); await esperar(c.id); return c.id; };
+  const publicar = async creation_id => (await llamar('POST', `${ig}/media_publish`, { creation_id })).id;
+  return {
+    async facebook(urls, mensaje) {
+      if (urls.length === 1) { const j = await llamar('POST', `${pagina}/photos`, { url: urls[0], message: mensaje || '' }); const id = j.post_id || j.id; return { id, url: `https://www.facebook.com/${id}` }; }
+      const fotos = [];
+      for (const url of urls) fotos.push((await llamar('POST', `${pagina}/photos`, { url, published: 'false' })).id);
+      const params = { message: mensaje || '' };
+      fotos.forEach((id, i) => { params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
+      const j = await llamar('POST', `${pagina}/feed`, params);
+      return { id: j.id, url: `https://www.facebook.com/${j.id}`, fotos: fotos.length };
+    },
+    async instagram(urls, copy, historia) {
+      if (historia) {
+        const ids = [];
+        for (const image_url of urls) {
+          try { ids.push(await publicar(await contenedor({ image_url, media_type: 'STORIES' }))); }
+          catch (e) { if (ids.length) e.message = `Se publicaron ${ids.length} de ${urls.length} historias. ${e.message}`; throw e; }
+        }
+        return { id: ids[ids.length - 1], ids, url: await enlace(ids[ids.length - 1]), historias: ids.length };
+      }
+      if (urls.length === 1) { const id = await publicar(await contenedor({ image_url: urls[0], caption: copy || '' })); return { id, url: await enlace(id) }; }
+      const hijos = [];
+      for (const image_url of urls) hijos.push((await llamar('POST', `${ig}/media`, { image_url, is_carousel_item: 'true' })).id);
+      for (const h of hijos) await esperar(h);
+      const id = await publicar(await contenedor({ media_type: 'CAROUSEL', children: hijos.join(','), caption: copy || '' }));
+      return { id, url: await enlace(id), fotos: hijos.length };
+    },
+  };
+}
+
+/* ---------------------------- páginas ---------------------------- */
+function pagina(nombre, status = 200, cambiar = h => h, extra = {}) {
+  const a = asset(nombre);
+  return new Response(cambiar(a.cuerpo), { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...seguridad, ...extra } });
+}
+const conBase = h => h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">');
+
+async function nota(req, env, id) {
+  const n = (await leerNotas(env)).find(x => x.id === id && x.web);
+  return pagina('index.html', n ? 200 : 404, h => {
+    if (n) {
+      const base = urlPublica(env, req);
+      const og = [`<meta property="og:type" content="article">`, `<meta property="og:title" content="${esc(n.titulo)}">`,
+        `<meta property="og:description" content="${esc(n.bajada || 'LADO A · Noticias de Tierra del Fuego AIAS')}">`,
+        `<meta property="og:image" content="${esc(base + (n.placa || n.foto))}">`, `<meta property="og:url" content="${esc(base + '/nota/' + n.id)}">`,
+        `<meta name="twitter:card" content="summary_large_image">`, `<script>window.NOTA_INICIAL=${JSON.stringify(n.id)};</script>`].join('\n');
+      h = h.replace('<title>LADO A · Noticias</title>', `<title>${esc(n.titulo)} · LADO A</title>\n${og}`);
+    }
+    return conBase(h);
+  });
+}
+
+/* ---------------------------- API ---------------------------- */
+async function publicarNota(req, env, usuario) {
+  let b, archivos = [], foto = null;
+  const tipo = req.headers.get('content-type') || '';
+  if (!tipo.includes('multipart/form-data')) return json({ error: 'Actualizá la Redacción (recargá la página) y probá de nuevo.' }, 400);
+  const fd = await req.formData();
+  try { b = JSON.parse(fd.get('datos') || '{}'); } catch { return json({ error: 'Datos inválidos.' }, 400); }
+  archivos = fd.getAll('placa'); foto = fd.get('foto');
+  const destinos = b.destinos || {}, copy = limpiarTexto(b.copy, 2200), titulo = limpiarTexto(b.titulo, 220);
+  if (!titulo) return json({ error: 'Falta el título.' }, 400);
+  if ((copy.match(/#[\p{L}\p{N}_]+/gu) || []).length > 30) return json({ error: 'Instagram acepta hasta 30 hashtags.' }, 400);
+  if (!destinos.web && !destinos.instagram && !destinos.facebook) return json({ error: 'Elegí al menos un destino.' }, 400);
+  if (!archivos.length) return json({ error: 'Falta la placa.' }, 400);
+  if (archivos.length > MAX_PLACAS) return json({ error: `Una publicación puede tener hasta ${MAX_PLACAS} placas.` }, 400);
+  const redes = estadoMeta(env, req);
+  if ((destinos.instagram || destinos.facebook) && !redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
+  const id = nuevoId();
+  let placas, fotoUrl;
+  try {
+    placas = [];
+    for (let i = 0; i < archivos.length; i++) placas.push(await guardarImagen(env, archivos[i], archivos.length > 1 ? `${id}-placa-${i + 1}` : `${id}-placa`));
+    fotoUrl = foto && typeof foto !== 'string' ? await guardarImagen(env, foto, id + '-foto') : placas[0];
+  } catch (e) { return json({ error: e.message }, 400); }
+  const n = { id, creada: new Date().toISOString(), autor: usuario, titulo, bajada: limpiarTexto(b.bajada, 400), seccion: limpiarTexto(b.seccion, 40),
+    ciudad: limpiarTexto(b.ciudad, 40), copy, cuerpo: limpiarTexto(b.cuerpo, 20000), plantilla: limpiarTexto(b.plantilla, 20), formato: limpiarTexto(b.formato, 8),
+    placa: placas[0], placas, foto: fotoUrl, web: Boolean(destinos.web), facebook: null, instagram: null };
+  const urls = placas.map(p => redes.urlPublica + p), M = meta(env);
+  if (destinos.facebook) { try { n.facebook = await M.facebook(urls, copy); } catch (e) { n.facebook = { error: e.message }; } }
+  if (destinos.instagram) { try { n.instagram = await M.instagram(urls, copy, n.formato === '9:16'); } catch (e) { n.instagram = { error: e.message }; } }
+  const lista = await leerNotas(env); lista.unshift(n); await guardarNotas(env, lista);
+  return json({ ok: true, nota: n });
+}
+
+async function api(req, env, ruta) {
+  const metodo = req.method, usuario = await usuarioDe(req, env);
+  const cambio = metodo !== 'GET' && metodo !== 'HEAD';
+  if (cambio && req.headers.get('X-LadoA') !== '1') return json({ error: 'Pedido no permitido.' }, 403);
+  if (ruta === '/api/notas' && metodo === 'GET') return json((await leerNotas(env)).filter(n => n.web).slice(0, 80).map(publica), 200, { 'cache-control': 'no-cache' });
+  if (ruta === '/api/estado') return json({ servidor: true, multipart: true, usuario, hayUsuarios: Boolean(env.REDACCION_USUARIO && env.REDACCION_CLAVE), redes: estadoMeta(env, req) }, 200, { 'cache-control': 'no-store' });
+  if (/^\/api\/notas\/[^/]+\/vista$/.test(ruta) && metodo === 'POST') return json({ ok: true });
+  if (ruta === '/api/login' && metodo === 'POST') {
+    const ip = req.headers.get('cf-connecting-ip') || 'x', k = 'intentos:' + ip;
+    const n = Number(await env.DATOS.get(k)) || 0;
+    if (n >= 8) return json({ error: 'Demasiados intentos. Probá de nuevo en 15 minutos.' }, 429);
+    let b = {}; try { b = await req.json(); } catch {}
+    const ok = env.REDACCION_USUARIO && env.REDACCION_CLAVE && String(b.usuario || '').trim().toLowerCase() === String(env.REDACCION_USUARIO).toLowerCase() && iguales(b.clave || '', env.REDACCION_CLAVE);
+    if (!ok) { await env.DATOS.put(k, String(n + 1), { expirationTtl: 900 }); return json({ error: 'Usuario o contraseña incorrectos.' }, 401); }
+    const t = await firmar(env, { u: env.REDACCION_USUARIO, exp: Date.now() + DURACION * 1000 });
+    return json({ ok: true, usuario: env.REDACCION_USUARIO }, 200, { 'set-cookie': cookie(t, DURACION) });
+  }
+  if (ruta === '/api/logout' && metodo === 'POST') return json({ ok: true }, 200, { 'set-cookie': cookie('', 0) });
+  if (!usuario) return json({ error: 'Tenés que iniciar sesión.' }, 401);
+  if (ruta === '/api/publicaciones' && metodo === 'GET') return json((await leerNotas(env)).slice(0, 60), 200, { 'cache-control': 'no-store' });
+  if (ruta === '/api/publicar' && metodo === 'POST') return publicarNota(req, env, usuario);
+  const m = ruta.match(/^\/api\/notas\/([^/]+)\/ocultar$/);
+  if (m && metodo === 'POST') {
+    const lista = await leerNotas(env), n = lista.find(x => x.id === decodeURIComponent(m[1]));
+    if (!n) return json({ error: 'No encontramos esa nota.' }, 404);
+    n.web = false; await guardarNotas(env, lista); return json({ ok: true });
+  }
+  return json({ error: 'No existe.' }, 404);
+}
+
+/* ---------------------------- router ---------------------------- */
+export default {
+  async fetch(req, env) {
+    const u = new URL(req.url);
+    if (u.hostname.startsWith('www.')) { u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }
+    const ruta = decodeURIComponent(u.pathname), RUTA = rutaRedaccion(env);
+    try {
+      if (ruta.startsWith('/api/')) return await api(req, env, ruta);
+      if (ruta.startsWith('/subidas/')) {
+        const { value, metadata } = await env.DATOS.getWithMetadata('img:' + ruta.slice(9), 'arrayBuffer');
+        if (!value) return new Response('No existe.', { status: 404 });
+        return new Response(value, { headers: { 'content-type': (metadata && metadata.tipo) || 'image/jpeg', 'cache-control': 'public, max-age=2592000', ...seguridad } });
+      }
+      if (ruta.startsWith('/assets/')) {
+        const a = asset(ruta.slice(1));
+        if (!a) return new Response('No existe.', { status: 404 });
+        return new Response(a.cuerpo, { headers: { 'content-type': a.tipo, 'cache-control': 'public, max-age=86400', ...seguridad } });
+      }
+      if (ruta === RUTA || (RUTA === '/redaccion' && ruta === '/redaccion.html')) {
+        return pagina('redaccion.html', 200, h => conBase(h).replace('href="redaccion.webmanifest"', `href="${RUTA.slice(1)}.webmanifest"`), { 'X-Robots-Tag': 'noindex, nofollow' });
+      }
+      if (ruta === RUTA + '.webmanifest') return json({ name: 'Redacción · LADO A', short_name: 'Redacción', start_url: RUTA, display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFFFFF', lang: 'es-AR',
+        icons: [{ src: '/assets/icono-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icono-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] },
+        200, { 'content-type': 'application/manifest+json', 'X-Robots-Tag': 'noindex' });
+      const mn = ruta.match(/^\/nota\/([^/]+)$/);
+      if (mn) return await nota(req, env, mn[1]);
+      if (ruta === '/' || ruta === '/index.html') return pagina('index.html');
+      return pagina('index.html', 404, conBase);
+    } catch (e) {
+      return json({ error: 'Ocurrió un error en el servidor.' }, 500);
+    }
+  },
+};

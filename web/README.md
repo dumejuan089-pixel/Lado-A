@@ -112,6 +112,15 @@ Lo que ve alguien que entra por primera vez se configura en `public/index.html`,
 npm run generador
 ```
 
+## 10. En Cloudflare (sin servidor propio)
+
+La web y la Redacción también corren en **Cloudflare Workers**: las notas y las imágenes se guardan en Workers KV.
+
+- `cloudflare/worker.js` es el servidor; `npm run worker` arma `cloudflare/dist/worker.js` con los archivos de la web adentro.
+- Variables del Worker: `PUBLIC_URL`, `REDACCION_RUTA` (por ejemplo `red4ccion`) y `META_GRAPH_VERSION`, con el KV conectado como `DATOS`.
+- Secretos (en Cloudflare → Workers → el proyecto → Configuración → Variables y secretos): `SESSION_SECRET`, `REDACCION_USUARIO`, `REDACCION_CLAVE` y, para las redes, `FACEBOOK_PAGE_ID`, `FACEBOOK_PAGE_TOKEN` e `INSTAGRAM_USER_ID`.
+- En Cloudflare las imágenes viajan como archivos (no como texto), para no pasar el límite de procesamiento de los Workers.
+
 ## Estructura
 
 ```
