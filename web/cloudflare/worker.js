@@ -107,7 +107,9 @@ function meta(env, igToken) {
   const v = env.META_GRAPH_VERSION || 'v26.0', soloIg = Boolean(igToken);
   const pausa = ms => new Promise(r => setTimeout(r, ms));
   async function llamar(metodo, ruta, params = {}, red = 'ig') {
-    const deIg = soloIg && red === 'ig', base = `${deIg ? (env.META_IG_BASE || 'https://graph.instagram.com') : (env.META_FB_BASE || 'https://graph.facebook.com')}/${v}/`;
+    /* Token de Instagram Login (empieza con IG) → graph.instagram.com; token del inicio de sesión unificado o de la página (EAA…) → graph.facebook.com */
+    const deIg = soloIg && red === 'ig', hostIg = /^IG/.test(igToken) ? (env.META_IG_BASE || 'https://graph.instagram.com') : (env.META_FB_BASE || 'https://graph.facebook.com');
+    const base = `${deIg ? hostIg : (env.META_FB_BASE || 'https://graph.facebook.com')}/${v}/`;
     const cuerpo = new URLSearchParams({ ...params, access_token: deIg ? igToken : env.FACEBOOK_PAGE_TOKEN });
     const r = metodo === 'GET' ? await fetch(`${base}${ruta}?${cuerpo}`) : await fetch(base + ruta, { method: 'POST', body: cuerpo });
     const j = await r.json().catch(() => ({}));
@@ -244,7 +246,7 @@ async function api(req, env, ruta) {
 /* Cada semana renueva el token de Instagram (dura 60 días) y lo guarda en KV */
 async function renovarInstagram(env) {
   const t = await tokenInstagram(env);
-  if (!t) return;
+  if (!/^IG/.test(t)) return;          // solo los tokens de Instagram Login vencen; los del usuario del sistema no
   const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(t)}`);
   const j = await r.json().catch(() => ({}));
   if (j.access_token) await env.DATOS.put('ig_token', j.access_token);
