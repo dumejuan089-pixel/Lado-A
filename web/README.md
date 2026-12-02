@@ -99,7 +99,7 @@ En `CONFIG` también van los links de Instagram, Facebook y el canal de WhatsApp
 
 Abajo de las ciudades, las últimas noticias y el canal de WhatsApp, la portada muestra **todas las noticias** de dos maneras. Cada lector elige con los botones **Por secciones** / **Mezcladas**, y la página recuerda su elección:
 
-- **Por secciones:** Provinciales, Política y Economía Nacional, Deportes, Cultura, Policiales y Sociedad.
+- **Por secciones:** Provinciales, Política y Economía Nacional, Cultura y Policiales.
 - **Mezcladas:** sin secciones y al azar, como recortes pegados sobre la mesa. Cada visita trae otra mezcla; «Mezclar de nuevo» arma otra.
 
 Lo que ve alguien que entra por primera vez se configura en `public/index.html`, en `CONFIG.orden`: `'secciones'` o `'azar'`.

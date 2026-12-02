@@ -31,9 +31,8 @@ LADO A, medio de Tierra del Fuego AIAS: marca nueva, placas para Instagram y Fac
   2. **Las últimas noticias** y lo más leído (A1 a A5).
   3. **El canal de WhatsApp.**
   4. **Todas las noticias**, de dos maneras:
-     - **Por secciones:** Provinciales, Política y Economía Nacional, Deportes, Cultura, Policiales y Sociedad.
+     - **Por secciones:** Provinciales, Política y Economía Nacional, Cultura y Policiales. Deportes y Sociedad van con las noticias generales.
      - **Mezcladas:** sin secciones, al azar, como recortes pegados sobre la mesa de la redacción. Cada visita trae otra mezcla y el botón «Mezclar de nuevo» las vuelve a acomodar.
-  5. Las placas de Instagram.
 - Lector de notas con barra de progreso, buscador y enlaces que se comparten con vista previa. Si la nota salió como carrusel, abajo se ven todas sus placas.
 - **La Redacción no aparece en la web:** no hay ningún botón para entrar. Se entra escribiendo su dirección (ver [web/README.md](web/README.md#2-entrar-a-la-redacción)).
 

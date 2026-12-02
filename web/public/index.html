@@ -174,7 +174,8 @@ button{font:inherit;color:inherit}
 .nac .principal p{margin:0;font-size:14.5px;color:var(--tx2)}
 .nac .principal:hover h3{text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:4px}
 
-.sectores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.sectores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.sectores .cuadro .corte{aspect-ratio:16/9}
 .sectores .sec{font-size:13px;margin-bottom:16px}
 
 /* Instagram: placas dibujadas con el mismo motor de la Redacción */
@@ -485,15 +486,6 @@ button{font:inherit;color:inherit}
       </div>
     </section>
 
-    <!-- 5. Instagram -->
-    <section class="ig" id="instagram" aria-labelledby="h-ig">
-      <div class="wrap">
-        <h2 class="sec" id="h-ig">En Instagram</h2>
-        <div class="ig-intro"><p>Cada nota sale también como placa: la misma letra de máquina, la foto cortada como nuestra A y la tecla naranja.</p>
-          <a class="btn btn-tinta" id="btn-ig" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Seguinos</a></div>
-        <div class="ig-fila" id="ig-fila"></div>
-      </div>
-    </section>
   </div>
 
   <!-- ======================= LADO B ======================= -->
@@ -558,7 +550,7 @@ const FUENTES = {          // se usan si el servidor no está (por ejemplo, abri
   clima: 'https://api.open-meteo.com/v1/forecast',
 };
 const CIUDADES = [{ nombre:'Río Grande', id:'rio-grande', lat:-53.787, lon:-67.709 }, { nombre:'Ushuaia', id:'ushuaia', lat:-54.807, lon:-68.304 }, { nombre:'Tolhuin', id:'tolhuin', lat:-54.511, lon:-67.196 }];
-const SECTORES = ['Deportes', 'Cultura', 'Policiales', 'Sociedad'];
+const SECTORES = ['Cultura', 'Policiales'];   // Deportes y Sociedad van con las noticias generales
 
 /* ===================================================================== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -698,7 +690,6 @@ function renderA() {
   /* 4. Todas las noticias: por secciones y mezcladas */
   renderSecciones(A);
   aplicarOrden();
-  renderInstagram(A);
 }
 function renderSecciones(A) {
   const de = (filtro, k) => A.filter(filtro).slice(0, k);
@@ -713,7 +704,7 @@ function renderSecciones(A) {
   const nNac = nac('Política nacional', '#g-politica') + nac('Economía nacional', '#g-economia');
   $('#nacional').hidden = !nNac;
   $('#g-sectores').innerHTML = SECTORES.map((s, k) => {
-    const l = de(n => n.sec === s || (s === 'Sociedad' && n.sec === 'Servicios'), 3);
+    const l = de(n => n.sec === s, 3);
     if (!l.length) return '';
     return `<div id="${sinTilde(s)}"><h2 class="sec">${s}</h2>${cuadro(l[0], k)}${l.slice(1).map(item).join('')}</div>`;
   }).join('');
@@ -774,28 +765,6 @@ document.addEventListener('click', e => {
   if (!destino || !$('#por-secciones').contains(destino)) return;
   e.preventDefault(); ponerOrden('secciones'); aplicarOrden(); destino.scrollIntoView({ behavior:'smooth' });
 });
-
-/* Placas de Instagram dibujadas con el motor de la Redacción */
-async function renderInstagram(A) {
-  const fila = $('#ig-fila');
-  const conFoto = A.filter(n => n.img).slice(0, 2);
-  const hoy = Placas.hoy();
-  const piezas = conFoto.map(n => ({ n, tpl:'noticia', S:{ titulo:n.titulo, seccion:n.sec, ciudad:n.ciudad, fecha:hoy, marco:'marco' }, img:n.img }));
-  const urg = A.find(n => !n.img && !conFoto.includes(n));
-  if (urg) piezas.push({ n:urg, tpl:'urgente', S:{ titulo:urg.titulo, ciudad:urg.ciudad, etiqueta:'Último momento', hora:horaDe(urg.min), fecha:hoy } });
-  piezas.push({ tpl:'cita', S:{ seccion:'Opinión', cita:'El periodismo local te cuenta lo que pasa a la vuelta de tu casa', autor:'Equipo editorial', cargo:'LADO A', fecha:hoy } });
-  piezas.push({ tpl:'dato', S:{ seccion:'Agenda', numero:'10', dato:'planes para este fin de semana en la isla', fecha:hoy } });
-  piezas.push({ tpl:'texto', S:{ seccion:'Canal de WhatsApp', textoTitulo:'Cómo sumarte', textoCuerpo:'- Entrá al link de la bio.\n- Tocá «Seguir» en el canal.\n- Activá las notificaciones.', pagina:'2/3', deslizar:true, fecha:hoy } });
-  fila.innerHTML = piezas.map((p, i) => `<a href="${p.n ? href(p.n) : (p.tpl === 'texto' ? CONFIG.whatsapp : CONFIG.instagram)}" aria-label="Placa de Instagram"><canvas width="1080" height="1350" data-i="${i}"></canvas></a>`).join('');
-  await Placas.listo();
-  const cargar = src => new Promise(r => { if (!src) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
-  for (let i = 0; i < piezas.length; i++) {
-    const p = piezas[i], c = fila.querySelector(`canvas[data-i="${i}"]`), w = 540;
-    c.width = w; c.height = Math.round(w * 1350 / 1080);
-    const foto = await cargar(p.img);
-    Placas.render(c.getContext('2d'), { tpl:p.tpl, fmt:'4:5', S:p.S, foto, escala:w / 1080 });
-  }
-}
 
 /* ============================ Lado B ============================ */
 function renderB() {
@@ -1005,7 +974,7 @@ function aviso(m) { const t = $('#toast'); t.textContent = m; t.classList.add('o
   $('#logo-pie').innerHTML = M.logo({ color:'#141414' });
   $('#logo-lector').innerHTML = M.logo({ color:'#141414' });
   $('#wa-tecla').innerHTML = M.tecla({ clase:'tecla-grande' });
-  [['#lnk-ig', 'instagram'], ['#btn-ig', 'instagram'], ['#pie-ig', 'instagram'], ['#lnk-fb', 'facebook'], ['#pie-fb', 'facebook'], ['#btn-wa', 'whatsapp'], ['#pie-wa', 'whatsapp']].forEach(([s, k]) => {
+  [['#lnk-ig', 'instagram'], ['#pie-ig', 'instagram'], ['#lnk-fb', 'facebook'], ['#pie-fb', 'facebook'], ['#btn-wa', 'whatsapp'], ['#pie-wa', 'whatsapp']].forEach(([s, k]) => {
     const a = $(s); a.href = CONFIG[k]; if (/^https?:/.test(CONFIG[k])) { a.target = '_blank'; a.rel = 'noopener'; }
   });
   $('#pie-secciones').innerHTML = MENU_A.filter(([t]) => t !== '|').map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('');
