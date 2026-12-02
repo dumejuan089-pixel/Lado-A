@@ -20,8 +20,14 @@
           "detalle": "Las nuevas autoridades asumen el 10 de diciembre y duran un año. Martín Menem tendría los votos para seguir como presidente de la Cámara.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "parlamentario.com", "url": "https://www.parlamentario.com/2026/11/28/diputados-convoco-a-sesion-preparatoria-para-elegir-sus-autoridades/" },
-            { "nombre": "elintransigente.com", "url": "https://elintransigente.com/2026/11/27/camara-diputados-organiza-sesion-preparatoria-elegir-autoridades-sera-2-diciembre/" }
+            {
+              "nombre": "parlamentario.com",
+              "url": "https://www.parlamentario.com/2026/11/28/diputados-convoco-a-sesion-preparatoria-para-elegir-sus-autoridades/"
+            },
+            {
+              "nombre": "elintransigente.com",
+              "url": "https://elintransigente.com/2026/11/27/camara-diputados-organiza-sesion-preparatoria-elegir-autoridades-sera-2-diciembre/"
+            }
           ]
         },
         {
@@ -31,8 +37,14 @@
           "detalle": "En el estadio Madre de Ciudades, de Santiago del Estero. El campeón recibe 200 millones de pesos.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "infobae.com", "url": "https://www.infobae.com/deportes/2026/11/25/se-confirmo-la-sede-hora-y-fecha-de-la-final-de-la-copa-argentina-entre-boca-juniors-y-platense-cuantos-millones-recibira-el-campeon/" },
-            { "nombre": "lanacion.com.ar", "url": "https://www.lanacion.com.ar/deportes/futbol/boca-juniors/se-definio-el-fecha-y-la-sede-de-la-final-de-la-copa-argentina-entre-platense-y-boca-nid25112026/" }
+            {
+              "nombre": "infobae.com",
+              "url": "https://www.infobae.com/deportes/2026/11/25/se-confirmo-la-sede-hora-y-fecha-de-la-final-de-la-copa-argentina-entre-boca-juniors-y-platense-cuantos-millones-recibira-el-campeon/"
+            },
+            {
+              "nombre": "lanacion.com.ar",
+              "url": "https://www.lanacion.com.ar/deportes/futbol/boca-juniors/se-definio-el-fecha-y-la-sede-de-la-final-de-la-copa-argentina-entre-platense-y-boca-nid25112026/"
+            }
           ]
         },
         {
@@ -42,7 +54,10 @@
           "detalle": "Recuerda la convención de la ONU de 1949. Da pie a notas sobre trabajo forzado y trata de personas.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "viapais.com.ar", "url": "https://viapais.com.ar/informacion-general/el-dia-internacional-para-la-abolicion-de-la-esclavitud-por-que-se-celebra-y-cual-es-la-situacion-actual-en-el-mundo/" }
+            {
+              "nombre": "viapais.com.ar",
+              "url": "https://viapais.com.ar/informacion-general/el-dia-internacional-para-la-abolicion-de-la-esclavitud-por-que-se-celebra-y-cual-es-la-situacion-actual-en-el-mundo/"
+            }
           ]
         }
       ]
@@ -58,8 +73,14 @@
           "detalle": "Abre el Consejo de Comercio Unión Europea–Mercosur. Es la 69.ª Cumbre del Mercosur y Estados Asociados; la reunión de presidentes es el viernes.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "infobae.com", "url": "https://www.infobae.com/america/agencias/2026/12/02/bolivia-confirma-la-asistencia-de-rodrigo-paz-a-la-cumbre-del-mercosur-en-uruguay/" },
-            { "nombre": "prensamercosur.org", "url": "https://prensamercosur.org/2026/11/30/uruguay-el-mercosur-se-reune-en-montevideo-entre-el-desafio-de-la-integracion-y-las-tensiones-regionales/" }
+            {
+              "nombre": "infobae.com",
+              "url": "https://www.infobae.com/america/agencias/2026/12/02/bolivia-confirma-la-asistencia-de-rodrigo-paz-a-la-cumbre-del-mercosur-en-uruguay/"
+            },
+            {
+              "nombre": "prensamercosur.org",
+              "url": "https://prensamercosur.org/2026/11/30/uruguay-el-mercosur-se-reune-en-montevideo-entre-el-desafio-de-la-integracion-y-las-tensiones-regionales/"
+            }
           ]
         },
         {
@@ -68,7 +89,88 @@
           "titulo": "Día Internacional de las Personas con Discapacidad (ONU)",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "un.org", "url": "https://www.un.org/observances/day-of-persons-with-disabilities" }
+            {
+              "nombre": "un.org",
+              "url": "https://www.un.org/observances/day-of-persons-with-disabilities"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "El mundo",
+      "subtitulo": "qué está pasando y por qué",
+      "items": [
+        {
+          "nivel": "España",
+          "titulo": "España cambia de gobierno",
+          "puntos": [
+            "El PP ganó las elecciones del 29 de noviembre, con unos 132 diputados, pero no llega a la mayoría de 176.",
+            "Pedro Sánchez renunció a la conducción del PSOE y a su banca. Su gobierno sigue en funciones hasta que asuma Feijóo.",
+            "Para gobernar, el PP necesitaría a Vox, que creció a 52 diputados (19 más que en 2023): juntos suman 184."
+          ],
+          "fuentes": [
+            {
+              "nombre": "eldiario.es",
+              "url": "https://eldiario.es/politica/ultima-hora-actualidad-politica-directo_6_13706953.html"
+            },
+            {
+              "nombre": "politicaelectoral.com",
+              "url": "https://www.politicaelectoral.com/es/espana/eventos/elecciones-generales-29n-2026"
+            }
+          ]
+        },
+        {
+          "nivel": "El Salvador",
+          "titulo": "Bukele va por un tercer mandato y juzga a 500 pandilleros a la vez",
+          "puntos": [
+            "Bukele inscribió su candidatura para un tercer período seguido en las elecciones de 2027.",
+            "Empezó un juicio masivo contra 500 acusados de integrar el Barrio 18, que siguen la audiencia por pantalla desde la megacárcel Cecot.",
+            "Por qué importa: los homicidios bajaron a mínimos históricos, pero organismos internacionales advierten por la libertad de prensa y la falta de controles al poder."
+          ],
+          "fuentes": [
+            {
+              "nombre": "cnnespanol.cnn.com",
+              "url": "https://cnnespanol.cnn.com/latinoamerica/el-salvador"
+            },
+            {
+              "nombre": "elcomercio.pe (AFP)",
+              "url": "https://elcomercio.pe/mundo/centroamerica/comenzo-en-el-salvador-juicio-contra-500-miembros-de-pandilla-barrio-18-nayib-bukele-ultimas-noticia/"
+            }
+          ]
+        },
+        {
+          "nivel": "Inteligencia artificial",
+          "titulo": "Europa ajusta las reglas para la inteligencia artificial",
+          "puntos": [
+            "Desde agosto, en la Unión Europea ciertos sistemas tienen que avisar que estás hablando con una IA, y los deepfakes tienen que estar marcados.",
+            "Según especialistas, desde este 2 de diciembre rigen nuevas prohibiciones sobre contenido íntimo y abusivo hecho con IA.",
+            "Las reglas más duras, para la IA de alto riesgo (salud, empleo, educación), se postergaron hasta diciembre de 2027."
+          ],
+          "fuentes": [
+            {
+              "nombre": "everglow.es",
+              "url": "https://everglow.es/blog/ai-act-noviembre-2026-que-aplica-empresa-espana/"
+            },
+            {
+              "nombre": "audidat.com",
+              "url": "https://www.audidat.com/blog/inteligencia-artificial/ai-act-2026-obligaciones-calendario-omnibus-sanciones/"
+            }
+          ]
+        },
+        {
+          "nivel": "Internacional",
+          "titulo": "Lo más importante del mundo",
+          "puntos": [
+            "Kim Jong Un llegó a China: es la primera visita de Estado de un líder norcoreano desde 1982.",
+            "Rusia atacó Ucrania con 40 misiles y dañó un puente clave sobre el río Dniéper.",
+            "En la ONU arranca la cuenta regresiva para elegir al sucesor de Guterres: diciembre es el último mes para proponer candidato."
+          ],
+          "fuentes": [
+            {
+              "nombre": "infobae.com (EFE)",
+              "url": "https://www.infobae.com/america/agencias/2026/12/01/temas-del-dia-de-efe-internacional-del-martes-1-de-diciembre-de-2026-1200-gmt/"
+            }
           ]
         }
       ]
@@ -83,8 +185,14 @@
           "detalle": "Uruguay le pasa la presidencia del bloque a la Argentina. Milei viajaría a Montevideo para participar.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "infobae.com", "url": "https://www.infobae.com/america/agencias/2026/12/02/bolivia-confirma-la-asistencia-de-rodrigo-paz-a-la-cumbre-del-mercosur-en-uruguay/" },
-            { "nombre": "amdelplata.com", "url": "https://amdelplata.com/milei-termina-el-ano-con-dos-viajes-centrales-cumbre-del-mercosur-y-el-g20/" }
+            {
+              "nombre": "infobae.com",
+              "url": "https://www.infobae.com/america/agencias/2026/12/02/bolivia-confirma-la-asistencia-de-rodrigo-paz-a-la-cumbre-del-mercosur-en-uruguay/"
+            },
+            {
+              "nombre": "amdelplata.com",
+              "url": "https://amdelplata.com/milei-termina-el-ano-con-dos-viajes-centrales-cumbre-del-mercosur-y-el-g20/"
+            }
           ]
         },
         {
@@ -94,8 +202,14 @@
           "detalle": "Ya tiene media sanción de Diputados. La reunión de comisión no tiene fecha confirmada; la sesión para aprobarlo sería el jueves 17.",
           "estado": "a_confirmar",
           "fuentes": [
-            { "nombre": "rionegro.com.ar", "url": "https://www.rionegro.com.ar/politica/presupuesto-2027-el-oficialismo-buscara-lograr-el-dictamen-este-jueves-en-el-senado-y-su-sancion-en-extraordinarias-4820918/" },
-            { "nombre": "parlamentario.com", "url": "https://www.parlamentario.com/2026/12/01/la-mesa-politica-definio-ir-al-recinto-en-las-dos-camaras-a-mediados-de-diciembre/" }
+            {
+              "nombre": "rionegro.com.ar",
+              "url": "https://www.rionegro.com.ar/politica/presupuesto-2027-el-oficialismo-buscara-lograr-el-dictamen-este-jueves-en-el-senado-y-su-sancion-en-extraordinarias-4820918/"
+            },
+            {
+              "nombre": "parlamentario.com",
+              "url": "https://www.parlamentario.com/2026/12/01/la-mesa-politica-definio-ir-al-recinto-en-las-dos-camaras-a-mediados-de-diciembre/"
+            }
           ]
         },
         {
@@ -105,7 +219,10 @@
           "detalle": "Boca pidió pasar su partido al lunes 7 porque el miércoles juega la final de la Copa Argentina.",
           "estado": "previsto",
           "fuentes": [
-            { "nombre": "labrujula24.com", "url": "https://www.labrujula24.com/notas/2026/12/01/la-liga-profesional-confirmo-dias-horarios-y-arbitros-de-las-semifinales-n533621/" }
+            {
+              "nombre": "labrujula24.com",
+              "url": "https://www.labrujula24.com/notas/2026/12/01/la-liga-profesional-confirmo-dias-horarios-y-arbitros-de-las-semifinales-n533621/"
+            }
           ]
         },
         {
@@ -115,7 +232,10 @@
           "detalle": "Arma un fin de semana largo de cuatro días, del sábado 5 al martes 8.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "argentina.gob.ar", "url": "https://www.argentina.gob.ar/feriados" }
+            {
+              "nombre": "argentina.gob.ar",
+              "url": "https://www.argentina.gob.ar/feriados"
+            }
           ]
         },
         {
@@ -124,7 +244,10 @@
           "titulo": "Feriado: Inmaculada Concepción de María",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "argentina.gob.ar", "url": "https://www.argentina.gob.ar/feriados" }
+            {
+              "nombre": "argentina.gob.ar",
+              "url": "https://www.argentina.gob.ar/feriados"
+            }
           ]
         },
         {
@@ -134,7 +257,10 @@
           "detalle": "La licitación es el viernes 11 y se liquida el martes 15.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "argentina.gob.ar", "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026" }
+            {
+              "nombre": "argentina.gob.ar",
+              "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026"
+            }
           ]
         },
         {
@@ -144,7 +270,10 @@
           "detalle": "Las que se eligen mañana en la sesión preparatoria, por un año.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "parlamentario.com", "url": "https://www.parlamentario.com/2026/11/28/diputados-convoco-a-sesion-preparatoria-para-elegir-sus-autoridades/" }
+            {
+              "nombre": "parlamentario.com",
+              "url": "https://www.parlamentario.com/2026/11/28/diputados-convoco-a-sesion-preparatoria-para-elegir-sus-autoridades/"
+            }
           ]
         },
         {
@@ -154,7 +283,10 @@
           "detalle": "Partido único en el Estadio Único Diego Armando Maradona.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "plazaweb.com.ar", "url": "https://plazaweb.com.ar/liga-profesional-la-final-del-clausura-2026-ya-tiene-sede-y-fecha/" }
+            {
+              "nombre": "plazaweb.com.ar",
+              "url": "https://plazaweb.com.ar/liga-profesional-la-final-del-clausura-2026-ya-tiene-sede-y-fecha/"
+            }
           ]
         },
         {
@@ -164,8 +296,14 @@
           "detalle": "Guadalupe Zamora preside el Concejo hasta el 14 de diciembre. El año pasado, en la última sesión de diciembre, se aprobó el presupuesto municipal.",
           "estado": "previsto",
           "fuentes": [
-            { "nombre": "elriograndense.com.ar", "url": "https://www.elriograndense.com.ar/2025/12/16/zamora-fue-ratificada-por-unanimidad-como-presidente-del-concejo-deliberante-2/" },
-            { "nombre": "concejoriogrande.gob.ar", "url": "https://concejoriogrande.gob.ar/el-concejo-deliberante-aprobo-por-unanimidad-el-presupuesto-2026/" }
+            {
+              "nombre": "elriograndense.com.ar",
+              "url": "https://www.elriograndense.com.ar/2025/12/16/zamora-fue-ratificada-por-unanimidad-como-presidente-del-concejo-deliberante-2/"
+            },
+            {
+              "nombre": "concejoriogrande.gob.ar",
+              "url": "https://concejoriogrande.gob.ar/el-concejo-deliberante-aprobo-por-unanimidad-el-presupuesto-2026/"
+            }
           ]
         },
         {
@@ -175,8 +313,14 @@
           "detalle": "Es la primera cumbre del G20 en el sur de Florida. Milei participaría.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "cityofdoral.com", "url": "https://www.cityofdoral.com/Elected-officials/Christi-Fraga/Doral-at-the-Center-of-G20" },
-            { "nombre": "amdelplata.com", "url": "https://amdelplata.com/milei-termina-el-ano-con-dos-viajes-centrales-cumbre-del-mercosur-y-el-g20/" }
+            {
+              "nombre": "cityofdoral.com",
+              "url": "https://www.cityofdoral.com/Elected-officials/Christi-Fraga/Doral-at-the-Center-of-G20"
+            },
+            {
+              "nombre": "amdelplata.com",
+              "url": "https://amdelplata.com/milei-termina-el-ano-con-dos-viajes-centrales-cumbre-del-mercosur-y-el-g20/"
+            }
           ]
         },
         {
@@ -186,8 +330,14 @@
           "detalle": "Diputados haría una megasesión, probablemente el miércoles 16, con la reforma electoral que suspende las PASO, biocombustibles y la Ley Malvinas. El Senado sesionaría el jueves 17 con el Presupuesto 2027, el acuerdo comercial con Estados Unidos y el Súper RIGI.",
           "estado": "previsto",
           "fuentes": [
-            { "nombre": "parlamentario.com", "url": "https://www.parlamentario.com/2026/12/01/la-mesa-politica-definio-ir-al-recinto-en-las-dos-camaras-a-mediados-de-diciembre/" },
-            { "nombre": "viapais.com.ar", "url": "https://viapais.com.ar/politica/diputados-realizara-mega-sesion-reforma-electoral-biocombustibles-ley-malvinas_0_oYwvjtzZ6Q.html" }
+            {
+              "nombre": "parlamentario.com",
+              "url": "https://www.parlamentario.com/2026/12/01/la-mesa-politica-definio-ir-al-recinto-en-las-dos-camaras-a-mediados-de-diciembre/"
+            },
+            {
+              "nombre": "viapais.com.ar",
+              "url": "https://viapais.com.ar/politica/diputados-realizara-mega-sesion-reforma-electoral-biocombustibles-ley-malvinas_0_oYwvjtzZ6Q.html"
+            }
           ]
         },
         {
@@ -197,7 +347,10 @@
           "detalle": "El mismo día vencen bonos del Tesoro por $14,7 billones en manos privadas.",
           "estado": "previsto",
           "fuentes": [
-            { "nombre": "infobae.com", "url": "https://www.infobae.com/economia/2026/12/01/riesgo-pais-al-alza-la-argentina-arranca-diciembre-con-la-deuda-bajo-presion-y-la-incertidumbre-electoral-latente/" }
+            {
+              "nombre": "infobae.com",
+              "url": "https://www.infobae.com/economia/2026/12/01/riesgo-pais-al-alza-la-argentina-arranca-diciembre-con-la-deuda-bajo-presion-y-la-incertidumbre-electoral-latente/"
+            }
           ]
         },
         {
@@ -207,8 +360,14 @@
           "detalle": "Va del 1 de marzo al 15 de diciembre; después solo puede haber sesiones extraordinarias. Todavía no hay convocatoria publicada para la próxima sesión.",
           "estado": "confirmado",
           "fuentes": [
-            { "nombre": "es.wikipedia.org", "url": "https://es.wikipedia.org/wiki/Legislatura_de_la_provincia_de_Tierra_del_Fuego,_Ant%C3%A1rtida_e_Islas_del_Atl%C3%A1ntico_Sur" },
-            { "nombre": "eldiariodelfindelmundo.com", "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/10/01/118007-una-legislatura-de-pocas-sesiones-y-muchos-silencios" }
+            {
+              "nombre": "es.wikipedia.org",
+              "url": "https://es.wikipedia.org/wiki/Legislatura_de_la_provincia_de_Tierra_del_Fuego,_Ant%C3%A1rtida_e_Islas_del_Atl%C3%A1ntico_Sur"
+            },
+            {
+              "nombre": "eldiariodelfindelmundo.com",
+              "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/10/01/118007-una-legislatura-de-pocas-sesiones-y-muchos-silencios"
+            }
           ]
         }
       ]
@@ -222,8 +381,14 @@
           "detalle": "El gobernador pidió el trámite de urgencia (artículo 111 de la Constitución provincial) para un proyecto que instruye a los senadores nacionales a defender los intereses de la provincia frente a la intervención del puerto.",
           "estado": "a_confirmar",
           "fuentes": [
-            { "nombre": "tierradelfuego.gob.ar", "url": "https://www.tierradelfuego.gob.ar/blog/2026/12/01/puerto-de-ushuaia-melella-pidio-tratamiento-de-urgencia-del-proyecto-para-defender-los-intereses-provinciales-y-a-los-trabajadores-portuarios/" },
-            { "nombre": "19640noticias.com", "url": "https://19640noticias.com/contenido/105098/melella-proyecto-legislatura-defensa-puerto-ushuaia" }
+            {
+              "nombre": "tierradelfuego.gob.ar",
+              "url": "https://www.tierradelfuego.gob.ar/blog/2026/12/01/puerto-de-ushuaia-melella-pidio-tratamiento-de-urgencia-del-proyecto-para-defender-los-intereses-provinciales-y-a-los-trabajadores-portuarios/"
+            },
+            {
+              "nombre": "19640noticias.com",
+              "url": "https://19640noticias.com/contenido/105098/melella-proyecto-legislatura-defensa-puerto-ushuaia"
+            }
           ]
         }
       ]

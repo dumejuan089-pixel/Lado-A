@@ -42,7 +42,8 @@ function validar(D) {
     (s.items || []).forEach((it, j) => {
       const donde = `sección "${s.titulo}", hecho ${j + 1}`;
       if (!it.titulo) errores.push(`${donde}: falta "titulo"`);
-      if (!ESTADOS[it.estado]) errores.push(`${donde}: "estado" tiene que ser confirmado, previsto o a_confirmar`);
+      if (it.estado ? !ESTADOS[it.estado] : !Array.isArray(it.puntos)) errores.push(`${donde}: "estado" tiene que ser confirmado, previsto o a_confirmar (solo los temas con "puntos" pueden ir sin estado)`);
+      if (it.puntos && (!Array.isArray(it.puntos) || !it.puntos.length)) errores.push(`${donde}: "puntos" tiene que ser una lista`);
       if (!Array.isArray(it.fuentes) || !it.fuentes.length) errores.push(`${donde}: falta al menos una fuente`);
       (it.fuentes || []).forEach(f => { if (!/^https?:\/\//.test(f.url || '')) errores.push(`${donde}: fuente sin link válido`); });
     });
@@ -57,7 +58,8 @@ function html(D) {
       <div class="que">
         <h3>${esc(it.titulo)}</h3>
         ${it.detalle ? `<p>${esc(it.detalle)}</p>` : ''}
-        <div class="meta"><span class="estado ${esc(it.estado)}"><i></i>${ESTADOS[it.estado].txt}</span>
+        ${it.puntos ? `<ul class="puntos">${it.puntos.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        <div class="meta">${it.estado ? `<span class="estado ${esc(it.estado)}"><i></i>${ESTADOS[it.estado].txt}</span>` : ''}
           <span class="fuentes">Fuente: ${it.fuentes.map(f => `<a href="${esc(f.url)}">${esc(f.nombre || new URL(f.url).hostname.replace(/^www\./, ''))}</a>`).join(' · ')}</span></div>
       </div>
     </div>`;
@@ -102,6 +104,9 @@ section h2::after{content:"";flex:1;height:1px;background:var(--tinta)}
 .cuando .nivel{display:block;margin-top:3px;font:700 7.3pt/1.25 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--naranja-tx)}
 .que h3{margin:0;font:700 11pt/1.3 'Courier Prime',monospace}
 .que p{margin:3px 0 0;color:var(--tx2);font-size:9.8pt}
+.puntos{list-style:none;margin:5px 0 0;padding:0}
+.puntos li{position:relative;padding-left:16px;margin:3px 0;font-size:9.8pt;color:var(--tx2)}
+.puntos li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;background:var(--naranja)}
 .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:5px;font-size:8.3pt;color:var(--tx3)}
 .estado{display:inline-flex;align-items:center;gap:5px;font-weight:700;padding:2px 7px 2px 6px;border-radius:999px;letter-spacing:.03em}
 .estado i{width:7px;height:7px;border-radius:50%;display:inline-block}
