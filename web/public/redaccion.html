@@ -249,7 +249,7 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
         <div class="soltar">SOLTÁ LA FOTO ACÁ</div>
       </div>
       <article class="ig" id="ig" hidden aria-label="Vista previa en Instagram">
-        <div class="ig-cab"><span id="ig-tecla"></span><b>ladoa</b></div>
+        <div class="ig-cab"><span id="ig-tecla"></span><b>ladoa.tdf</b></div>
         <div class="ig-foto"><img id="ig-img" alt=""><button class="ant" id="ig-ant" aria-label="Página anterior">‹</button><button class="sig" id="ig-sig" aria-label="Página siguiente">›</button><span class="cuenta" id="ig-cuenta"></span></div>
         <div class="ig-nav" id="ig-nav"></div>
         <div class="ig-acc" aria-hidden="true">
@@ -477,7 +477,7 @@ function vistaInstagram() {
   $('#ig-cuenta').textContent = `${actual + 1}/${N}`;
   $('#ig-nav').innerHTML = D.paginas.map((_, i) => `<i class="${i === actual ? 'on' : ''}"></i>`).join('');
   const copy = (D.comun.copy || '').trim();
-  $('#ig-copy').innerHTML = copy ? '<b>ladoa</b> ' + copy.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c])).replace(/(#[\p{L}\p{N}_]+)/gu, '<span style="color:#00376b">$1</span>') : '<span style="color:#999">El copy aparece acá.</span>';
+  $('#ig-copy').innerHTML = copy ? '<b>ladoa.tdf</b> ' + copy.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c])).replace(/(#[\p{L}\p{N}_]+)/gu, '<span style="color:#00376b">$1</span>') : '<span style="color:#999">El copy aparece acá.</span>';
 }
 $('#ig-ant').addEventListener('click', () => irA(actual - 1));
 $('#ig-sig').addEventListener('click', () => irA(actual + 1));

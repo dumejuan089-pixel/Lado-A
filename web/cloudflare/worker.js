@@ -88,7 +88,7 @@ const publica = n => ({ id: n.id, creada: n.creada, titulo: n.titulo, bajada: n.
 /* ---------------------------- Meta (Instagram y Facebook) ---------------------------- */
 function estadoMeta(env, req) {
   const conToken = Boolean(env.FACEBOOK_PAGE_TOKEN), url = urlPublica(env, req);
-  return { facebook: conToken && Boolean(env.FACEBOOK_PAGE_ID), instagram: conToken && Boolean(env.INSTAGRAM_USER_ID),
+  return { facebook: conToken && Boolean(env.FACEBOOK_PAGE_ID), instagram: (conToken || Boolean(env.INSTAGRAM_TOKEN)) && Boolean(env.INSTAGRAM_USER_ID),
     urlPublica: url, urlAccesible: /^https:\/\//.test(url) && !/localhost|127\.0\.0\.1/.test(url) };
 }
 function traducir(err, status) {
@@ -100,11 +100,15 @@ function traducir(err, status) {
   if (c === 9004 || /download|fetch|image url|media url/i.test(err.message || '')) return 'Instagram no pudo descargar la imagen. Revisá que el dominio esté activo y con https.';
   return err.error_user_msg || err.message || 'Error de Meta.';
 }
-function meta(env) {
-  const base = `https://graph.facebook.com/${env.META_GRAPH_VERSION || 'v26.0'}/`;
+/* Instagram se puede conectar solo (API de Instagram con inicio de sesión de Instagram: INSTAGRAM_TOKEN)
+   o a través de la página de Facebook (FACEBOOK_PAGE_TOKEN). El token de Instagram se renueva solo cada semana. */
+async function tokenInstagram(env) { return (await env.DATOS.get('ig_token')) || env.INSTAGRAM_TOKEN || ''; }
+function meta(env, igToken) {
+  const v = env.META_GRAPH_VERSION || 'v26.0', soloIg = Boolean(igToken);
   const pausa = ms => new Promise(r => setTimeout(r, ms));
-  async function llamar(metodo, ruta, params = {}) {
-    const cuerpo = new URLSearchParams({ ...params, access_token: env.FACEBOOK_PAGE_TOKEN });
+  async function llamar(metodo, ruta, params = {}, red = 'ig') {
+    const deIg = soloIg && red === 'ig', base = `${deIg ? (env.META_IG_BASE || 'https://graph.instagram.com') : (env.META_FB_BASE || 'https://graph.facebook.com')}/${v}/`;
+    const cuerpo = new URLSearchParams({ ...params, access_token: deIg ? igToken : env.FACEBOOK_PAGE_TOKEN });
     const r = metodo === 'GET' ? await fetch(`${base}${ruta}?${cuerpo}`) : await fetch(base + ruta, { method: 'POST', body: cuerpo });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.error) throw new Error(traducir(j.error, r.status));
@@ -124,12 +128,12 @@ function meta(env) {
   const publicar = async creation_id => (await llamar('POST', `${ig}/media_publish`, { creation_id })).id;
   return {
     async facebook(urls, mensaje) {
-      if (urls.length === 1) { const j = await llamar('POST', `${pagina}/photos`, { url: urls[0], message: mensaje || '' }); const id = j.post_id || j.id; return { id, url: `https://www.facebook.com/${id}` }; }
+      if (urls.length === 1) { const j = await llamar('POST', `${pagina}/photos`, { url: urls[0], message: mensaje || '' }, 'fb'); const id = j.post_id || j.id; return { id, url: `https://www.facebook.com/${id}` }; }
       const fotos = [];
-      for (const url of urls) fotos.push((await llamar('POST', `${pagina}/photos`, { url, published: 'false' })).id);
+      for (const url of urls) fotos.push((await llamar('POST', `${pagina}/photos`, { url, published: 'false' }, 'fb')).id);
       const params = { message: mensaje || '' };
       fotos.forEach((id, i) => { params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
-      const j = await llamar('POST', `${pagina}/feed`, params);
+      const j = await llamar('POST', `${pagina}/feed`, params, 'fb');
       return { id: j.id, url: `https://www.facebook.com/${j.id}`, fotos: fotos.length };
     },
     async instagram(urls, copy, historia) {
@@ -199,7 +203,7 @@ async function publicarNota(req, env, usuario) {
   const n = { id, creada: new Date().toISOString(), autor: usuario, titulo, bajada: limpiarTexto(b.bajada, 400), seccion: limpiarTexto(b.seccion, 40),
     ciudad: limpiarTexto(b.ciudad, 40), copy, cuerpo: limpiarTexto(b.cuerpo, 20000), plantilla: limpiarTexto(b.plantilla, 20), formato: limpiarTexto(b.formato, 8),
     placa: placas[0], placas, foto: fotoUrl, web: Boolean(destinos.web), facebook: null, instagram: null };
-  const urls = placas.map(p => redes.urlPublica + p), M = meta(env);
+  const urls = placas.map(p => redes.urlPublica + p), M = meta(env, await tokenInstagram(env));
   if (destinos.facebook) { try { n.facebook = await M.facebook(urls, copy); } catch (e) { n.facebook = { error: e.message }; } }
   if (destinos.instagram) { try { n.instagram = await M.instagram(urls, copy, n.formato === '9:16'); } catch (e) { n.instagram = { error: e.message }; } }
   const lista = await leerNotas(env); lista.unshift(n); await guardarNotas(env, lista);
@@ -237,7 +241,17 @@ async function api(req, env, ruta) {
 }
 
 /* ---------------------------- router ---------------------------- */
+/* Cada semana renueva el token de Instagram (dura 60 días) y lo guarda en KV */
+async function renovarInstagram(env) {
+  const t = await tokenInstagram(env);
+  if (!t) return;
+  const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(t)}`);
+  const j = await r.json().catch(() => ({}));
+  if (j.access_token) await env.DATOS.put('ig_token', j.access_token);
+}
+
 export default {
+  async scheduled(evento, env, ctx) { ctx.waitUntil(renovarInstagram(env)); },
   async fetch(req, env) {
     const u = new URL(req.url);
     if (u.hostname.startsWith('www.')) { u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }
