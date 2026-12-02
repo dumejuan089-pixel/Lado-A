@@ -153,6 +153,7 @@
     if (!inset) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6; }
     ctx.fillStyle = inset ? C.gris : C.blanco; ctx.fillText(cred, 0, 0); ctx.restore();
   }
+  function kt(S) { var k = Number(S.tamTitulo); return k >= .5 && k <= 1.3 ? k : 1; }   // tamaño del título elegido en la Redacción
   function etiquetaSeccion(S) { return S.seccion || 'Noticias'; }
 
   /* ============================ PLANTILLAS ============================ */
@@ -162,7 +163,7 @@
     var fil = pie(ctx, W, H, f, S);
     var Bj = (S.bajada || '').trim() ? ajustar(ctx, S.bajada, { peso:500, sans:true, max:Math.round(f.sub * 1.08), min:f.sub - 4, maxW:maxW, maxLines:3, maxH:f.sub * 4.8, lh:1.36, equilibrar:false }) : null;
     var abajo = fil - 40, top0 = m + H * f.photoMin + 46;
-    var T = ajustar(ctx, S.titulo || ' ', { peso:700, max:f.t.max, min:f.t.min, maxW:maxW, maxLines:f.t.lines, maxH:(abajo - (Bj ? Bj.h + 26 : 0)) - top0, lh:1.12 });
+    var T = ajustar(ctx, S.titulo || ' ', { peso:700, max:Math.round(f.t.max * kt(S)), min:Math.round(f.t.min * kt(S)), maxW:maxW, maxLines:f.t.lines, maxH:(abajo - (Bj ? Bj.h + 26 : 0)) - top0, lh:1.12 });
     var tTop = abajo - (Bj ? Bj.h + 26 : 0) - T.h;
     var r = S.marco === 'sangre' ? { x:0, y:0, w:W, h:tTop - 46 } : { x:m, y:m, w:maxW, h:tTop - 46 - m };
     fotoCortada(ctx, r, f, { foto:o.foto, vista:o.vista, alRegistrar:o.alRegistrar, S:S, etiqueta:etiquetaSeccion(S) });
@@ -187,7 +188,7 @@
     var T;
     if (o.foto) {
       var abajo = fil - 40;
-      T = ajustar(ctx, S.titulo || ' ', { peso:700, max:f.t.max, min:f.t.min, maxW:maxW, maxLines:f.t.lines, maxH:(abajo - (Bj ? Bj.h + 26 : 0)) - (top + H * .28 + 40), lh:1.12 });
+      T = ajustar(ctx, S.titulo || ' ', { peso:700, max:Math.round(f.t.max * kt(S)), min:Math.round(f.t.min * kt(S)), maxW:maxW, maxLines:f.t.lines, maxH:(abajo - (Bj ? Bj.h + 26 : 0)) - (top + H * .28 + 40), lh:1.12 });
       var tTop = abajo - (Bj ? Bj.h + 26 : 0) - T.h;
       var r = S.marco === 'sangre' ? { x:marco, y:top, w:W - 2 * marco, h:tTop - 44 - top } : { x:m, y:top, w:maxW, h:tTop - 44 - top };
       fotoCortada(ctx, r, f, { foto:o.foto, vista:o.vista, alRegistrar:o.alRegistrar, S:S, etiqueta:'' });
@@ -195,7 +196,7 @@
       if (Bj) escribir(ctx, Bj, m, tTop + T.h + 26, '#4A4640');
     } else {
       var avail = (fil - 40) - top - (Bj ? Bj.h + 26 : 0);
-      T = ajustar(ctx, S.titulo || ' ', { peso:700, max:f.u.max, min:f.u.min, maxW:maxW, maxLines:f.u.lines, maxH:avail, lh:1.1 });
+      T = ajustar(ctx, S.titulo || ' ', { peso:700, max:Math.round(f.u.max * kt(S)), min:Math.round(f.u.min * kt(S)), maxW:maxW, maxLines:f.u.lines, maxH:avail, lh:1.1 });
       var rTop = top + T.h + (Bj ? Bj.h + 26 : 0) + 50, rBot = fil - 30;
       if (rBot - rTop > H * .2) {         // la A de la tecla, gigante y en línea fina
         var AH = Math.min(H * .7, (rBot - rTop) * 1.6);
@@ -220,7 +221,7 @@
     var qm = ctx.measureText('“'), qTop = qm.actualBoundingBoxAscent || qS * .6, qBot = -(qm.actualBoundingBoxDescent || -qS * .3);
     var qH = (qTop - qBot) + 26;
     var regTop = hb + 40, regBot = fil - 40;
-    var Q = ajustar(ctx, S.cita || ' ', { peso:400, italica:true, max:f.c.max, min:f.c.min, maxW:maxW, maxLines:f.c.lines, maxH:(regBot - regTop) - qH - (attrH ? attrH + 48 : 0), lh:1.24 });
+    var Q = ajustar(ctx, S.cita || ' ', { peso:400, italica:true, max:Math.round(f.c.max * kt(S)), min:Math.round(f.c.min * kt(S)), maxW:maxW, maxLines:f.c.lines, maxH:(regBot - regTop) - qH - (attrH ? attrH + 48 : 0), lh:1.24 });
     var gh = qH + Q.h + (attrH ? attrH + 48 : 0);
     var y = Math.round(regTop + Math.max(0, (regBot - regTop - gh) * .45));
     fuente(ctx, 700, qS); ctx.fillStyle = C.naranja; ctx.textBaseline = 'alphabetic'; ctx.fillText('“', m - qS * .08, y + qTop);
@@ -253,7 +254,7 @@
     var regTop = hb + 50, regBot = fil - 40;
     var nS = Math.min(f.n.max, Math.floor(maxW / w100 * 100 * .98), Math.floor((regBot - regTop) * .5 / CAP));
     var nCap = CAP * nS;
-    var D = ajustar(ctx, S.dato || ' ', { peso:700, max:f.d.max, min:f.d.min, maxW:maxW, maxLines:f.d.lines, maxH:(regBot - regTop) - nCap - 60 - fuenteH, lh:1.16 });
+    var D = ajustar(ctx, S.dato || ' ', { peso:700, max:Math.round(f.d.max * kt(S)), min:Math.round(f.d.min * kt(S)), maxW:maxW, maxLines:f.d.lines, maxH:(regBot - regTop) - nCap - 60 - fuenteH, lh:1.16 });
     var gh = nCap + 60 + D.h + fuenteH, y = Math.round(regTop + Math.max(0, (regBot - regTop - gh) * .45));
     fuente(ctx, 700, nS); ctx.fillStyle = C.tinta; ctx.textBaseline = 'alphabetic'; ctx.fillText(num, m - nS * .02, y + nCap);
     ctx.fillStyle = C.naranja; ctx.fillRect(m, y + nCap + 26, Math.min(120, maxW), 8);   // subrayado corto debajo del número
@@ -291,7 +292,7 @@
     var hb = cabecera(ctx, W, f, etiquetaSeccion(S), (S.pagina || '').trim() || fechaCorta(S));
     var fil = pie(ctx, W, H, f, S, { der:S.ciudad || '' });
     var regTop = hb + 50, regBot = fil - 40, tt = (S.textoTitulo || '').trim();
-    var T = tt ? ajustar(ctx, tt, { peso:700, max:f.x.hmax, min:f.x.hmin, maxW:maxW, maxLines:3, maxH:(regBot - regTop) * .4, lh:1.12 }) : null;
+    var T = tt ? ajustar(ctx, tt, { peso:700, max:Math.round(f.x.hmax * kt(S)), min:Math.round(f.x.hmin * kt(S)), maxW:maxW, maxLines:3, maxH:(regBot - regTop) * .4, lh:1.12 }) : null;
     var gap = T ? 44 : 0;
     var Bd = cuerpo(ctx, S.textoCuerpo, { max:f.x.bmax, min:f.x.bmin, maxW:maxW, maxH:(regBot - regTop) - (T ? T.h + gap : 0) });
     var gh = (T ? T.h + gap : 0) + Bd.h, y = Math.round(regTop + Math.max(0, (regBot - regTop - gh) * .4));

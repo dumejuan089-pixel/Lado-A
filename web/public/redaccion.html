@@ -139,6 +139,7 @@ input[type=range]{flex:1;accent-color:var(--naranja);height:28px}
 .plantillas [aria-checked="true"] canvas{box-shadow:0 0 0 2px var(--naranja)}
 .plantillas [aria-checked="true"] span{color:var(--tinta)}
 [data-ver]{display:none}
+.v-noticia [data-ver~="noticia"].rango,.v-urgente [data-ver~="urgente"].rango,.v-cita [data-ver~="cita"].rango,.v-dato [data-ver~="dato"].rango,.v-texto [data-ver~="texto"].rango{display:flex}
 .v-noticia [data-ver~="noticia"],.v-urgente [data-ver~="urgente"],.v-cita [data-ver~="cita"],.v-dato [data-ver~="dato"],.v-texto [data-ver~="texto"],.v-simple [data-ver~="simple"]{display:block}
 .solo-una[hidden]{display:none !important}
 .contador{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:6px}
@@ -323,6 +324,7 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
           <label class="campo"><span>Texto <em>un guion al inicio = viñeta</em></span><textarea data-clave="textoCuerpo" rows="5"></textarea></label>
         </div>
         <label class="campo" data-ver="simple"><span>Texto <em>LADO A + este texto · foto opcional</em></span><textarea data-clave="textoSimple" rows="6" placeholder="Escribí el texto de esta página"></textarea></label>
+        <div class="rango" data-ver="noticia urgente cita dato texto" style="margin:0 0 14px"><span style="min-width:0">Tamaño del título</span><input type="range" data-clave="tamTitulo" min="0.6" max="1.2" step="0.05" value="1" aria-label="Tamaño del título"></div>
         <label class="campo" data-ver="noticia urgente"><span>Bajada <em>opcional</em></span><textarea data-clave="bajada" rows="2" placeholder="Un resumen corto con el dato más importante"></textarea></label>
         <div class="fila" style="justify-content:space-between">
           <span></span>
@@ -385,7 +387,7 @@ const FOTO_EJEMPLO = 'assets/foto-ejemplo.jpg';
 const GUARDADO = 'ladoa-redaccion-v2';
 const MAX_PAGINAS = 10;
 const COMUNES = ['fmt', 'seccion', 'ciudad', 'conFecha', 'copy', 'cuerpo'];   // valen para toda la publicación
-const BASE_PAGINA = { tpl:'simple', marco:'marco', titulo:'', bajada:'', etiqueta:'Último momento', hora:'', cita:'', autor:'', cargo:'',
+const BASE_PAGINA = { tpl:'simple', marco:'marco', tamTitulo:'1', titulo:'', bajada:'', etiqueta:'Último momento', hora:'', cita:'', autor:'', cargo:'',
   numero:'', dato:'', fuente:'', textoTitulo:'', textoCuerpo:'', pagina:'', textoSimple:'', credito:'', deslizar:false };
 const EJEMPLO = {
   comun:{ fmt:'4:5', seccion:'Policiales', ciudad:'Río Grande', conFecha:true, copy:'', cuerpo:'' },
