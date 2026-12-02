@@ -92,10 +92,10 @@
     ctx.fillStyle = C.linea; ctx.fillRect(f.m, yb - d - 22, W - 2 * f.m, 2);
     if (!opts.sinLogo) M.dibujarLogo(ctx, f.m, yb - d, d, C.tinta);
     if (S.deslizar) {
-      var al = 34, ym = yb - d / 2;
-      rotulo(ctx, 'Deslizá', W - f.m - al - 16, ym + CAP * 18 / 2, 18, C.naranjaTexto, 700, 'right');
-      ctx.save(); ctx.strokeStyle = C.naranjaTexto; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W - f.m - al, ym); ctx.lineTo(W - f.m, ym);
-      ctx.moveTo(W - f.m - 11, ym - 9); ctx.lineTo(W - f.m, ym); ctx.lineTo(W - f.m - 11, ym + 9); ctx.stroke(); ctx.restore();
+      var ym = yb - d / 2, xf = W - f.m, x0 = xf - 74;     // flecha llena y gruesa, sin texto
+      ctx.save(); ctx.fillStyle = C.naranja; ctx.beginPath();
+      ctx.moveTo(x0, ym - 8); ctx.lineTo(xf - 30, ym - 8); ctx.lineTo(xf - 30, ym - 22); ctx.lineTo(xf, ym);
+      ctx.lineTo(xf - 30, ym + 22); ctx.lineTo(xf - 30, ym + 8); ctx.lineTo(x0, ym + 8); ctx.closePath(); ctx.fill(); ctx.restore();
     } else {
       var der = [S.ciudad, fechaCorta(S)].filter(Boolean).join(' · ');
       if (opts.der != null) der = opts.der;
@@ -247,7 +247,7 @@
     ctx.fillStyle = C.blanco; ctx.fillRect(0, 0, W, H);
     var hb = cabecera(ctx, W, f, etiquetaSeccion(S), fechaCorta(S));
     var fil = pie(ctx, W, H, f, S, { der:S.ciudad || '' });
-    var fuenteTxt = (S.fuente || '').trim(), fS = Math.round(f.sub * .82), fuenteH = fuenteTxt ? fS * 1.2 + 30 : 0;
+    var fuenteTxt = '', fS = Math.round(f.sub * .82), fuenteH = fuenteTxt ? fS * 1.2 + 30 : 0;
     var num = (S.numero || '').trim() || '0';
     fuente(ctx, 700, 100); var w100 = ctx.measureText(num).width || 1;
     var regTop = hb + 50, regBot = fil - 40;

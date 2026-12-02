@@ -317,18 +317,16 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
         <div data-ver="dato">
           <label class="campo"><span>Número</span><input type="text" data-clave="numero" maxlength="10"></label>
           <label class="campo"><span>Qué significa</span><textarea data-clave="dato" rows="2"></textarea></label>
-          <label class="campo"><span>Fuente</span><input type="text" data-clave="fuente"></label>
         </div>
         <div data-ver="texto">
           <label class="campo"><span>Título de la placa</span><input type="text" data-clave="textoTitulo"></label>
           <label class="campo"><span>Texto <em>un guion al inicio = viñeta</em></span><textarea data-clave="textoCuerpo" rows="5"></textarea></label>
-          <label class="campo"><span>Número de placa <em>en carruseles va solo</em></span><input type="text" data-clave="pagina" maxlength="7" placeholder="2/5"></label>
         </div>
         <label class="campo" data-ver="simple"><span>Texto <em>LADO A + este texto · foto opcional</em></span><textarea data-clave="textoSimple" rows="6" placeholder="Escribí el texto de esta página"></textarea></label>
         <label class="campo" data-ver="noticia urgente"><span>Bajada <em>opcional</em></span><textarea data-clave="bajada" rows="2" placeholder="Un resumen corto con el dato más importante"></textarea></label>
         <div class="fila" style="justify-content:space-between">
           <label class="fila" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="conFecha" style="width:18px;height:18px;accent-color:var(--naranja)"> Mostrar fecha</label>
-          <label class="fila solo-una" id="op-deslizar" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="deslizar" style="width:18px;height:18px;accent-color:var(--naranja)"> “Deslizá”</label>
+          <label class="fila solo-una" id="op-deslizar" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="deslizar" style="width:18px;height:18px;accent-color:var(--naranja)"> Flecha</label>
         </div>
       </div>
 
@@ -396,7 +394,7 @@ const EJEMPLO = {
 const PLANTILLA_NUEVA = {
   noticia:{ titulo:'Título de la nota' }, urgente:{ titulo:'Título urgente' },
   cita:{ cita:'Acá va la frase textual, entre comillas y sin editorializar', autor:'Nombre Apellido', cargo:'Cargo o rol' },
-  dato:{ numero:'73%', dato:'Acá va qué mide el número y por qué importa', fuente:'Fuente del dato' },
+  dato:{ numero:'73%', dato:'Acá va qué mide el número y por qué importa' },
   texto:{ textoTitulo:'Lo que se sabe', textoCuerpo:'- Primer dato clave.\n- Segundo dato.\n- Tercer dato.' },
   simple:{ textoSimple:'Escribí acá el texto de esta página.' }
 };
@@ -417,11 +415,11 @@ D.paginas.forEach(p => { if (!p.hora) p.hora = ahora(); });
 function guardar() { try { localStorage.setItem(GUARDADO, JSON.stringify(D)); } catch (e) {} }
 const P = () => D.paginas[actual];
 const valor = k => COMUNES.includes(k) ? D.comun[k] : P()[k];
-/* Estado completo de una página: datos comunes + los suyos + número de página y "Deslizá" automáticos */
+/* Estado completo de una página: datos comunes + los suyos + la flecha automática en carruseles */
 function estado(i) {
   const N = D.paginas.length, p = D.paginas[i];
   const s = Object.assign({}, D.comun, p, { fecha:Placas.hoy() });
-  if (N > 1) { s.deslizar = i < N - 1; if (!(p.pagina || '').trim()) s.pagina = `${i + 1}/${N}`; }
+  if (N > 1) { s.deslizar = i < N - 1; s.pagina = ''; }   // sin "2/4": solo la flecha
   return s;
 }
 const vistaDe = i => vistas[i] || (vistas[i] = { zoom:1, fx:0, fy:0 });
