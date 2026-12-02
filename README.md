@@ -17,6 +17,7 @@ LADO A, medio de Tierra del Fuego AIAS: marca nueva, placas para Instagram y Fac
 | `marca/` | Tecla, logotipo, avatar de Instagram (SVG y PNG) y guía de marca. |
 | `placas/generador.html` | Generador de placas en un solo archivo. Funciona sin internet. |
 | `placas/ejemplos/` | Una placa de cada plantilla, un carrusel de ejemplo (`09-carrusel.png`) y la placa anterior (`antes.jpg`) para comparar. |
+| `agenda/` | La agenda diaria en PDF: lo que va a pasar hoy, mañana y los próximos días, con fuente y estado. |
 | `web/` | Portal de noticias + Redacción (iniciar sesión, armar la placa, escribir el copy y publicar en Instagram, Facebook y la web). **Instalación y conexión con Meta: [web/README.md](web/README.md).** |
 
 ## La portada

@@ -1,0 +1,237 @@
+{
+  "fecha": "2026-12-01",
+  "edicion": "22:50",
+  "etiqueta": "Edición especial de la noche · 22:50 · hora de Tierra del Fuego",
+  "destacados": [
+    "Mañana a las 11, Diputados elige sus autoridades en la sesión preparatoria. Martín Menem buscaría seguir como presidente.",
+    "Jueves y viernes, cumbre del Mercosur en Montevideo. El viernes Argentina recibe la presidencia pro tempore del bloque.",
+    "Puerto de Ushuaia: Melella pidió a la Legislatura tratar con urgencia su proyecto. Todavía no hay sesión convocada.",
+    "Las sesiones grandes de extraordinarias serían del 14 al 18 de diciembre, con la Ley Malvinas, la suspensión de las PASO y el Presupuesto 2027."
+  ],
+  "secciones": [
+    {
+      "titulo": "Mañana",
+      "subtitulo": "miércoles 2 de diciembre",
+      "items": [
+        {
+          "hora": "11:00",
+          "nivel": "Nacional",
+          "titulo": "Diputados: sesión preparatoria para elegir autoridades",
+          "detalle": "Las nuevas autoridades asumen el 10 de diciembre y duran un año. Martín Menem tendría los votos para seguir como presidente de la Cámara.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "parlamentario.com", "url": "https://www.parlamentario.com/2026/11/28/diputados-convoco-a-sesion-preparatoria-para-elegir-sus-autoridades/" },
+            { "nombre": "elintransigente.com", "url": "https://elintransigente.com/2026/11/27/camara-diputados-organiza-sesion-preparatoria-elegir-autoridades-sera-2-diciembre/" }
+          ]
+        },
+        {
+          "hora": "20:00",
+          "nivel": "Deportes",
+          "titulo": "Final de la Copa Argentina: Boca vs. Platense",
+          "detalle": "En el estadio Madre de Ciudades, de Santiago del Estero. El campeón recibe 200 millones de pesos.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "infobae.com", "url": "https://www.infobae.com/deportes/2026/11/25/se-confirmo-la-sede-hora-y-fecha-de-la-final-de-la-copa-argentina-entre-boca-juniors-y-platense-cuantos-millones-recibira-el-campeon/" },
+            { "nombre": "lanacion.com.ar", "url": "https://www.lanacion.com.ar/deportes/futbol/boca-juniors/se-definio-el-fecha-y-la-sede-de-la-final-de-la-copa-argentina-entre-platense-y-boca-nid25112026/" }
+          ]
+        },
+        {
+          "hora": "Todo el día",
+          "nivel": "Internacional",
+          "titulo": "Día Internacional para la Abolición de la Esclavitud (ONU)",
+          "detalle": "Recuerda la convención de la ONU de 1949. Da pie a notas sobre trabajo forzado y trata de personas.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "viapais.com.ar", "url": "https://viapais.com.ar/informacion-general/el-dia-internacional-para-la-abolicion-de-la-esclavitud-por-que-se-celebra-y-cual-es-la-situacion-actual-en-el-mundo/" }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Jueves",
+      "subtitulo": "3 de diciembre",
+      "items": [
+        {
+          "hora": "Todo el día",
+          "nivel": "Internacional",
+          "titulo": "Montevideo: arranca la cumbre del Mercosur",
+          "detalle": "Abre el Consejo de Comercio Unión Europea–Mercosur. Es la 69.ª Cumbre del Mercosur y Estados Asociados; la reunión de presidentes es el viernes.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "infobae.com", "url": "https://www.infobae.com/america/agencias/2026/12/02/bolivia-confirma-la-asistencia-de-rodrigo-paz-a-la-cumbre-del-mercosur-en-uruguay/" },
+            { "nombre": "prensamercosur.org", "url": "https://prensamercosur.org/2026/11/30/uruguay-el-mercosur-se-reune-en-montevideo-entre-el-desafio-de-la-integracion-y-las-tensiones-regionales/" }
+          ]
+        },
+        {
+          "hora": "Todo el día",
+          "nivel": "Internacional",
+          "titulo": "Día Internacional de las Personas con Discapacidad (ONU)",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "un.org", "url": "https://www.un.org/observances/day-of-persons-with-disabilities" }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Próximos días",
+      "items": [
+        {
+          "dia": "Vie 4",
+          "nivel": "Internacional",
+          "titulo": "Cumbre de presidentes del Mercosur: Argentina recibe la presidencia pro tempore",
+          "detalle": "Uruguay le pasa la presidencia del bloque a la Argentina. Milei viajaría a Montevideo para participar.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "infobae.com", "url": "https://www.infobae.com/america/agencias/2026/12/02/bolivia-confirma-la-asistencia-de-rodrigo-paz-a-la-cumbre-del-mercosur-en-uruguay/" },
+            { "nombre": "amdelplata.com", "url": "https://amdelplata.com/milei-termina-el-ano-con-dos-viajes-centrales-cumbre-del-mercosur-y-el-g20/" }
+          ]
+        },
+        {
+          "dia": "Esta semana",
+          "nivel": "Nacional",
+          "titulo": "Senado: el oficialismo busca dictamen del Presupuesto 2027",
+          "detalle": "Ya tiene media sanción de Diputados. La reunión de comisión no tiene fecha confirmada; la sesión para aprobarlo sería el jueves 17.",
+          "estado": "a_confirmar",
+          "fuentes": [
+            { "nombre": "rionegro.com.ar", "url": "https://www.rionegro.com.ar/politica/presupuesto-2027-el-oficialismo-buscara-lograr-el-dictamen-este-jueves-en-el-senado-y-su-sancion-en-extraordinarias-4820918/" },
+            { "nombre": "parlamentario.com", "url": "https://www.parlamentario.com/2026/12/01/la-mesa-politica-definio-ir-al-recinto-en-las-dos-camaras-a-mediados-de-diciembre/" }
+          ]
+        },
+        {
+          "dia": "Dom 6",
+          "nivel": "Deportes",
+          "titulo": "Semifinales del Torneo Clausura",
+          "detalle": "Boca pidió pasar su partido al lunes 7 porque el miércoles juega la final de la Copa Argentina.",
+          "estado": "previsto",
+          "fuentes": [
+            { "nombre": "labrujula24.com", "url": "https://www.labrujula24.com/notas/2026/12/01/la-liga-profesional-confirmo-dias-horarios-y-arbitros-de-las-semifinales-n533621/" }
+          ]
+        },
+        {
+          "dia": "Lun 7",
+          "nivel": "Nacional",
+          "titulo": "Día no laborable con fines turísticos",
+          "detalle": "Arma un fin de semana largo de cuatro días, del sábado 5 al martes 8.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "argentina.gob.ar", "url": "https://www.argentina.gob.ar/feriados" }
+          ]
+        },
+        {
+          "dia": "Mar 8",
+          "nivel": "Nacional",
+          "titulo": "Feriado: Inmaculada Concepción de María",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "argentina.gob.ar", "url": "https://www.argentina.gob.ar/feriados" }
+          ]
+        },
+        {
+          "dia": "Mié 9",
+          "nivel": "Economía",
+          "titulo": "Tesoro: llamado a la única licitación de diciembre",
+          "detalle": "La licitación es el viernes 11 y se liquida el martes 15.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "argentina.gob.ar", "url": "https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026" }
+          ]
+        },
+        {
+          "dia": "Jue 10",
+          "nivel": "Nacional",
+          "titulo": "Asumen las nuevas autoridades de la Cámara de Diputados",
+          "detalle": "Las que se eligen mañana en la sesión preparatoria, por un año.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "parlamentario.com", "url": "https://www.parlamentario.com/2026/11/28/diputados-convoco-a-sesion-preparatoria-para-elegir-sus-autoridades/" }
+          ]
+        },
+        {
+          "dia": "Sáb 12",
+          "nivel": "Deportes",
+          "titulo": "Final del Torneo Clausura en La Plata",
+          "detalle": "Partido único en el Estadio Único Diego Armando Maradona.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "plazaweb.com.ar", "url": "https://plazaweb.com.ar/liga-profesional-la-final-del-clausura-2026-ya-tiene-sede-y-fecha/" }
+          ]
+        },
+        {
+          "dia": "Lun 14",
+          "nivel": "Río Grande",
+          "titulo": "Concejo Deliberante: vence el mandato de sus autoridades",
+          "detalle": "Guadalupe Zamora preside el Concejo hasta el 14 de diciembre. El año pasado, en la última sesión de diciembre, se aprobó el presupuesto municipal.",
+          "estado": "previsto",
+          "fuentes": [
+            { "nombre": "elriograndense.com.ar", "url": "https://www.elriograndense.com.ar/2025/12/16/zamora-fue-ratificada-por-unanimidad-como-presidente-del-concejo-deliberante-2/" },
+            { "nombre": "concejoriogrande.gob.ar", "url": "https://concejoriogrande.gob.ar/el-concejo-deliberante-aprobo-por-unanimidad-el-presupuesto-2026/" }
+          ]
+        },
+        {
+          "dia": "14 y 15",
+          "nivel": "Internacional",
+          "titulo": "Cumbre del G20 en Doral (Miami)",
+          "detalle": "Es la primera cumbre del G20 en el sur de Florida. Milei participaría.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "cityofdoral.com", "url": "https://www.cityofdoral.com/Elected-officials/Christi-Fraga/Doral-at-the-Center-of-G20" },
+            { "nombre": "amdelplata.com", "url": "https://amdelplata.com/milei-termina-el-ano-con-dos-viajes-centrales-cumbre-del-mercosur-y-el-g20/" }
+          ]
+        },
+        {
+          "dia": "14 al 18",
+          "nivel": "Nacional",
+          "titulo": "Congreso: las sesiones grandes de extraordinarias",
+          "detalle": "Diputados haría una megasesión, probablemente el miércoles 16, con la reforma electoral que suspende las PASO, biocombustibles y la Ley Malvinas. El Senado sesionaría el jueves 17 con el Presupuesto 2027, el acuerdo comercial con Estados Unidos y el Súper RIGI.",
+          "estado": "previsto",
+          "fuentes": [
+            { "nombre": "parlamentario.com", "url": "https://www.parlamentario.com/2026/12/01/la-mesa-politica-definio-ir-al-recinto-en-las-dos-camaras-a-mediados-de-diciembre/" },
+            { "nombre": "viapais.com.ar", "url": "https://viapais.com.ar/politica/diputados-realizara-mega-sesion-reforma-electoral-biocombustibles-ley-malvinas_0_oYwvjtzZ6Q.html" }
+          ]
+        },
+        {
+          "dia": "Mar 15",
+          "nivel": "Economía",
+          "titulo": "INDEC: inflación de noviembre",
+          "detalle": "El mismo día vencen bonos del Tesoro por $14,7 billones en manos privadas.",
+          "estado": "previsto",
+          "fuentes": [
+            { "nombre": "infobae.com", "url": "https://www.infobae.com/economia/2026/12/01/riesgo-pais-al-alza-la-argentina-arranca-diciembre-con-la-deuda-bajo-presion-y-la-incertidumbre-electoral-latente/" }
+          ]
+        },
+        {
+          "dia": "Mar 15",
+          "nivel": "Provincial",
+          "titulo": "Termina el período de sesiones ordinarias de la Legislatura",
+          "detalle": "Va del 1 de marzo al 15 de diciembre; después solo puede haber sesiones extraordinarias. Todavía no hay convocatoria publicada para la próxima sesión.",
+          "estado": "confirmado",
+          "fuentes": [
+            { "nombre": "es.wikipedia.org", "url": "https://es.wikipedia.org/wiki/Legislatura_de_la_provincia_de_Tierra_del_Fuego,_Ant%C3%A1rtida_e_Islas_del_Atl%C3%A1ntico_Sur" },
+            { "nombre": "eldiariodelfindelmundo.com", "url": "http://www.eldiariodelfindelmundo.com/noticias/2026/10/01/118007-una-legislatura-de-pocas-sesiones-y-muchos-silencios" }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Sin fecha confirmada",
+      "items": [
+        {
+          "nivel": "Provincial",
+          "titulo": "Puerto de Ushuaia: la Legislatura tiene que decidir si trata con urgencia el proyecto de Melella",
+          "detalle": "El gobernador pidió el trámite de urgencia (artículo 111 de la Constitución provincial) para un proyecto que instruye a los senadores nacionales a defender los intereses de la provincia frente a la intervención del puerto.",
+          "estado": "a_confirmar",
+          "fuentes": [
+            { "nombre": "tierradelfuego.gob.ar", "url": "https://www.tierradelfuego.gob.ar/blog/2026/12/01/puerto-de-ushuaia-melella-pidio-tratamiento-de-urgencia-del-proyecto-para-defender-los-intereses-provinciales-y-a-los-trabajadores-portuarios/" },
+            { "nombre": "19640noticias.com", "url": "https://19640noticias.com/contenido/105098/melella-proyecto-legislatura-defensa-puerto-ushuaia" }
+          ]
+        }
+      ]
+    }
+  ],
+  "notas": [
+    "No pudimos leer el cronograma oficial de cruceros de Ushuaia: el sitio no respondió desde nuestro sistema.",
+    "No encontramos convocatorias publicadas para los Concejos Deliberantes de Ushuaia y Tolhuin.",
+    "Esta edición no incluye el pronóstico ni las alertas del clima."
+  ]
+}
