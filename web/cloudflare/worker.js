@@ -158,6 +158,21 @@ function meta(env, igToken) {
 }
 
 /* ---------------------------- páginas ---------------------------- */
+/* Sitio cerrado (variable SITIO_CERRADO = "si"): el público ve esto; quien inició sesión en la Redacción ve la página completa */
+const sitioCerrado = env => /^(si|sí|1|true)$/i.test(String(env.SITIO_CERRADO || '').trim());
+const PROXIMAMENTE = `<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LADO A · Noticias de Tierra del Fuego AIAS</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23141414'/%3E%3Ccircle cx='50' cy='50' r='42' fill='%23FF9A00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fuentes.css"><link rel="stylesheet" href="/assets/fuentes-texto.css">
+<style>html,body{margin:0;height:100%;background:#fff;color:#141414}body{display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center;font-family:Inter,system-ui,sans-serif}
+.l{display:flex;align-items:center;justify-content:center;gap:14px;font:700 clamp(44px,11vw,84px)/1 "Courier Prime","Courier New",monospace;letter-spacing:-.02em}
+.a{width:1.05em;height:1.05em;border-radius:50%;background:#FF9A00;box-shadow:0 0 0 .07em #141414;display:grid;place-items:center;color:#fff;font-size:.8em;padding-top:.04em;box-sizing:border-box}
+p{margin:22px 0 0;color:#6B665E;font-size:16px}.p{margin-top:30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#B26B00;font-weight:600}
+a{color:#141414}</style></head><body><main><div class="l" aria-label="LADO A">LADO <span class="a">A</span></div>
+<p>Noticias de Tierra del Fuego AIAS</p><p class="p">Muy pronto</p>
+<p>Mientras tanto, seguinos en Instagram: <a href="https://www.instagram.com/ladoa.tdf/">@ladoa.tdf</a></p></main></body></html>`;
+const proximamente = () => new Response(PROXIMAMENTE, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'X-Robots-Tag': 'noindex', ...seguridad } });
+
 function pagina(nombre, status = 200, cambiar = h => h, extra = {}) {
   const a = asset(nombre);
   return new Response(cambiar(a.cuerpo), { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...seguridad, ...extra } });
@@ -216,7 +231,7 @@ async function api(req, env, ruta) {
   const metodo = req.method, usuario = await usuarioDe(req, env);
   const cambio = metodo !== 'GET' && metodo !== 'HEAD';
   if (cambio && req.headers.get('X-LadoA') !== '1') return json({ error: 'Pedido no permitido.' }, 403);
-  if (ruta === '/api/notas' && metodo === 'GET') return json((await leerNotas(env)).filter(n => n.web).slice(0, 80).map(publica), 200, { 'cache-control': 'no-cache' });
+  if (ruta === '/api/notas' && metodo === 'GET') return json(sitioCerrado(env) && !usuario ? [] : (await leerNotas(env)).filter(n => n.web).slice(0, 80).map(publica), 200, { 'cache-control': 'no-cache' });
   if (ruta === '/api/estado') return json({ servidor: true, multipart: true, usuario, hayUsuarios: Boolean(env.REDACCION_USUARIO && env.REDACCION_CLAVE), redes: estadoMeta(env, req) }, 200, { 'cache-control': 'no-store' });
   if (/^\/api\/notas\/[^/]+\/vista$/.test(ruta) && metodo === 'POST') return json({ ok: true });
   if (ruta === '/api/login' && metodo === 'POST') {
@@ -276,6 +291,7 @@ export default {
       if (ruta === RUTA + '.webmanifest') return json({ name: 'Redacción · LADO A', short_name: 'Redacción', start_url: RUTA, display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFFFFF', lang: 'es-AR',
         icons: [{ src: '/assets/icono-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icono-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] },
         200, { 'content-type': 'application/manifest+json', 'X-Robots-Tag': 'noindex' });
+      if (sitioCerrado(env) && !(await usuarioDe(req, env))) return proximamente();
       const mn = ruta.match(/^\/nota\/([^/]+)$/);
       if (mn) return await nota(req, env, mn[1]);
       if (ruta === '/' || ruta === '/index.html') return pagina('index.html');
