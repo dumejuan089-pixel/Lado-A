@@ -272,12 +272,12 @@
     });
     var res = null;
     for (var size = o.max; size >= o.min; size -= 1) {
-      fuente(ctx, 400, size);
-      var sp = ctx.measureText(' ').width, ind = size * 1.3, lh = 1.36, h = 0;
+      fuente(ctx, 400, size, false, true);            // los puntos van en palo seco
+      var sp = ctx.measureText(' ').width, ind = size * 1.3, lh = 1.4, h = 0;
       var out = items.map(function (it, i) {
         var ws = palabras(it.txt); medir(ctx, ws);
-        var lines = partir(ws, o.maxW - (it.bul ? ind : 0), sp), antes = i === 0 ? 0 : size * (it.gap ? 1.0 : .7);
-        h += antes + size * (CAP + (lines.length - 1) * lh) + size * .26;
+        var lines = partir(ws, o.maxW - (it.bul ? ind : 0), sp), antes = i === 0 ? 0 : size * (it.gap ? 1.5 : 1.15);   // más aire entre punto y punto
+        h += antes + size * (CAP_S + (lines.length - 1) * lh) + size * .26;
         return { bul:it.bul, lines:lines, sp:sp, antes:antes };
       });
       res = { size:size, items:out, h:h, ind:ind, lh:lh };
@@ -298,10 +298,10 @@
     if (T) { escribir(ctx, T, m, y, C.tinta); y += T.h + gap; }
     Bd.items.forEach(function (it) {
       y += it.antes;
-      var B = { size:Bd.size, lines:it.lines, sp:it.sp, peso:400, lh:Bd.lh };
-      if (it.bul) { ctx.fillStyle = C.naranja; viñeta(ctx, m, y + CAP * Bd.size, Bd.size * .2, CAP * Bd.size); }
+      var B = { size:Bd.size, lines:it.lines, sp:it.sp, peso:400, sans:true, lh:Bd.lh };
+      if (it.bul) { ctx.fillStyle = C.naranja; viñeta(ctx, m, y + CAP_S * Bd.size, Bd.size * .2, CAP_S * Bd.size); }
       escribir(ctx, B, m + (it.bul ? Bd.ind : 0), y, '#2B2825');
-      y += Bd.size * (CAP + (it.lines.length - 1) * Bd.lh) + Bd.size * .26;
+      y += Bd.size * (CAP_S + (it.lines.length - 1) * Bd.lh) + Bd.size * .26;
     });
   }
 
@@ -317,7 +317,7 @@
     var fil = pie(ctx, W, H, f, S, { sinLogo:true }), txt = (S.textoSimple || '').trim();
     if (o.foto) {
       var top = yTop + d + 56, bot = fil - 38;
-      var T = txt ? ajustar(ctx, txt, { peso:400, max:f.x.bmax + 4, min:f.x.bmin, maxW:maxW, maxLines:7, maxH:(bot - top) * .34, lh:1.3, equilibrar:false }) : null;
+      var T = txt ? ajustar(ctx, txt, { peso:400, sans:true, max:f.x.bmax + 4, min:f.x.bmin, maxW:maxW, maxLines:7, maxH:(bot - top) * .34, lh:1.35, equilibrar:false }) : null;
       var r = { x:m, y:top, w:maxW, h:(T ? bot - T.h - 36 : bot) - top };
       cubrir(ctx, o.foto, o.vista, r, o.alRegistrar);
       credito(ctx, r, S);
@@ -325,7 +325,7 @@
       return;
     }
     var regTop = yTop + d + 70, regBot = fil - 40;
-    var B = ajustar(ctx, txt || ' ', { peso:400, max:f.x.hmax - 6, min:26, maxW:maxW, maxLines:40, maxH:regBot - regTop, lh:1.32, equilibrar:false });
+    var B = ajustar(ctx, txt || ' ', { peso:400, sans:true, max:f.x.hmax - 10, min:26, maxW:maxW, maxLines:40, maxH:regBot - regTop, lh:1.4, equilibrar:false });
     var y = Math.round(regTop + Math.max(0, (regBot - regTop - B.h) * .42));
     escribir(ctx, B, m, y, C.tinta);
   }
