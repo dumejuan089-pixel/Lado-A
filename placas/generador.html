@@ -329,7 +329,7 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
         <label class="campo" data-ver="simple"><span>Texto <em>LADO A + este texto · foto opcional</em></span><textarea data-clave="textoSimple" rows="6" placeholder="Escribí el texto de esta página"></textarea></label>
         <label class="campo" data-ver="noticia urgente"><span>Bajada <em>opcional</em></span><textarea data-clave="bajada" rows="2" placeholder="Un resumen corto con el dato más importante"></textarea></label>
         <div class="fila" style="justify-content:space-between">
-          <label class="fila" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="conFecha" style="width:18px;height:18px;accent-color:var(--naranja)"> Mostrar fecha</label>
+          <span></span>
           <label class="fila solo-una" id="op-deslizar" style="gap:8px;font-size:13px"><input type="checkbox" data-clave="deslizar" style="width:18px;height:18px;accent-color:var(--naranja)"> Flecha</label>
         </div>
       </div>
@@ -527,7 +527,7 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
   function viñeta(ctx, x, yb, w, h) { var d = h * K; ctx.beginPath(); ctx.moveTo(x, yb); ctx.lineTo(x + d, yb - h); ctx.lineTo(x + d + w, yb - h); ctx.lineTo(x + w, yb); ctx.closePath(); ctx.fill(); }
 
   /* ------------------------------ piezas comunes ------------------------------ */
-  function fechaCorta(S) { return S.conFecha === false ? '' : (S.fecha || '').trim(); }
+  function fechaCorta(S) { return ''; }          // las placas no llevan fecha
   function pie(ctx, W, H, f, S, opts) {
     opts = opts || {};
     var yb = H - f.bottom, d = 40;

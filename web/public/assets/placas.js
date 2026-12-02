@@ -85,7 +85,7 @@
   function viñeta(ctx, x, yb, w, h) { var d = h * K; ctx.beginPath(); ctx.moveTo(x, yb); ctx.lineTo(x + d, yb - h); ctx.lineTo(x + d + w, yb - h); ctx.lineTo(x + w, yb); ctx.closePath(); ctx.fill(); }
 
   /* ------------------------------ piezas comunes ------------------------------ */
-  function fechaCorta(S) { return S.conFecha === false ? '' : (S.fecha || '').trim(); }
+  function fechaCorta(S) { return ''; }          // las placas no llevan fecha
   function pie(ctx, W, H, f, S, opts) {
     opts = opts || {};
     var yb = H - f.bottom, d = 40;
