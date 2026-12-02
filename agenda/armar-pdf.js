@@ -93,7 +93,7 @@ a{color:var(--tinta)}
 .destacados li{counter-increment:d;position:relative;padding-left:26px;margin:5px 0;font-weight:700;font-size:10.5pt}
 .destacados li::before{content:counter(d);position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:var(--tinta);color:#fff;font-size:8.5pt;line-height:17px;text-align:center}
 section{margin-top:18px}
-section h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;font:700 11.5pt/1 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;break-after:avoid}
+section h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;padding-top:4px;font:700 11.5pt/1.35 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;break-after:avoid}
 section h2::before{content:"";width:11px;height:11px;background:var(--naranja);flex:none}
 section h2 small{font:400 9.5pt 'Courier Prime',monospace;letter-spacing:.02em;text-transform:none;color:var(--tx3)}
 section h2::after{content:"";flex:1;height:1px;background:var(--tinta)}
