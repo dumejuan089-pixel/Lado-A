@@ -350,7 +350,8 @@
     M.dibujarLogo(ctx, Math.round((W - anchoLogo) / 2), yLogo, d, C.blanco);
     var abajo = yLogo - (story ? 70 : 50);
     var Bj = (S.bajada || '').trim() ? ajustar(ctx, S.bajada, { peso:500, sans:true, max:Math.round(f.sub * 1.1), min:f.sub - 4, maxW:maxW, maxLines:2, maxH:f.sub * 3.4, lh:1.3, equilibrar:false }) : null;
-    var T = ajustar(ctx, S.titulo || ' ', { peso:700, max:Math.round((story ? 132 : 104) * kt(S)), min:Math.round(44 * kt(S)), maxW:maxW, maxLines:5, maxH:H * .34, lh:1.08 });
+    var moderna = S.letraTitulo === 'moderna';      // letra moderna (Inter gruesa) o la de máquina
+    var T = ajustar(ctx, S.titulo || ' ', { peso:moderna ? 800 : 700, sans:moderna, max:Math.round((story ? (moderna ? 140 : 132) : 104) * kt(S)), min:Math.round(44 * kt(S)), maxW:maxW, maxLines:5, maxH:H * .34, lh:moderna ? 1.02 : 1.08 });
     var pos = S.posTexto === 'centro' || S.posTexto === 'medio' ? S.posTexto : 'izq', centrado = pos !== 'izq';
     var bloque = T.h + (Bj ? Bj.h + 24 : 0);
     var tTop = pos === 'medio' ? Math.round((H - bloque) / 2 + 22) : abajo - bloque;
@@ -378,7 +379,7 @@
   }
   function listo() {
     var cargas = ['400', '700', 'italic 400'].map(function (p) { return document.fonts.load(p + ' 40px ' + FAM, 'AÁaáÑñ“'); })
-      .concat(document.fonts.load('500 40px Inter', 'AÁaáÑñ'));
+      .concat(document.fonts.load('500 40px Inter', 'AÁaáÑñ'), document.fonts.load('800 40px Inter', 'AÁaáÑñ¡!'));
     return Promise.all(cargas).catch(function () {}).then(function () {
       var c = document.createElement('canvas').getContext('2d');
       fuente(c, 700, 100); var mm = c.measureText('H');

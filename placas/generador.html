@@ -319,6 +319,11 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
             <button role="radio" data-valor="izq">Abajo, a la izquierda</button>
             <button role="radio" data-valor="centro">Abajo, centrado</button>
             <button role="radio" data-valor="medio">En el medio</button>
+          </div>
+          <span class="pista" style="display:block;margin:12px 0 6px">Letra del título</span>
+          <div class="seg" role="radiogroup" data-clave="letraTitulo">
+            <button role="radio" data-valor="maquina" style="font-family:'Courier Prime',monospace;font-weight:700">Máquina</button>
+            <button role="radio" data-valor="moderna" style="font-family:Inter,sans-serif;font-weight:800">Moderna</button>
           </div></div>
         <label class="campo" data-ver="noticia urgente festejo"><span>Título</span><textarea data-clave="titulo" rows="3"></textarea></label>
         <div data-ver="cita">
@@ -800,7 +805,8 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
     M.dibujarLogo(ctx, Math.round((W - anchoLogo) / 2), yLogo, d, C.blanco);
     var abajo = yLogo - (story ? 70 : 50);
     var Bj = (S.bajada || '').trim() ? ajustar(ctx, S.bajada, { peso:500, sans:true, max:Math.round(f.sub * 1.1), min:f.sub - 4, maxW:maxW, maxLines:2, maxH:f.sub * 3.4, lh:1.3, equilibrar:false }) : null;
-    var T = ajustar(ctx, S.titulo || ' ', { peso:700, max:Math.round((story ? 132 : 104) * kt(S)), min:Math.round(44 * kt(S)), maxW:maxW, maxLines:5, maxH:H * .34, lh:1.08 });
+    var moderna = S.letraTitulo === 'moderna';      // letra moderna (Inter gruesa) o la de máquina
+    var T = ajustar(ctx, S.titulo || ' ', { peso:moderna ? 800 : 700, sans:moderna, max:Math.round((story ? (moderna ? 140 : 132) : 104) * kt(S)), min:Math.round(44 * kt(S)), maxW:maxW, maxLines:5, maxH:H * .34, lh:moderna ? 1.02 : 1.08 });
     var pos = S.posTexto === 'centro' || S.posTexto === 'medio' ? S.posTexto : 'izq', centrado = pos !== 'izq';
     var bloque = T.h + (Bj ? Bj.h + 24 : 0);
     var tTop = pos === 'medio' ? Math.round((H - bloque) / 2 + 22) : abajo - bloque;
@@ -828,7 +834,7 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
   }
   function listo() {
     var cargas = ['400', '700', 'italic 400'].map(function (p) { return document.fonts.load(p + ' 40px ' + FAM, 'AÁaáÑñ“'); })
-      .concat(document.fonts.load('500 40px Inter', 'AÁaáÑñ'));
+      .concat(document.fonts.load('500 40px Inter', 'AÁaáÑñ'), document.fonts.load('800 40px Inter', 'AÁaáÑñ¡!'));
     return Promise.all(cargas).catch(function () {}).then(function () {
       var c = document.createElement('canvas').getContext('2d');
       fuente(c, 700, 100); var mm = c.measureText('H');
@@ -862,7 +868,7 @@ const FOTO_EJEMPLO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQ
 const GUARDADO = 'ladoa-redaccion-v2';
 const MAX_PAGINAS = 10;
 const COMUNES = ['fmt', 'seccion', 'ciudad', 'conFecha', 'copy', 'cuerpo'];   // valen para toda la publicación
-const BASE_PAGINA = { tpl:'simple', marco:'marco', tamTitulo:'1', posTexto:'izq', titulo:'', bajada:'', etiqueta:'Último momento', hora:'', cita:'', autor:'', cargo:'',
+const BASE_PAGINA = { tpl:'simple', marco:'marco', tamTitulo:'1', posTexto:'izq', letraTitulo:'maquina', titulo:'', bajada:'', etiqueta:'Último momento', hora:'', cita:'', autor:'', cargo:'',
   numero:'', dato:'', fuente:'', textoTitulo:'', textoCuerpo:'', pagina:'', textoSimple:'', credito:'', deslizar:false };
 const EJEMPLO = {
   comun:{ fmt:'4:5', seccion:'Policiales', ciudad:'Río Grande', conFecha:true, copy:'', cuerpo:'' },
@@ -874,7 +880,7 @@ const PLANTILLA_NUEVA = {
   dato:{ numero:'73%', dato:'Acá va qué mide el número y por qué importa' },
   texto:{ textoTitulo:'Lo que se sabe', textoCuerpo:'- Primer dato clave.\n- Segundo dato.\n- Tercer dato.' },
   simple:{ textoSimple:'Escribí acá el texto de esta página.' },
-  festejo:{ titulo:'¡Somos campeones!', posTexto:'izq' }
+  festejo:{ titulo:'¡Somos campeones!', posTexto:'izq', letraTitulo:'maquina' }
 };
 let D = JSON.parse(JSON.stringify(EJEMPLO));
 let actual = 0;
