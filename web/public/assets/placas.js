@@ -331,7 +331,36 @@
     escribir(ctx, B, m, y, C.tinta);
   }
 
-  var TPL = { noticia:noticia, urgente:urgente, cita:cita, dato:dato, texto:texto, simple:simple };
+  /* FESTEJO: para historias. La foto ocupa todo, el título grande en blanco abajo
+     y el logo de LADO A chiquito. Deja libres los bordes que tapa Instagram. */
+  function festejo(ctx, W, H, f, o) {
+    var S = o.S, m = f.m, maxW = W - 2 * m, story = H > 1600;
+    ctx.fillStyle = C.tinta; ctx.fillRect(0, 0, W, H);
+    if (o.foto) cubrir(ctx, o.foto, o.vista, { x:0, y:0, w:W, h:H }, o.alRegistrar);
+    else {
+      fuente(ctx, 400, 26); ctx.fillStyle = '#6E6A64'; ctx.textAlign = 'center';
+      ctx.fillText('[ ACÁ VA LA FOTO ]', W / 2, H * .4); ctx.textAlign = 'start';
+    }
+    /* sombra suave abajo para que el texto se lea sobre cualquier foto */
+    var g = ctx.createLinearGradient(0, H * .42, 0, H);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.82)');
+    ctx.fillStyle = g; ctx.fillRect(0, H * .42, W, H * .58);
+    var d = story ? 44 : 36, yLogo = H - (story ? 250 : f.bottom) - d;          // logo chiquito, arriba de la barra de respuestas
+    ctx.save(); ctx.globalAlpha = 0; var anchoLogo = M.dibujarLogo(ctx, -9999, -9999, d, C.blanco); ctx.restore();
+    M.dibujarLogo(ctx, Math.round((W - anchoLogo) / 2), yLogo, d, C.blanco);
+    var abajo = yLogo - (story ? 70 : 50);
+    var Bj = (S.bajada || '').trim() ? ajustar(ctx, S.bajada, { peso:500, sans:true, max:Math.round(f.sub * 1.1), min:f.sub - 4, maxW:maxW, maxLines:2, maxH:f.sub * 3.4, lh:1.3, equilibrar:false }) : null;
+    var T = ajustar(ctx, S.titulo || ' ', { peso:700, max:Math.round((story ? 132 : 104) * kt(S)), min:Math.round(44 * kt(S)), maxW:maxW, maxLines:5, maxH:H * .34, lh:1.08 });
+    var tTop = abajo - (Bj ? Bj.h + 24 : 0) - T.h;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18;
+    ctx.fillStyle = C.naranja; ctx.fillRect(m, tTop - 44, 64, 10);           // rayita naranja de la marca
+    escribir(ctx, T, m, tTop, C.blanco);
+    if (Bj) escribir(ctx, Bj, m, tTop + T.h + 24, 'rgba(255,255,255,.9)');
+    ctx.restore();
+    credito(ctx, { x:0, y:0, w:W, h:H * .55 }, S);
+  }
+
+  var TPL = { noticia:noticia, urgente:urgente, cita:cita, dato:dato, texto:texto, simple:simple, festejo:festejo };
 
   /* opts: { tpl, fmt, S, foto, vista:{zoom,fx,fy}, escala, alRegistrar } */
   function render(ctx, opts) {
@@ -357,7 +386,7 @@
   }
   window.Placas = {
     render:render, listo:listo, hoy:hoy, alto:function (fmt) { return (F[fmt] || F['4:5']).H; },
-    FORMATOS:F, COLORES:C, PLANTILLAS:['noticia', 'urgente', 'cita', 'dato', 'texto', 'simple'],
+    FORMATOS:F, COLORES:C, PLANTILLAS:['noticia', 'urgente', 'cita', 'dato', 'texto', 'simple', 'festejo'],
     SECCIONES:['Provinciales', 'Política nacional', 'Economía nacional', 'Internacional', 'Policiales', 'Sociedad', 'Deportes', 'Cultura', 'Servicios', 'Opinión', 'Historias'],
     CIUDADES:['Río Grande', 'Ushuaia', 'Tolhuin']
   };
