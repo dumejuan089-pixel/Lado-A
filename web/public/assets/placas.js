@@ -139,9 +139,8 @@
       fuente(ctx, 400, 22); ctx.fillStyle = '#B8B2A9'; ctx.textAlign = 'center';
       ctx.fillText('[ ACÁ VA LA FOTO ]', r.x + r.w / 2, r.y + r.h * .4); ctx.textAlign = 'start';
     }
-    var cy = Math.round(r.y + r.h * .72);
-    ctx.fillStyle = C.blanco; ctx.fillRect(r.x - 1, cy, r.w + 2, f.cut);
-    if (o.etiqueta) pestana(ctx, Math.max(r.x, f.m), cy + f.cut / 2, f.tab, o.etiqueta);
+    // sin línea que corte la foto: la etiqueta va apoyada en el borde de abajo, justo arriba del título
+    if (o.etiqueta) pestana(ctx, Math.max(r.x, f.m), Math.round(r.y + r.h), f.tab, o.etiqueta);
     credito(ctx, r, o.S);
   }
   function credito(ctx, r, S) {                 // crédito de la foto, de costado
