@@ -310,6 +310,12 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
           <label class="campo"><span>Etiqueta</span><input type="text" data-clave="etiqueta" maxlength="22"></label>
           <label class="campo"><span>Hora</span><input type="text" data-clave="hora" maxlength="8"></label>
         </div></div>
+        <div data-ver="festejo" style="margin:0 0 14px"><span class="pista" style="display:block;margin:0 0 6px">Dónde va el texto</span>
+          <div class="seg" role="radiogroup" data-clave="posTexto">
+            <button role="radio" data-valor="izq">Abajo, a la izquierda</button>
+            <button role="radio" data-valor="centro">Abajo, centrado</button>
+            <button role="radio" data-valor="medio">En el medio</button>
+          </div></div>
         <label class="campo" data-ver="noticia urgente festejo"><span>Título</span><textarea data-clave="titulo" rows="3"></textarea></label>
         <div data-ver="cita">
           <label class="campo"><span>Cita textual</span><textarea data-clave="cita" rows="3"></textarea></label>
@@ -387,7 +393,7 @@ const FOTO_EJEMPLO = 'assets/foto-ejemplo.jpg';
 const GUARDADO = 'ladoa-redaccion-v2';
 const MAX_PAGINAS = 10;
 const COMUNES = ['fmt', 'seccion', 'ciudad', 'conFecha', 'copy', 'cuerpo'];   // valen para toda la publicación
-const BASE_PAGINA = { tpl:'simple', marco:'marco', tamTitulo:'1', titulo:'', bajada:'', etiqueta:'Último momento', hora:'', cita:'', autor:'', cargo:'',
+const BASE_PAGINA = { tpl:'simple', marco:'marco', tamTitulo:'1', posTexto:'izq', titulo:'', bajada:'', etiqueta:'Último momento', hora:'', cita:'', autor:'', cargo:'',
   numero:'', dato:'', fuente:'', textoTitulo:'', textoCuerpo:'', pagina:'', textoSimple:'', credito:'', deslizar:false };
 const EJEMPLO = {
   comun:{ fmt:'4:5', seccion:'Policiales', ciudad:'Río Grande', conFecha:true, copy:'', cuerpo:'' },
@@ -399,7 +405,7 @@ const PLANTILLA_NUEVA = {
   dato:{ numero:'73%', dato:'Acá va qué mide el número y por qué importa' },
   texto:{ textoTitulo:'Lo que se sabe', textoCuerpo:'- Primer dato clave.\n- Segundo dato.\n- Tercer dato.' },
   simple:{ textoSimple:'Escribí acá el texto de esta página.' },
-  festejo:{ titulo:'¡Somos campeones!' }
+  festejo:{ titulo:'¡Somos campeones!', posTexto:'izq' }
 };
 let D = JSON.parse(JSON.stringify(EJEMPLO));
 let actual = 0;

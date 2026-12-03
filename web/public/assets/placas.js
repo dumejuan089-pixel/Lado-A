@@ -66,10 +66,10 @@
     best.h = altoBloque(best.size, best.lines.length, o.lh, o.sans);
     return best;
   }
-  function escribir(ctx, B, x, top, color) {
+  function escribir(ctx, B, x, top, color, anchoCentrado) {    // con anchoCentrado, cada línea va centrada en ese ancho
     fuente(ctx, B.peso, B.size, B.italica, B.sans); ctx.fillStyle = color; ctx.textBaseline = 'alphabetic';
     B.lines.forEach(function (L, i) {
-      var cx = x, base = top + (B.sans ? CAP_S : CAP) * B.size + i * B.lh * B.size;
+      var cx = anchoCentrado ? x + (anchoCentrado - L.w) / 2 : x, base = top + (B.sans ? CAP_S : CAP) * B.size + i * B.lh * B.size;
       L.items.forEach(function (w) { ctx.fillText(w.s, cx, base); cx += w.w + B.sp; });
     });
   }
@@ -351,11 +351,18 @@
     var abajo = yLogo - (story ? 70 : 50);
     var Bj = (S.bajada || '').trim() ? ajustar(ctx, S.bajada, { peso:500, sans:true, max:Math.round(f.sub * 1.1), min:f.sub - 4, maxW:maxW, maxLines:2, maxH:f.sub * 3.4, lh:1.3, equilibrar:false }) : null;
     var T = ajustar(ctx, S.titulo || ' ', { peso:700, max:Math.round((story ? 132 : 104) * kt(S)), min:Math.round(44 * kt(S)), maxW:maxW, maxLines:5, maxH:H * .34, lh:1.08 });
-    var tTop = abajo - (Bj ? Bj.h + 24 : 0) - T.h;
+    var pos = S.posTexto === 'centro' || S.posTexto === 'medio' ? S.posTexto : 'izq', centrado = pos !== 'izq';
+    var bloque = T.h + (Bj ? Bj.h + 24 : 0);
+    var tTop = pos === 'medio' ? Math.round((H - bloque) / 2 + 22) : abajo - bloque;
+    if (pos === 'medio') {             // en el medio: sombra pareja detrás del texto
+      var g2 = ctx.createLinearGradient(0, tTop - 160, 0, tTop + bloque + 160);
+      g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(.5, 'rgba(0,0,0,.45)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g2; ctx.fillRect(0, tTop - 160, W, bloque + 320);
+    }
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18;
-    ctx.fillStyle = C.naranja; ctx.fillRect(m, tTop - 44, 64, 10);           // rayita naranja de la marca
-    escribir(ctx, T, m, tTop, C.blanco);
-    if (Bj) escribir(ctx, Bj, m, tTop + T.h + 24, 'rgba(255,255,255,.9)');
+    ctx.fillStyle = C.naranja; ctx.fillRect(centrado ? Math.round(W / 2 - 32) : m, tTop - 44, 64, 10);   // rayita naranja de la marca
+    escribir(ctx, T, m, tTop, C.blanco, centrado ? maxW : 0);
+    if (Bj) escribir(ctx, Bj, m, tTop + T.h + 24, 'rgba(255,255,255,.9)', centrado ? maxW : 0);
     ctx.restore();
     credito(ctx, { x:0, y:0, w:W, h:H * .55 }, S);
   }
