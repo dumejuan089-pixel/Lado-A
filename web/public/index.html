@@ -233,9 +233,8 @@ button{font:inherit;color:inherit}
 .mosaico{display:flex;gap:30px;align-items:flex-start}
 .mosaico .col{flex:1 1 0;min-width:0}
 .pieza{position:relative;display:flex;flex-direction:column;gap:12px;margin:0 0 36px;text-decoration:none;background:#fff;padding:12px 12px 16px;border:1px solid var(--linea);
-  box-shadow:0 18px 34px -26px rgba(20,20,20,.45);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.pieza::before{content:"";position:absolute;top:-11px;left:var(--x,50%);width:74px;height:21px;background:rgba(255,154,0,.45);transform:translateX(-50%) rotate(var(--c,0deg))}
-.pieza:hover,.pieza:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 28px 50px -30px rgba(20,20,20,.55)}
+  box-shadow:0 18px 34px -26px rgba(20,20,20,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pieza:hover,.pieza:focus-visible{transform:translateY(-4px);box-shadow:0 28px 50px -30px rgba(20,20,20,.55)}
 .pieza .corte{aspect-ratio:var(--ar,4/3)}
 .pieza .corte::after{height:9px;transform:scaleY(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .pieza:hover .corte::after{transform:scaleY(1)}
@@ -914,8 +913,6 @@ function abrirNota(id) {
     <div class="firma"><span>Por <b>${esc(n.autor || 'Redacción LADO A')}</b><br>${fechaLarga(d)} · ${horaDe(n.min)}</span>
       <div class="compartir">
         <a href="https://wa.me/?text=${txt}" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(compartible)}" target="_blank" rel="noopener" aria-label="Compartir en Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.4V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a>
-        <a href="https://twitter.com/intent/tweet?text=${txt}" target="_blank" rel="noopener" aria-label="Compartir en X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4.6l3.8 5.2L16.8 4H20l-6 7 6.6 9H16l-4.1-5.6L7 20H4l6.4-7.4z"/></svg></a>
         <button type="button" id="copiar" aria-label="Copiar enlace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
       </div></div>
     ${n.opinion ? '' : `<figure class="nota-fig"><div class="corte">${media(n, 1)}<span class="tab">${esc(n.sec)}</span></div><figcaption>${n.img ? (n.ejemplo ? 'Epígrafe: qué muestra la foto y quién la tomó.' : '') : 'Imagen ilustrativa.'}</figcaption></figure>`}
