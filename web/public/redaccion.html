@@ -793,11 +793,20 @@ async function cargarPublicadas() {
       return `<div class="item"><div class="mini"><img src="${esc(n.placa)}" alt="" loading="lazy">${np > 1 ? `<span class="n" title="Carrusel de ${np} placas">${np} placas</span>` : ''}</div><div><h3>${esc(n.titulo)}</h3>
         <div class="datos">${esc([n.seccion, n.ciudad, f, n.autor].filter(Boolean).join(' · '))}</div>
         <div class="marcas">${n.web ? `<a class="marca ok" href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Web ✓</a>` : '<span class="marca">Fuera de la web</span>'}${red('Instagram', n.instagram)}${red('Facebook', n.facebook)}
+        ${!n.instagram || n.instagram.error ? `<button class="marca" data-ig="${esc(n.id)}" style="border:0;cursor:pointer;background:#FF9A00;color:#141414;font-weight:700">Publicar en Instagram</button>` : ''}
         ${n.web ? `<button class="marca" data-ocultar="${esc(n.id)}" style="border:0;cursor:pointer">Sacar de la web</button>` : ''}</div></div></div>`;
     }).join('');
   } catch (e) { cont.innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
 }
 $('#lista-publicadas').addEventListener('click', async e => {
+  const ig = e.target.closest('[data-ig]');
+  if (ig) {
+    if (!confirm('¿Publicar esta nota en Instagram ahora?')) return;
+    ig.disabled = true; ig.textContent = 'Publicando…';
+    try { await api(`/api/notas/${encodeURIComponent(ig.dataset.ig)}/instagram`, { method:'POST', body:'{}' }); aviso('Publicada en Instagram.'); }
+    catch (er) { aviso(er.message); }
+    cargarPublicadas(); return;
+  }
   const b = e.target.closest('[data-ocultar]'); if (!b) return;
   if (!confirm('¿Sacar esta nota de la web? En Instagram y Facebook queda publicada.')) return;
   try { await api(`/api/notas/${encodeURIComponent(b.dataset.ocultar)}/ocultar`, { method:'POST', body:'{}' }); cargarPublicadas(); } catch (er) { aviso(er.message); }

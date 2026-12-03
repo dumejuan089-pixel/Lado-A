@@ -268,7 +268,7 @@
     limpiar(texto).split('\n').forEach(function (l) {
       var t = l.trim(); if (!t) { hueco = true; return; }
       var bul = /^[-•·]\s+/.test(t);
-      items.push({ bul:bul, txt:bul ? t.replace(/^[-•·]\s+/, '') : t, gap:hueco && items.length > 0 }); hueco = false;
+      items.push({ bul:bul, txt:bul ? t.replace(/^[-•·]\s+/, '').replace(/([^.])\.$/, '$1') : t, gap:hueco && items.length > 0 }); hueco = false;   // viñetas sin punto final
     });
     var res = null;
     for (var size = o.max; size >= o.min; size -= 1) {

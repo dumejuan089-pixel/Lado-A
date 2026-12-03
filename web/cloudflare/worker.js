@@ -248,6 +248,21 @@ async function api(req, env, ruta) {
   if (!usuario) return json({ error: 'Tenés que iniciar sesión.' }, 401);
   if (ruta === '/api/publicaciones' && metodo === 'GET') return json((await leerNotas(env)).slice(0, 60), 200, { 'cache-control': 'no-store' });
   if (ruta === '/api/publicar' && metodo === 'POST') return publicarNota(req, env, usuario);
+  /* Publicar en Instagram una nota que ya está cargada (placas y copy guardados) */
+  const mi = ruta.match(/^\/api\/notas\/([^/]+)\/instagram$/);
+  if (mi && metodo === 'POST') {
+    const lista = await leerNotas(env), n = lista.find(x => x.id === decodeURIComponent(mi[1]));
+    if (!n) return json({ error: 'No encontramos esa nota.' }, 404);
+    if (n.instagram && !n.instagram.error) return json({ error: 'Esta nota ya está publicada en Instagram.' }, 400);
+    const redes = estadoMeta(env, req);
+    if (!redes.instagram) return json({ error: 'Instagram no está conectado.' }, 400);
+    if (!redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
+    const urls = (n.placas || [n.placa]).filter(Boolean).map(p => redes.urlPublica + p);
+    try { n.instagram = await meta(env, await tokenInstagram(env)).instagram(urls, n.copy || '', n.formato === '9:16'); }
+    catch (e) { n.instagram = { error: e.message }; }
+    await guardarNotas(env, lista);
+    return n.instagram.error ? json({ error: n.instagram.error }, 502) : json({ ok: true, instagram: n.instagram });
+  }
   const m = ruta.match(/^\/api\/notas\/([^/]+)\/ocultar$/);
   if (m && metodo === 'POST') {
     const lista = await leerNotas(env), n = lista.find(x => x.id === decodeURIComponent(m[1]));
