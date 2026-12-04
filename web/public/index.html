@@ -91,6 +91,7 @@ button{font:inherit;color:inherit}
 .lados button[aria-selected="true"]{background:#fff;color:var(--tinta);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .lados button[aria-selected="true"] .k{box-shadow:inset 0 0 0 3px var(--tinta),inset 0 0 0 5px #fff,inset 0 0 0 30px var(--naranja);color:#fff}
 
+body.lado-a .nav{display:none}
 .nav{position:sticky;top:var(--alto-mer);z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
 .nav-in{display:flex;align-items:center;gap:6px;min-height:50px}
 .nav-mini{display:flex;align-items:center;width:0;overflow:hidden;opacity:0;transition:width .3s,opacity .3s,margin .3s}
@@ -142,12 +143,15 @@ button{font:inherit;color:inherit}
 .ult-grid .top5{padding-left:32px;border-left:1px solid var(--linea)}
 #ultimas{columns:2;column-gap:34px}
 .ultimas li{break-inside:avoid}
-.ultimas li a{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed var(--linea);text-decoration:none}
+.ultimas li a{display:grid;grid-template-columns:54px 1fr 92px;gap:12px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--linea);text-decoration:none}
+.mini-f{display:block;width:100%;aspect-ratio:1;overflow:hidden;background:var(--papel,#F4F2EE)}
+.mini-f img,.mini-f svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+a:hover .mini-f img{transform:scale(1.05)}
 .ultimas .h{font-size:13px;color:var(--tx3);padding-top:2px}
 .ultimas .c{display:block;font:700 10.5px/1.2 var(--s);letter-spacing:.08em;color:var(--naranja-tx);text-transform:uppercase;margin-bottom:3px}
 .ultimas .t{font:700 15.5px/1.3 var(--f)}
 .ultimas a:hover .t,.top5 a:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--naranja)}
-.top5 li a{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linea);text-decoration:none}
+.top5 li a{display:grid;grid-template-columns:40px 1fr 72px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea);text-decoration:none}
 .top5 b{font:700 22px/1 var(--f)}
 .top5 b i{font-style:normal;color:var(--naranja)}
 .top5 .t{font:400 15px/1.35 var(--f)}
@@ -207,6 +211,19 @@ button{font:inherit;color:inherit}
 .cuadros .cuadro:first-child{display:flex}
 .cuadros .cuadro:first-child h3{font-size:clamp(19px,1.7vw,23px)}
 .cuadros .cuadro:first-child .corte{aspect-ratio:3/2}
+.cuadros .cuadro.extra{animation:aparece .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}}
+.ver-mas{margin:22px 0 8px;display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px 0 20px;border-radius:999px;border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);font:600 13.5px/1 var(--s);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.ver-mas .fl{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--naranja);color:var(--tinta);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ver-mas .fl svg{width:13px;height:13px}
+.ver-mas:hover{background:var(--tinta);color:#fff}
+.ver-mas:hover .fl{transform:translateY(3px)}
+.ver-mas:active{transform:scale(.97)}
+.ver-mas .cnt{font-weight:400;color:var(--tx3)}
+.ver-mas:hover .cnt{color:#cfcac2}
+.secciones3{border-top:2px solid var(--tinta)}
+.secciones3 .ciudad header{padding:18px 0 14px}
+.secciones3 .ciudad h2{font-size:clamp(22px,2.4vw,30px)}
 
 /* WhatsApp */
 .wa{margin-top:60px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);overflow:hidden}
@@ -364,6 +381,8 @@ button{font:inherit;color:inherit}
   .clima{gap:10px;font-size:12px;overflow-x:auto;scrollbar-width:none}
   .aviso-ej .largo{display:none}.aviso-ej .corto{display:inline}
   #ultimas{columns:1}
+  .ultimas li a{grid-template-columns:44px 1fr 76px}
+  .top5 li a{grid-template-columns:34px 1fr 64px}
   .mosaico{gap:16px}
   .pieza{padding:9px 9px 12px;margin-bottom:28px}
   .pieza h3,.pieza.a h3{font-size:15px}
@@ -396,7 +415,7 @@ button{font:inherit;color:inherit}
 }
 </style>
 </head>
-<body>
+<body class="lado-a">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <!-- Dólar y riesgo país: siempre visibles -->
@@ -472,11 +491,7 @@ button{font:inherit;color:inherit}
         </div>
       </div>
       <div id="por-secciones">
-        <section class="bloque" id="provinciales" aria-labelledby="h-prov"><h2 class="sec" id="h-prov">Provinciales</h2><div class="g4" id="g-provinciales"></div></section>
-        <section class="bloque" id="nacional" aria-labelledby="h-nac"><h2 class="sec" id="h-nac">Política y Economía Nacional</h2>
-          <div class="nac"><div><h3 class="sub">Política</h3><div id="g-politica"></div></div><div><h3 class="sub">Economía</h3><div id="g-economia"></div></div></div>
-        </section>
-        <section class="bloque" id="internacional" aria-labelledby="h-int"><h2 class="sec" id="h-int">Internacional</h2><div class="g4" id="g-internacional"></div></section>
+        <div class="ciudades secciones3" id="g-secciones3"></div>
         <section class="bloque" id="sectores" aria-label="Más secciones"><div class="sectores" id="g-sectores"></div></section>
       </div>
       <div class="mezcla" id="mezcla" hidden>
@@ -676,36 +691,45 @@ const deLado = l => NOTAS.filter(n => (n.lado || 'A') === l);
 /* ============================ Portada (Lado A) ============================ */
 function renderA() {
   const A = deLado('A');
-  /* 1. Las tres ciudades, con sus cuadraditos */
-  $('#g-ciudades').innerHTML = CIUDADES.map((c, k) => {
-    const l = A.filter(n => n.ciudad === c.nombre).slice(0, 5);
-    return `<div class="ciudad" id="${c.id}"><header><h2>${c.nombre}</h2><p class="cl" data-clima="${c.nombre}">El tiempo, cargando…</p></header>
-      <div class="cuadros">${l.length ? l.map((n, i) => cuadro(n, i + k)).join('') : '<p class="tiempo">Todavía no hay notas de esta ciudad.</p>'}</div></div>`;
-  }).join('');
+  /* 1. Las tres ciudades, con sus cuadraditos y "Ver más" */
+  $('#g-ciudades').innerHTML = CIUDADES.map((c, k) => columna(c.id, c.nombre, A.filter(n => n.ciudad === c.nombre), k,
+    `<p class="cl" data-clima="${c.nombre}">El tiempo, cargando…</p>`, 'Todavía no hay notas de esta ciudad.')).join('');
   pintarClimaCiudades();
   /* 2. Las últimas noticias y lo más leído */
-  $('#ultimas').innerHTML = A.slice(0, 8).map(n => `<li><a href="${href(n)}"><span class="h">${cuando(n.min)}</span><span><span class="c">${esc(n.ciudad || n.sec)}</span><span class="t">${esc(n.titulo)}</span></span></a></li>`).join('');
+  $('#ultimas').innerHTML = A.slice(0, 8).map((n, i) => `<li><a href="${href(n)}"><span class="h">${cuando(n.min)}</span><span><span class="c">${esc(n.ciudad || n.sec)}</span><span class="t">${esc(n.titulo)}</span></span><span class="mini-f">${media(n, i)}</span></a></li>`).join('');
   const leidas = [...A].sort((a, b) => (b.vistas || 0) - (a.vistas || 0) || a.min - b.min).slice(0, 5);
-  $('#top5').innerHTML = leidas.map((n, i) => `<li><a href="${href(n)}"><b><i>A</i>${i + 1}</b><span class="t">${esc(n.titulo)}</span></a></li>`).join('');
+  $('#top5').innerHTML = leidas.map((n, i) => `<li><a href="${href(n)}"><b><i>A</i>${i + 1}</b><span class="t">${esc(n.titulo)}</span><span class="mini-f">${media(n, i + 3)}</span></a></li>`).join('');
   /* 4. Todas las noticias: por secciones y mezcladas */
   renderSecciones(A);
   aplicarOrden();
 }
+/* Una columna (ciudad o sección): 5 notas y un botón "Ver más" que suma de a 5 */
+const PASO = 5, LISTAS = {};
+function columna(id, nombre, lista, k, extra = '', vacio = 'Sin notas por ahora.') {
+  LISTAS[id] = { lista, k, n: PASO };
+  return `<div class="ciudad" id="${id}"><header><h2>${esc(nombre)}</h2>${extra}</header>
+    <div class="cuadros">${lista.length ? lista.slice(0, PASO).map((n, i) => cuadro(n, i + k)).join('') : `<p class="tiempo">${vacio}</p>`}</div>${botonMas(id, nombre)}</div>`;
+}
+function botonMas(id, nombre) {
+  const L = LISTAS[id], quedan = L.lista.length - L.n;
+  if (quedan <= 0) return '';
+  return `<button type="button" class="ver-mas" data-mas="${id}">Ver más de ${esc(nombre)} <span class="cnt">(${quedan})</span><span class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></button>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mas]'); if (!b) return;
+  const id = b.dataset.mas, L = LISTAS[id], col = document.getElementById(id); if (!L || !col) return;
+  const nuevas = L.lista.slice(L.n, L.n + PASO); L.n += PASO;
+  const tmp = document.createElement('div'); tmp.innerHTML = nuevas.map((n, i) => cuadro(n, i + L.k)).join('');
+  [...tmp.children].forEach((el, i) => { el.classList.add('extra'); el.style.animationDelay = (i * 60) + 'ms'; col.querySelector('.cuadros').appendChild(el); });
+  const nombre = col.querySelector('h2').textContent; b.outerHTML = botonMas(id, nombre);
+});
 function renderSecciones(A) {
   const de = (filtro, k) => A.filter(filtro).slice(0, k);
-  const prov = de(n => n.sec === 'Provinciales', 4);
-  $('#g-provinciales').innerHTML = prov.map((n, i) => cuadro(n, i + 1)).join('');
-  $('#provinciales').hidden = !prov.length;
-  const nac = (sec, cont) => {
-    const l = de(n => n.sec === sec, 3), p = l[0];
-    $(cont).innerHTML = p ? `<a class="principal" href="${href(p)}"><figure class="corte">${media(p, 2)}</figure><div><span class="tiempo">${hace(p.min)}</span><h3>${esc(p.titulo)}</h3>${p.bajada ? `<p>${esc(p.bajada)}</p>` : ''}</div></a>` + l.slice(1).map(item).join('') : '<p class="tiempo">Sin notas por ahora.</p>';
-    return l.length;
-  };
-  const nNac = nac('Política nacional', '#g-politica') + nac('Economía nacional', '#g-economia');
-  $('#nacional').hidden = !nNac;
-  const inter = de(n => n.sec === 'Internacional', 4);
-  $('#g-internacional').innerHTML = inter.map((n, i) => cuadro(n, i + 2)).join('');
-  $('#internacional').hidden = !inter.length;
+  /* Provinciales, Nacional e Internacional, una al lado de la otra */
+  const COLS = [['provinciales', 'Provinciales', n => n.sec === 'Provinciales'],
+    ['nacional', 'Nacional', n => /nacional/i.test(n.sec || '')],
+    ['internacional', 'Internacional', n => n.sec === 'Internacional']];
+  $('#g-secciones3').innerHTML = COLS.map(([id, nom, f], k) => columna(id, nom, A.filter(f), k + 1)).join('');
   $('#g-sectores').innerHTML = SECTORES.map((s, k) => {
     const l = de(n => n.sec === s, 3);
     if (!l.length) return '';
@@ -794,7 +818,7 @@ function pintarMenu() {
 function cambiarLado(nuevo, animar = true) {
   if (nuevo === lado) return;
   const sale = $(lado === 'A' ? '#cara-a' : '#cara-b'), entra = $(nuevo === 'A' ? '#cara-a' : '#cara-b');
-  lado = nuevo;
+  lado = nuevo; document.body.classList.toggle('lado-a', lado === 'A');
   $$('.lados button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.lado === lado)));
   pintarMenu();
   const fin = () => { sale.hidden = true; sale.classList.remove('gira-sale'); entra.hidden = false; entra.classList.add('gira-entra'); setTimeout(() => entra.classList.remove('gira-entra'), 400); };
