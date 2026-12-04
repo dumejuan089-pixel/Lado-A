@@ -726,7 +726,8 @@ document.addEventListener('click', e => {
 function renderSecciones(A) {
   const de = (filtro, k) => A.filter(filtro).slice(0, k);
   /* Provinciales, Nacional e Internacional, una al lado de la otra */
-  const COLS = [['provinciales', 'Provinciales', n => n.sec === 'Provinciales'],
+  /* Provinciales: todo lo de la provincia, incluidas las notas de Río Grande, Ushuaia y Tolhuin */
+  const COLS = [['provinciales', 'Provinciales', n => n.sec === 'Provinciales' || (Boolean(n.ciudad) && !/nacional|internacional/i.test(n.sec || ''))],
     ['nacional', 'Nacional', n => /nacional/i.test(n.sec || '')],
     ['internacional', 'Internacional', n => n.sec === 'Internacional']];
   $('#g-secciones3').innerHTML = COLS.map(([id, nom, f], k) => columna(id, nom, A.filter(f), k + 1)).join('');
