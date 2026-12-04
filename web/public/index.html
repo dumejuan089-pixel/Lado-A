@@ -463,7 +463,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   <!-- ======================= LADO A ======================= -->
   <div class="cara" id="cara-a">
     <!-- 1. Las tres ciudades, lo primero -->
-    <section class="wrap ciudades-top" id="ciudades" aria-label="Río Grande, Ushuaia y Tolhuin"><div class="ciudades" id="g-ciudades"></div></section>
+    <section class="wrap ciudades-top" id="ciudades" aria-label="Provinciales, Nacional e Internacional"><div class="ciudades" id="g-ciudades"></div></section>
 
     <!-- 2. Las últimas noticias y lo más leído -->
     <section class="wrap bloque" id="ultimas-noticias" aria-labelledby="h-ult">
@@ -473,27 +473,12 @@ a:hover .mini-f img{transform:scale(1.05)}
       </div>
     </section>
 
-    <!-- 3. Canal de WhatsApp -->
-    <section class="wa" id="whatsapp" aria-labelledby="h-wa">
-      <div class="wrap wa-in">
-        <div><span class="kicker">Canal de WhatsApp</span><h2 id="h-wa">Las noticias de LADO A, directo a tu WhatsApp</h2><p>Sumate al canal y recibí lo más importante del día, sin ruido y sin cadenas.</p>
-          <a class="btn btn-tinta" id="btn-wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Unirme al canal</a></div>
-        <div class="wa-tecla" id="wa-tecla" aria-hidden="true"></div>
-      </div>
-    </section>
-
     <!-- 4. Todas las noticias: por secciones o mezcladas al azar -->
     <section class="wrap bloque" id="noticias" aria-labelledby="h-todas">
       <div class="orden"><h2 class="sec" id="h-todas">Todas las noticias</h2>
-        <div class="orden-sel" role="radiogroup" aria-label="Cómo acomodar las noticias">
-          <button role="radio" data-orden="secciones" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Por secciones</button>
-          <button role="radio" data-orden="azar" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Mezcladas</button>
-        </div>
+        
       </div>
-      <div id="por-secciones">
-        <div class="ciudades secciones3" id="g-secciones3"></div>
-        <section class="bloque" id="sectores" aria-label="Más secciones"><div class="sectores" id="g-sectores"></div></section>
-      </div>
+      <div id="por-secciones" hidden></div>
       <div class="mezcla" id="mezcla" hidden>
         <div class="mezcla-cab"><span><b>Sin secciones:</b> las noticias se acomodan al azar, como recortes sobre la mesa. Cada vez que entrás quedan distintas.</span>
           <button class="btn btn-borde" id="remezclar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Mezclar de nuevo</button></div>
@@ -518,7 +503,7 @@ a:hover .mini-f img{transform:scale(1.05)}
       <div><a href="#" id="logo-pie" aria-label="LADO A"></a><p>Medio de comunicación de Tierra del Fuego AIAS. Periodismo de cercanía, chequeado y sin vueltas.</p></div>
       <div><h3>SECCIONES</h3><ul id="pie-secciones"></ul></div>
       <div><h3>LADO A</h3><ul><li><a href="#">Quiénes somos</a></li><li><a href="#">Manual de estilo</a></li><li><a href="#">Publicitá con nosotros</a></li></ul></div>
-      <div><h3>SEGUINOS</h3><ul><li><a href="#" id="pie-ig">Instagram</a></li><li><a href="#" id="pie-fb">Facebook</a></li><li><a href="#" id="pie-wa">Canal de WhatsApp</a></li></ul></div>
+      <div><h3>SEGUINOS</h3><ul><li><a href="#" id="pie-ig">Instagram</a></li><li><a href="#" id="pie-fb">Facebook</a></li></ul></div>
     </div>
     <div class="pie-base"><span>© <span id="anio"></span> LADO A · Tierra del Fuego AIAS, Argentina.</span><span>Cotizaciones: DolarApi.com y ArgentinaDatos · Clima: Open-Meteo</span></div>
   </div>
@@ -691,16 +676,13 @@ const deLado = l => NOTAS.filter(n => (n.lado || 'A') === l);
 /* ============================ Portada (Lado A) ============================ */
 function renderA() {
   const A = deLado('A');
-  /* 1. Las tres ciudades, con sus cuadraditos y "Ver más" */
-  $('#g-ciudades').innerHTML = CIUDADES.map((c, k) => columna(c.id, c.nombre, A.filter(n => n.ciudad === c.nombre), k,
-    `<p class="cl" data-clima="${c.nombre}">El tiempo, cargando…</p>`, 'Todavía no hay notas de esta ciudad.')).join('');
-  pintarClimaCiudades();
+  /* 1. Arriba de todo: Provinciales (con Río Grande, Ushuaia y Tolhuin), Nacional e Internacional, con "Ver más" */
+  renderSecciones(A);
   /* 2. Las últimas noticias y lo más leído */
   $('#ultimas').innerHTML = A.slice(0, 8).map((n, i) => `<li><a href="${href(n)}"><span class="h">${cuando(n.min)}</span><span><span class="c">${esc(n.ciudad || n.sec)}</span><span class="t">${esc(n.titulo)}</span></span><span class="mini-f">${media(n, i)}</span></a></li>`).join('');
   const leidas = [...A].sort((a, b) => (b.vistas || 0) - (a.vistas || 0) || a.min - b.min).slice(0, 5);
   $('#top5').innerHTML = leidas.map((n, i) => `<li><a href="${href(n)}"><b><i>A</i>${i + 1}</b><span class="t">${esc(n.titulo)}</span><span class="mini-f">${media(n, i + 3)}</span></a></li>`).join('');
-  /* 4. Todas las noticias: por secciones y mezcladas */
-  renderSecciones(A);
+  /* 3. Todas las noticias, mezcladas */
   aplicarOrden();
 }
 /* Una columna (ciudad o sección): 5 notas y un botón "Ver más" que suma de a 5 */
@@ -724,18 +706,12 @@ document.addEventListener('click', e => {
   const nombre = col.querySelector('h2').textContent; b.outerHTML = botonMas(id, nombre);
 });
 function renderSecciones(A) {
-  const de = (filtro, k) => A.filter(filtro).slice(0, k);
   /* Provinciales, Nacional e Internacional, una al lado de la otra */
   /* Provinciales: todo lo de la provincia, incluidas las notas de Río Grande, Ushuaia y Tolhuin */
   const COLS = [['provinciales', 'Provinciales', n => n.sec === 'Provinciales' || (Boolean(n.ciudad) && !/nacional|internacional/i.test(n.sec || ''))],
-    ['nacional', 'Nacional', n => /nacional/i.test(n.sec || '')],
+    ['nacional', 'Nacional', n => /nacional/i.test(n.sec || '') && !/internacional/i.test(n.sec || '')],
     ['internacional', 'Internacional', n => n.sec === 'Internacional']];
-  $('#g-secciones3').innerHTML = COLS.map(([id, nom, f], k) => columna(id, nom, A.filter(f), k + 1)).join('');
-  $('#g-sectores').innerHTML = SECTORES.map((s, k) => {
-    const l = de(n => n.sec === s, 3);
-    if (!l.length) return '';
-    return `<div id="${sinTilde(s)}"><h2 class="sec">${s}</h2>${cuadro(l[0], k)}${l.slice(1).map(item).join('')}</div>`;
-  }).join('');
+  $('#g-ciudades').innerHTML = COLS.map(([id, nom, f], k) => columna(id, nom, A.filter(f), k)).join('');
 }
 
 /* Mezcladas: todas las noticias al azar, sin secciones, como recortes sobre la mesa de la redacción.
@@ -769,10 +745,10 @@ function renderMezcla(A) {
 addEventListener('resize', () => {
   if (orden === 'azar' && !$('#mezcla').hidden && columnasMezcla($('#mosaico').clientWidth) !== colsMezcla) renderMezcla(deLado('A'));
 });
-let orden = (() => { try { return localStorage.getItem('ladoa-orden'); } catch (e) { return null; } })() || CONFIG.orden;
+let orden = 'azar';   // abajo van todas las noticias mezcladas (las secciones ya están arriba)
 function aplicarOrden() {
   const mezcla = orden === 'azar';
-  $('#por-secciones').hidden = mezcla; $('#mezcla').hidden = !mezcla;
+  $('#mezcla').hidden = !mezcla;
   $$('.orden-sel button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.orden === orden)));
   if (mezcla) renderMezcla(deLado('A'));          // se arma visible, para medir las columnas
 }
@@ -999,8 +975,7 @@ function aviso(m) { const t = $('#toast'); t.textContent = m; t.classList.add('o
   $('#logo-mini').innerHTML = M.logo({ color:'#141414' });
   $('#logo-pie').innerHTML = M.logo({ color:'#141414' });
   $('#logo-lector').innerHTML = M.logo({ color:'#141414' });
-  $('#wa-tecla').innerHTML = M.tecla({ clase:'tecla-grande' });
-  [['#lnk-ig', 'instagram'], ['#pie-ig', 'instagram'], ['#lnk-fb', 'facebook'], ['#pie-fb', 'facebook'], ['#btn-wa', 'whatsapp'], ['#pie-wa', 'whatsapp']].forEach(([s, k]) => {
+  [['#lnk-ig', 'instagram'], ['#pie-ig', 'instagram'], ['#lnk-fb', 'facebook'], ['#pie-fb', 'facebook']].forEach(([s, k]) => {
     const a = $(s); if (!a) return;
     if (!CONFIG[k]) { (a.closest('li') || a).hidden = true; return; }   // sin link, no se muestra
     a.href = CONFIG[k]; if (/^https?:/.test(CONFIG[k])) { a.target = '_blank'; a.rel = 'noopener'; }
