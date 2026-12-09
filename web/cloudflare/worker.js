@@ -250,6 +250,7 @@ async function api(req, env, ruta) {
   const cambio = metodo !== 'GET' && metodo !== 'HEAD';
   if (cambio && req.headers.get('X-LadoA') !== '1') return json({ error: 'Pedido no permitido.' }, 403);
   if (ruta === '/api/notas' && metodo === 'GET') return json(sitioCerrado(env) && !usuario ? [] : (await leerNotas(env)).filter(n => n.web).slice(0, 80).map(publica), 200, { 'cache-control': 'no-cache' });
+  if (ruta === '/api/banners' && metodo === 'GET') return json((await env.DATOS.get('banners', 'json')) || {}, 200, { 'cache-control': 'public, max-age=300' });
   if (ruta === '/api/estado') return json({ servidor: true, multipart: true, usuario, hayUsuarios: Boolean(env.REDACCION_USUARIO && env.REDACCION_CLAVE), redes: estadoMeta(env, req) }, 200, { 'cache-control': 'no-store' });
   if (/^\/api\/notas\/[^/]+\/vista$/.test(ruta) && metodo === 'POST') return json({ ok: true });
   if (ruta === '/api/login' && metodo === 'POST') {

@@ -98,6 +98,10 @@ app.post('/api/notas/:id/vista', auth.requiereEncabezado, (req, res) => {
   }
   res.json({ ok: true });
 });
+app.get('/api/banners', (req, res) => {          // banners de publicidad: data/banners.json
+  let b = {}; try { b = JSON.parse(require('fs').readFileSync(path.join(cfg.dirDatos, 'banners.json'), 'utf8')); } catch (e) {}
+  res.set('Cache-Control', 'public, max-age=300'); res.json(b);
+});
 app.get('/api/notas', (req, res) => {
   res.set('Cache-Control', 'no-cache');
   res.json(datos.leerNotas().filter(n => n.web).slice(0, 80).map(publica));
