@@ -366,7 +366,8 @@ a:hover .mini-f img{transform:scale(1.05)}
 .pub-vacio b{font:700 15px/1.2 var(--f);color:var(--tinta)}
 .pub-vacio small{font:400 11px/1 var(--s);letter-spacing:.06em}
 .pub[data-pub-grupo="pie"],.pub[data-pub-grupo="portada-2"]{--w-pc:970px;--r-pc:970/90;--w-cel:320px;--r-cel:320/100}
-.pub[data-pub-grupo="portada-1"]{--w-pc:970px;--r-pc:970/250;--w-cel:300px;--r-cel:300/250}
+.pub[data-pub-grupo="portada-1"]{--w-pc:none;--r-pc:480/250;--w-cel:none;--r-cel:480/250}
+.pub-fila.dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pub[data-pub-grupo="lateral"]{--w-pc:300px;--r-pc:300/250;--w-cel:300px;--r-cel:300/250;padding:0;margin:26px 0 0}
 .pub[data-pub-grupo="pie"]{margin:10px auto 40px}
 /* arriba de todo: tres banners chicos, uno al lado del otro */
@@ -380,8 +381,9 @@ a:hover .mini-f img{transform:scale(1.05)}
 @media (max-width:760px){
   .pub-caja{max-width:var(--w-cel);aspect-ratio:var(--r-cel)}
   .pub-fila{gap:8px}
-  .pub-fila .pub-vacio b{font-size:11px}
-  .pub-fila .pub-vacio span,.pub-fila .pub-vacio small{display:none}
+  .pub-fila.dos{grid-template-columns:minmax(0,1fr);gap:14px}
+  .pub-fila:not(.dos) .pub-vacio b{font-size:11px}
+  .pub-fila:not(.dos) .pub-vacio span,.pub-fila:not(.dos) .pub-vacio small{display:none}
   .pub-vacio{font-size:12px}
 }
 
@@ -502,7 +504,7 @@ a:hover .mini-f img{transform:scale(1.05)}
     <!-- 1. Las tres ciudades, lo primero -->
     <section class="wrap ciudades-top" id="ciudades" aria-label="Provinciales, Nacional e Internacional"><div class="ciudades" id="g-ciudades"></div></section>
 
-    <div class="pub" data-pub-grupo="portada-1"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="portada-1" href="#"></a></div>
+    <div class="pub" data-pub-grupo="portada-1"><span class="pub-rot">Publicidad</span><div class="pub-fila dos"><a class="pub-caja" data-pub="portada-1a" href="#"></a><a class="pub-caja" data-pub="portada-1b" href="#"></a></div></div>
 
     <!-- 2. Las últimas noticias y lo más leído -->
     <section class="wrap bloque" id="ultimas-noticias" aria-labelledby="h-ult">
@@ -705,7 +707,7 @@ function item(n) { return `<a class="item" href="${href(n)}"><span class="kicker
 
 /* ============================ Datos ============================ */
 /* ---------- Publicidad: banners cargados en /api/banners ({ espacio: { img, url, alt } }) ---------- */
-const MEDIDAS_PUB = { 'superior-1':'300 × 100', 'superior-2':'300 × 100', 'superior-3':'300 × 100', 'portada-1':'970 × 250 · celular 300 × 250', lateral:'300 × 250',
+const MEDIDAS_PUB = { 'superior-1':'300 × 100', 'superior-2':'300 × 100', 'superior-3':'300 × 100', 'portada-1a':'480 × 250', 'portada-1b':'480 × 250', lateral:'300 × 250',
   'portada-2':'970 × 90 · celular 320 × 100', 'nota-1':'300 × 250', 'nota-2':'300 × 600', 'nota-3':'300 × 250', pie:'970 × 90 · celular 320 × 100' };
 async function publicidad() {
   let B = {};
