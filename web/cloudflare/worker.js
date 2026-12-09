@@ -6,7 +6,8 @@
    - Los archivos de la web van adentro del Worker (los agrega
      scripts/armar-worker.js en ASSETS).
    Variables: PUBLIC_URL, REDACCION_RUTA, META_GRAPH_VERSION.
-   Secretos: SESSION_SECRET, REDACCION_USUARIO, REDACCION_CLAVE,
+   Secretos: SESSION_SECRET, REDACCION_USUARIO, REDACCION_CLAVE (más usuarios
+   en KV, clave 'usuarios', con contraseña en PBKDF2),
    FACEBOOK_PAGE_ID, FACEBOOK_PAGE_TOKEN, INSTAGRAM_USER_ID.
    ========================================================================= */
 /*__ASSETS__*/
@@ -58,6 +59,23 @@ async function usuarioDe(req, env) {
   const esperada = b64url(await crypto.subtle.sign('HMAC', await clave(env), enc.encode(p)));
   if (!iguales(f, esperada)) return null;
   try { const d = JSON.parse(desdeB64url(p)); return d.exp > Date.now() ? d.u : null; } catch { return null; }
+}
+/* Usuarios extra de la Redacción, en KV (clave 'usuarios'): [{ usuario, sal, hash, iter }]
+   La contraseña se guarda como PBKDF2-SHA256, nunca en texto. */
+async function hashPbkdf2(claveTexto, salHex, iter) {
+  const sal = new Uint8Array(salHex.match(/../g).map(h => parseInt(h, 16)));
+  const k = await crypto.subtle.importKey('raw', enc.encode(String(claveTexto)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: iter }, k, 256);
+  return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function verificarUsuario(env, usuario, claveTexto) {
+  const nombre = String(usuario || '').trim().toLowerCase();
+  if (!nombre) return null;
+  if (env.REDACCION_USUARIO && env.REDACCION_CLAVE && nombre === String(env.REDACCION_USUARIO).toLowerCase() && iguales(claveTexto || '', env.REDACCION_CLAVE)) return env.REDACCION_USUARIO;
+  const lista = (await env.DATOS.get('usuarios', 'json')) || [];
+  const u = lista.find(x => String(x.usuario).toLowerCase() === nombre);
+  if (!u || !u.sal || !u.hash) return null;
+  return iguales(await hashPbkdf2(claveTexto || '', u.sal, u.iter || 100000), u.hash) ? u.usuario : null;
 }
 const cookie = (valor, maxAge) => `${COOKIE}=${valor}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 
@@ -239,10 +257,10 @@ async function api(req, env, ruta) {
     const n = Number(await env.DATOS.get(k)) || 0;
     if (n >= 8) return json({ error: 'Demasiados intentos. Probá de nuevo en 15 minutos.' }, 429);
     let b = {}; try { b = await req.json(); } catch {}
-    const ok = env.REDACCION_USUARIO && env.REDACCION_CLAVE && String(b.usuario || '').trim().toLowerCase() === String(env.REDACCION_USUARIO).toLowerCase() && iguales(b.clave || '', env.REDACCION_CLAVE);
+    const ok = await verificarUsuario(env, b.usuario, b.clave);
     if (!ok) { await env.DATOS.put(k, String(n + 1), { expirationTtl: 900 }); return json({ error: 'Usuario o contraseña incorrectos.' }, 401); }
-    const t = await firmar(env, { u: env.REDACCION_USUARIO, exp: Date.now() + DURACION * 1000 });
-    return json({ ok: true, usuario: env.REDACCION_USUARIO }, 200, { 'set-cookie': cookie(t, DURACION) });
+    const t = await firmar(env, { u: ok, exp: Date.now() + DURACION * 1000 });
+    return json({ ok: true, usuario: ok }, 200, { 'set-cookie': cookie(t, DURACION) });
   }
   if (ruta === '/api/logout' && metodo === 'POST') return json({ ok: true }, 200, { 'set-cookie': cookie('', 0) });
   if (!usuario) return json({ error: 'Tenés que iniciar sesión.' }, 401);
