@@ -314,7 +314,8 @@ a:hover .mini-f img{transform:scale(1.05)}
 .lector-barra .logo{margin:0 auto}
 .lector-barra .logo-svg{height:26px;width:auto}
 .progreso{position:absolute;left:0;bottom:-1px;height:3px;background:var(--naranja);width:0}
-.nota{max-width:780px;margin:0 auto;padding:44px var(--gut) 30px}
+.nota-grid{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.nota{max-width:780px;margin:0;padding:44px 0 30px;text-align:left}
 .nota h1{margin:16px 0 0;font:700 clamp(30px,5vw,52px)/1.1 var(--f);letter-spacing:-.02em;text-wrap:balance}
 .nota .bajada{margin:20px 0 0;font:400 clamp(18px,2.2vw,21px)/1.5 var(--s);color:var(--tx2)}
 .firma{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 0;padding:14px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);font-size:13.5px;color:var(--tx2)}
@@ -364,14 +365,23 @@ a:hover .mini-f img{transform:scale(1.05)}
 .pub-vacio{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;font:500 13px/1.3 var(--s)}
 .pub-vacio b{font:700 15px/1.2 var(--f);color:var(--tinta)}
 .pub-vacio small{font:400 11px/1 var(--s);letter-spacing:.06em}
-.pub[data-pub="superior"],.pub[data-pub="pie"],.pub[data-pub="portada-2"]{--w-pc:970px;--r-pc:970/90;--w-cel:320px;--r-cel:320/100}
-.pub[data-pub="portada-1"]{--w-pc:970px;--r-pc:970/250;--w-cel:300px;--r-cel:300/250}
-.pub[data-pub="lateral"]{--w-pc:300px;--r-pc:300/250;--w-cel:300px;--r-cel:300/250;padding:0;margin:26px 0 0}
-.pub[data-pub="nota"]{--w-pc:728px;--r-pc:728/90;--w-cel:300px;--r-cel:300/250;padding:0 var(--gut)}
-.pub[data-pub="superior"]{margin:18px auto 6px}
-.pub[data-pub="pie"]{margin:10px auto 40px}
+.pub[data-pub-grupo="pie"],.pub[data-pub-grupo="portada-2"]{--w-pc:970px;--r-pc:970/90;--w-cel:320px;--r-cel:320/100}
+.pub[data-pub-grupo="portada-1"]{--w-pc:970px;--r-pc:970/250;--w-cel:300px;--r-cel:300/250}
+.pub[data-pub-grupo="lateral"]{--w-pc:300px;--r-pc:300/250;--w-cel:300px;--r-cel:300/250;padding:0;margin:26px 0 0}
+.pub[data-pub-grupo="pie"]{margin:10px auto 40px}
+/* arriba de todo: tres banners chicos, uno al lado del otro */
+.pub[data-pub-grupo="superior"]{--w-pc:none;--r-pc:3/1;--w-cel:none;--r-cel:3/1;margin:18px auto 6px}
+.pub-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:970px;margin:0 auto}
+/* en cada nota: la columna de banners a la derecha */
+.pub-col{display:flex;flex-direction:column;gap:26px;padding:44px 0 30px}
+.pub-col .pub{margin:0;padding:0;--w-pc:300px;--w-cel:300px;--r-pc:300/250;--r-cel:300/250}
+.pub-col .pub.alto{--r-pc:300/600;--r-cel:300/600}
+.pub-col .pub-vacio b{font-size:14px}
 @media (max-width:760px){
   .pub-caja{max-width:var(--w-cel);aspect-ratio:var(--r-cel)}
+  .pub-fila{gap:8px}
+  .pub-fila .pub-vacio b{font-size:11px}
+  .pub-fila .pub-vacio span,.pub-fila .pub-vacio small{display:none}
   .pub-vacio{font-size:12px}
 }
 
@@ -382,6 +392,9 @@ a:hover .mini-f img{transform:scale(1.05)}
   .pie-in{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){
+  .nota-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .pub-col{padding-top:10px;align-items:center}
+  .pub-col .pub{width:100%}
   .ult-grid{grid-template-columns:1fr}
   .ult-grid .ultimas{padding-right:0}
   .ult-grid .top5{padding-left:0;border-left:0;margin-top:34px}
@@ -481,7 +494,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   <div class="wrap tt-in"><span class="tt-label"><i></i><span>ÚLTIMO MOMENTO</span></span><a class="tt" id="tt" href="#"><span class="h"></span><span class="c"></span><span class="t"></span><span class="cursor" aria-hidden="true"></span></a></div>
 </div>
 
-<div class="pub" data-pub="superior"><span class="pub-rot">Publicidad</span><a class="pub-caja" href="#"></a></div>
+<div class="pub" data-pub-grupo="superior"><span class="pub-rot">Publicidad</span><div class="pub-fila"><a class="pub-caja" data-pub="superior-1" href="#"></a><a class="pub-caja" data-pub="superior-2" href="#"></a><a class="pub-caja" data-pub="superior-3" href="#"></a></div></div>
 
 <main id="contenido">
   <!-- ======================= LADO A ======================= -->
@@ -489,17 +502,17 @@ a:hover .mini-f img{transform:scale(1.05)}
     <!-- 1. Las tres ciudades, lo primero -->
     <section class="wrap ciudades-top" id="ciudades" aria-label="Provinciales, Nacional e Internacional"><div class="ciudades" id="g-ciudades"></div></section>
 
-    <div class="pub" data-pub="portada-1"><span class="pub-rot">Publicidad</span><a class="pub-caja" href="#"></a></div>
+    <div class="pub" data-pub-grupo="portada-1"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="portada-1" href="#"></a></div>
 
     <!-- 2. Las últimas noticias y lo más leído -->
     <section class="wrap bloque" id="ultimas-noticias" aria-labelledby="h-ult">
       <div class="ult-grid">
         <div class="ultimas"><h2 class="sec" id="h-ult">Las últimas noticias</h2><ol id="ultimas"></ol></div>
-        <aside class="top5" aria-labelledby="h-top"><h2 class="sec" id="h-top">Lo más leído</h2><ol id="top5"></ol><div class="pub" data-pub="lateral"><span class="pub-rot">Publicidad</span><a class="pub-caja" href="#"></a></div></aside>
+        <aside class="top5" aria-labelledby="h-top"><h2 class="sec" id="h-top">Lo más leído</h2><ol id="top5"></ol><div class="pub" data-pub-grupo="lateral"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="lateral" href="#"></a></div></aside>
       </div>
     </section>
 
-    <div class="pub" data-pub="portada-2"><span class="pub-rot">Publicidad</span><a class="pub-caja" href="#"></a></div>
+    <div class="pub" data-pub-grupo="portada-2"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="portada-2" href="#"></a></div>
 
     <!-- 4. Todas las noticias: por secciones o mezcladas al azar -->
     <section class="wrap bloque" id="noticias" aria-labelledby="h-todas">
@@ -525,7 +538,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   </div>
 </main>
 
-<div class="pub" data-pub="pie"><span class="pub-rot">Publicidad</span><a class="pub-caja" href="#"></a></div>
+<div class="pub" data-pub-grupo="pie"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="pie" href="#"></a></div>
 
 <footer class="pie">
   <div class="wrap">
@@ -545,8 +558,10 @@ a:hover .mini-f img{transform:scale(1.05)}
       <a class="logo" href="#" id="logo-lector" aria-label="LADO A"></a><span style="width:92px" aria-hidden="true"></span></div>
     <div class="progreso" id="progreso"></div>
   </div>
-  <article class="nota" id="nota"></article>
-  <div class="pub" data-pub="nota"><span class="pub-rot">Publicidad</span><a class="pub-caja" href="#"></a></div>
+  <div class="nota-grid">
+    <article class="nota" id="nota"></article>
+    <aside class="pub-col" aria-label="Publicidad"><div class="pub" data-pub-grupo="nota-1"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-1" href="#"></a></div><div class="pub alto" data-pub-grupo="nota-2"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-2" href="#"></a></div><div class="pub" data-pub-grupo="nota-3"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-3" href="#"></a></div></aside>
+  </div>
   <section class="relacionadas" aria-labelledby="h-rel"><h2 class="sec" id="h-rel">Seguí leyendo</h2><div class="g4" id="relacionadas"></div></section>
 </div>
 
@@ -690,13 +705,13 @@ function item(n) { return `<a class="item" href="${href(n)}"><span class="kicker
 
 /* ============================ Datos ============================ */
 /* ---------- Publicidad: banners cargados en /api/banners ({ espacio: { img, url, alt } }) ---------- */
-const MEDIDAS_PUB = { superior:'970 × 90 · celular 320 × 100', 'portada-1':'970 × 250 · celular 300 × 250', lateral:'300 × 250',
-  'portada-2':'970 × 90 · celular 320 × 100', nota:'728 × 90 · celular 300 × 250', pie:'970 × 90 · celular 320 × 100' };
+const MEDIDAS_PUB = { 'superior-1':'300 × 100', 'superior-2':'300 × 100', 'superior-3':'300 × 100', 'portada-1':'970 × 250 · celular 300 × 250', lateral:'300 × 250',
+  'portada-2':'970 × 90 · celular 320 × 100', 'nota-1':'300 × 250', 'nota-2':'300 × 600', 'nota-3':'300 × 250', pie:'970 × 90 · celular 320 × 100' };
 async function publicidad() {
   let B = {};
   try { const r = await fetch('/api/banners', { cache:'no-cache' }); if (r.ok) B = await r.json() || {}; } catch (e) {}
-  document.querySelectorAll('.pub').forEach(el => {
-    const k = el.dataset.pub, b = B[k], a = el.querySelector('.pub-caja');
+  document.querySelectorAll('.pub-caja[data-pub]').forEach(a => {
+    const k = a.dataset.pub, b = B[k];
     if (b && b.img) {
       a.classList.add('lleno'); a.href = b.url || '#';
       if (b.url && /^https?:/.test(b.url)) { a.target = '_blank'; a.rel = 'noopener sponsored'; } else a.removeAttribute('target');
