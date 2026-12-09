@@ -377,6 +377,7 @@ a:hover .mini-f img{transform:scale(1.05)}
 .pub-col{display:flex;flex-direction:column;gap:26px;padding:44px 0 30px}
 .pub-col .pub{margin:0;padding:0;--w-pc:300px;--w-cel:300px;--r-pc:300/250;--r-cel:300/250}
 .pub-col .pub.alto{--r-pc:300/600;--r-cel:300/600}
+.pub-col .pub.cuadrado{--r-pc:1/1;--r-cel:1/1}
 .pub-col .pub-vacio b{font-size:14px}
 @media (max-width:760px){
   .pub-caja{max-width:var(--w-cel);aspect-ratio:var(--r-cel)}
@@ -562,7 +563,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   </div>
   <div class="nota-grid">
     <article class="nota" id="nota"></article>
-    <aside class="pub-col" aria-label="Publicidad"><div class="pub" data-pub-grupo="nota-1"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-1" href="#"></a></div><div class="pub alto" data-pub-grupo="nota-2"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-2" href="#"></a></div><div class="pub" data-pub-grupo="nota-3"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-3" href="#"></a></div></aside>
+    <aside class="pub-col" aria-label="Publicidad"><div class="pub" data-pub-grupo="nota-1"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-1" href="#"></a></div><div class="pub alto" data-pub-grupo="nota-2"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-2" href="#"></a></div><div class="pub" data-pub-grupo="nota-3"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-3" href="#"></a></div><div class="pub cuadrado" data-pub-grupo="nota-4"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-4" href="#"></a></div></aside>
   </div>
   <section class="relacionadas" aria-labelledby="h-rel"><h2 class="sec" id="h-rel">Seguí leyendo</h2><div class="g4" id="relacionadas"></div></section>
 </div>
@@ -708,7 +709,7 @@ function item(n) { return `<a class="item" href="${href(n)}"><span class="kicker
 /* ============================ Datos ============================ */
 /* ---------- Publicidad: banners cargados en /api/banners ({ espacio: { img, url, alt } }) ---------- */
 const MEDIDAS_PUB = { 'superior-1':'300 × 100', 'superior-2':'300 × 100', 'superior-3':'300 × 100', 'portada-1a':'480 × 250', 'portada-1b':'480 × 250', lateral:'300 × 250',
-  'portada-2':'970 × 90 · celular 320 × 100', 'nota-1':'300 × 250', 'nota-2':'300 × 600', 'nota-3':'300 × 250', pie:'970 × 90 · celular 320 × 100' };
+  'portada-2':'970 × 90 · celular 320 × 100', 'nota-1':'300 × 250', 'nota-2':'300 × 600', 'nota-3':'300 × 250', 'nota-4':'300 × 300', pie:'970 × 90 · celular 320 × 100' };
 async function publicidad() {
   let B = {};
   try { const r = await fetch('/api/banners', { cache:'no-cache' }); if (r.ok) B = await r.json() || {}; } catch (e) {}
@@ -963,7 +964,12 @@ function pintarClimaCiudades() {
 /* ============================ Lector de notas ============================ */
 const lector = $('#lector');
 let ultimoFoco = null, navegoDentro = false;
-function parrafos(t) { return String(t || '').split(/\n{2,}/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join(''); }
+function parrafos(t) {   // párrafos separados por línea en blanco; "## Título" es un subtítulo
+  return String(t || '').split(/\n{2,}/).map(p => p.trim()).filter(Boolean).map(p => {
+    const m = p.match(/^#{2,3}\s+(.+)$/s);
+    return m ? `<h2>${esc(m[1].trim())}</h2>` : `<p>${esc(p).replace(/\n/g, '<br>')}</p>`;
+  }).join('');
+}
 const GUIA = `<p class="copete">Este es el copete: el primer párrafo responde qué pasó, dónde, cuándo y a quién afecta. Si alguien lee solo estas líneas, ya tiene lo esencial de la noticia.</p>
   <p>En el segundo párrafo va el contexto: lo que confirmó una fuente oficial, lo que contaron testigos o vecinos y el antecedente que explica por qué esto importa hoy.</p>
   <h2>Lo que se sabe hasta ahora</h2><ul class="lista-a"><li>Cada dato confirmado, en una línea corta.</li><li>Lo que no está confirmado se aclara como tal.</li><li>Las cifras van con su fuente.</li></ul>
