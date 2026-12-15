@@ -328,7 +328,7 @@ a:hover .mini-f img{transform:scale(1.05)}
 .nota-fig .corte{aspect-ratio:16/9;--cut:14px}
 .nota-fig figcaption{padding-top:10px;font-size:13px;color:var(--tx3)}
 .cuerpo{margin-top:30px;font-size:17px;line-height:1.7}
-.cuerpo p{margin:0 0 1.15em}
+.cuerpo p{margin:0 0 1.15em;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .cuerpo .copete::first-letter{float:left;font:700 3.6em/.86 var(--f);margin:.04em .1em 0 0;color:var(--naranja)}
 .cuerpo h2{margin:1.6em 0 .5em;font:700 24px/1.2 var(--f)}
 .lista-a{list-style:none;margin:0 0 1.3em;padding:0;display:grid;gap:.5em}
@@ -503,7 +503,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   <!-- ======================= LADO A ======================= -->
   <div class="cara" id="cara-a">
     <!-- 1. Las tres ciudades, lo primero -->
-    <section class="wrap ciudades-top" id="ciudades" aria-label="Provinciales, Nacional e Internacional"><div class="ciudades" id="g-ciudades"></div></section>
+    <section class="wrap ciudades-top" id="ciudades" aria-label="Provinciales, Nacionales e Internacionales"><div class="ciudades" id="g-ciudades"></div></section>
 
     <div class="pub" data-pub-grupo="portada-1"><span class="pub-rot">Publicidad</span><div class="pub-fila dos"><a class="pub-caja" data-pub="portada-1a" href="#"></a><a class="pub-caja" data-pub="portada-1b" href="#"></a></div></div>
 
@@ -778,8 +778,8 @@ function renderSecciones(A) {
   /* Provinciales, Nacional e Internacional, una al lado de la otra */
   /* Provinciales: todo lo de la provincia, incluidas las notas de Río Grande, Ushuaia y Tolhuin */
   const COLS = [['provinciales', 'Provinciales', n => n.sec === 'Provinciales' || (Boolean(n.ciudad) && !/nacional|internacional/i.test(n.sec || ''))],
-    ['nacional', 'Nacional', n => /nacional/i.test(n.sec || '') && !/internacional/i.test(n.sec || '')],
-    ['internacional', 'Internacional', n => n.sec === 'Internacional']];
+    ['nacional', 'Nacionales', n => /nacional/i.test(n.sec || '') && !/internacional/i.test(n.sec || '')],
+    ['internacional', 'Internacionales', n => n.sec === 'Internacional']];
   $('#g-ciudades').innerHTML = COLS.map(([id, nom, f], k) => columna(id, nom, A.filter(f), k)).join('');
 }
 
@@ -854,7 +854,7 @@ function renderB() {
 }
 
 /* ============================ Lado A / Lado B ============================ */
-const MENU_A = [...CIUDADES.map(c => [c.nombre, '#' + c.id]), ['|'], ['Provinciales', '#provinciales'], ['Nacional', '#nacional'], ['Internacional', '#internacional']];   // el pie repite este menú
+const MENU_A = [...CIUDADES.map(c => [c.nombre, '#' + c.id]), ['|'], ['Provinciales', '#provinciales'], ['Nacionales', '#nacional'], ['Internacionales', '#internacional']];   // el pie repite este menú
 const MENU_B = [['Historias', '#b-hero'], ['Opinión', '#opinion'], ['Agenda', '#agenda']];
 let lado = 'A';
 function pintarMenu() {
