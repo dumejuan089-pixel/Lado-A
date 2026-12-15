@@ -101,7 +101,7 @@ async function guardarImagen(env, archivo, nombre) {
 const cuerpoDesdeCopy = n => String(n.copy || '').split(/\n{2,}/).map(p => p.trim())
   .filter(p => p && p !== n.titulo && p !== n.bajada && !/^(#[\p{L}\p{N}_]+\s*)+$/u.test(p) && !/^deslizá/i.test(p)).join('\n\n');
 const publica = n => ({ id: n.id, creada: n.creada, titulo: n.titulo, bajada: n.bajada, seccion: n.seccion, ciudad: n.ciudad,
-  foto: n.foto, placa: n.placa, placas: n.placas || (n.placa ? [n.placa] : []), cuerpo: n.cuerpo || cuerpoDesdeCopy(n), autor: n.firma || 'Redacción LADO A', vistas: 0 });
+  foto: n.foto, video: n.video || null, placa: n.placa, placas: n.placas || (n.placa ? [n.placa] : []), cuerpo: n.cuerpo || cuerpoDesdeCopy(n), autor: n.firma || 'Redacción LADO A', vistas: 0 });
 
 /* ---------------------------- Meta (Instagram y Facebook) ---------------------------- */
 function estadoMeta(env, req) {
@@ -138,9 +138,19 @@ function meta(env, igToken) {
     for (let i = 0; i < 20; i++) {
       const s = await llamar('GET', id, { fields: 'status_code' });
       if (s.status_code === 'FINISHED') return;
-      if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error('Instagram no pudo procesar la imagen.');
+      if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error('Instagram no pudo procesar el archivo.');
       await pausa(i < 3 ? 1000 : 2500);
     }
+  }
+  /* Los videos tardan más en procesarse: hasta 4 minutos */
+  async function esperarVideo(id) {
+    for (let i = 0; i < 80; i++) {
+      const s = await llamar('GET', id, { fields: 'status_code' });
+      if (s.status_code === 'FINISHED') return;
+      if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error('Instagram no pudo procesar el video.');
+      await pausa(3000);
+    }
+    throw new Error('Instagram sigue procesando el video. Probá de nuevo en unos minutos.');
   }
   const enlace = async id => { try { return (await llamar('GET', id, { fields: 'permalink' })).permalink || ''; } catch { return ''; } };
   const ig = env.INSTAGRAM_USER_ID, pagina = env.FACEBOOK_PAGE_ID;
@@ -155,6 +165,12 @@ function meta(env, igToken) {
       fotos.forEach((id, i) => { params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
       const j = await llamar('POST', `${pagina}/feed`, params, 'fb');
       return { id: j.id, url: `https://www.facebook.com/${j.id}`, fotos: fotos.length };
+    },
+    async reel(video_url, copy, cover_url) {
+      const p = { media_type: 'REELS', video_url, caption: copy || '', share_to_feed: 'true' };
+      if (cover_url) p.cover_url = cover_url;
+      const c = await llamar('POST', `${ig}/media`, p); await esperarVideo(c.id);
+      const id = await publicar(c.id); return { id, url: await enlace(id), video: true };
     },
     async instagram(urls, copy, historia) {
       if (historia) {
@@ -276,8 +292,8 @@ async function api(req, env, ruta) {
     const redes = estadoMeta(env, req);
     if (!redes.instagram) return json({ error: 'Instagram no está conectado.' }, 400);
     if (!redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
-    const urls = (n.placas || [n.placa]).filter(Boolean).map(p => redes.urlPublica + p);
-    try { n.instagram = await meta(env, await tokenInstagram(env)).instagram(urls, n.copy || '', n.formato === '9:16'); }
+    const urls = (n.placas || [n.placa]).filter(Boolean).map(p => redes.urlPublica + p), M = meta(env, await tokenInstagram(env));
+    try { n.instagram = n.video ? await M.reel(redes.urlPublica + n.video, n.copy || '', urls[0]) : await M.instagram(urls, n.copy || '', n.formato === '9:16'); }
     catch (e) { n.instagram = { error: e.message }; }
     await guardarNotas(env, lista);
     return n.instagram.error ? json({ error: n.instagram.error }, 502) : json({ ok: true, instagram: n.instagram });
@@ -312,7 +328,16 @@ export default {
       if (ruta.startsWith('/subidas/')) {
         const { value, metadata } = await env.DATOS.getWithMetadata('img:' + ruta.slice(9), 'arrayBuffer');
         if (!value) return new Response('No existe.', { status: 404 });
-        return new Response(value, { headers: { 'content-type': (metadata && metadata.tipo) || 'image/jpeg', 'cache-control': 'public, max-age=2592000', ...seguridad } });
+        const cab = { 'content-type': (metadata && metadata.tipo) || 'image/jpeg', 'cache-control': 'public, max-age=2592000', 'accept-ranges': 'bytes', ...seguridad };
+        /* Los videos se piden por partes (Range): Safari y el iPhone lo necesitan para reproducir */
+        const rango = (req.headers.get('range') || '').match(/^bytes=(\d*)-(\d*)$/), total = value.byteLength;
+        if (rango && (rango[1] || rango[2])) {
+          let ini = rango[1] ? Number(rango[1]) : total - Number(rango[2]), fin = rango[1] && rango[2] ? Number(rango[2]) : total - 1;
+          ini = Math.max(0, ini); fin = Math.min(fin, total - 1);
+          if (ini > fin) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}` } });
+          return new Response(value.slice(ini, fin + 1), { status: 206, headers: { ...cab, 'content-range': `bytes ${ini}-${fin}/${total}`, 'content-length': String(fin - ini + 1) } });
+        }
+        return new Response(value, { headers: cab });
       }
       if (ruta.startsWith('/assets/')) {
         const a = asset(ruta.slice(1));

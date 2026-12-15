@@ -120,6 +120,9 @@ body.lado-a .nav{display:none}
 /* ============================ Foto con el corte de la A ============================ */
 .corte{position:relative;margin:0;overflow:hidden;background:var(--papel)}
 .corte img,.corte svg,.corte canvas{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.corte .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(20,20,20,.72);box-shadow:0 0 0 3px #FF9A00;z-index:1}
+.corte .play::before{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+.nota-video{margin:0 auto 28px;max-width:560px}.nota-video video{display:block;width:100%;aspect-ratio:4/5;background:#141414}
 .corte::after{content:"";position:absolute;left:-1px;right:-1px;top:72%;height:var(--cut,12px);background:var(--bg)}
 .tab{position:absolute;left:0;top:calc(72% + var(--cut,12px) / 2);transform:translateY(-50%);z-index:1;background:var(--naranja);color:var(--tinta);font:700 10.5px/1 var(--s);letter-spacing:.08em;text-transform:uppercase;padding:10px 12px}
 
@@ -696,7 +699,7 @@ function arte(tipo, seed = 0) {
   return `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Imagen ilustrativa">${b}</svg>`;
 }
 function media(n, seed = 0) {
-  if (n.img) return `<img src="${esc(n.img)}" alt="${esc(n.titulo)}" loading="lazy">`;
+  if (n.img) return `<img src="${esc(n.img)}" alt="${esc(n.titulo)}" loading="lazy">${n.video ? '<span class="play" aria-label="Video"></span>' : ''}`;
   return arte(n.arte, seed);
 }
 const href = n => `#nota/${encodeURIComponent(n.id)}`;
@@ -732,7 +735,7 @@ async function cargarNotas() {
   try {
     const r = await fetch('/api/notas', { cache:'no-store' });
     if (r.ok) { servidor = true; reales = (await r.json()).map(n => ({ id:n.id, sec:n.seccion || 'Noticias', ciudad:n.ciudad || '', titulo:n.titulo, bajada:n.bajada,
-      img:n.foto || n.placa, placa:n.placa, placas:n.placas || [], cuerpo:n.cuerpo, autor:n.autor, vistas:n.vistas || 0, min:(Date.now() - new Date(n.creada)) / 60000,
+      img:n.foto || n.placa, video:n.video || null, placa:n.placa, placas:n.placas || [], cuerpo:n.cuerpo, autor:n.autor, vistas:n.vistas || 0, min:(Date.now() - new Date(n.creada)) / 60000,
       lado:(n.seccion === 'Opinión' || n.seccion === 'Historias') ? 'B' : 'A', opinion:n.seccion === 'Opinión', real:true })); }
   } catch (e) {}
   usandoEjemplos = CONFIG.ejemplos === 'siempre' || (CONFIG.ejemplos !== 'nunca' && !reales.length);
@@ -990,7 +993,7 @@ function abrirNota(id) {
         <a href="https://wa.me/?text=${txt}" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
         <button type="button" id="copiar" aria-label="Copiar enlace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
       </div></div>
-    ${n.opinion ? '' : `<figure class="nota-fig"><div class="corte">${media(n, 1)}<span class="tab">${esc(n.sec)}</span></div><figcaption>${n.img ? (n.ejemplo ? 'Epígrafe: qué muestra la foto y quién la tomó.' : '') : 'Imagen ilustrativa.'}</figcaption></figure>`}
+    ${n.video ? `<figure class="nota-video"><video src="${esc(n.video)}" poster="${esc(n.placa || n.img || '')}" controls playsinline preload="metadata"></video></figure>` : n.opinion ? '' : `<figure class="nota-fig"><div class="corte">${media(n, 1)}<span class="tab">${esc(n.sec)}</span></div><figcaption>${n.img ? (n.ejemplo ? 'Epígrafe: qué muestra la foto y quién la tomó.' : '') : 'Imagen ilustrativa.'}</figcaption></figure>`}
     <div class="cuerpo">${n.real ? (parrafos(n.cuerpo) || '') : GUIA}</div>
     ${(n.placas || []).length > 1 ? `<section class="car-nota" aria-labelledby="h-car"><h2 class="sec" id="h-car">Las ${n.placas.length} placas de esta nota</h2>
       <div class="car-fila">${n.placas.map((src, i) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="Placa ${i + 1} de ${n.placas.length}" loading="lazy"></a>`).join('')}</div></section>` : ''}`;
