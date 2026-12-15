@@ -203,6 +203,49 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
   .top .logo-svg{height:24px}
   .plantillas{gap:5px}
 }
+/* ===================== Cotizador ===================== */
+.cz{max-width:1180px;margin:0 auto;padding:26px 20px 80px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.cz h1{font:700 26px/1.1 var(--f);margin:0 0 6px}.cz .cz-sub{color:var(--suave);font-size:13.5px;margin:0 0 18px}
+.cz-caja{background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.cz-caja h2{font:700 13px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.cz-caja h2 i{width:10px;height:10px;background:var(--naranja);display:inline-block}
+.cz-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cz-pack{appearance:none;text-align:left;border:1.5px solid var(--linea);background:#fff;border-radius:10px;padding:12px;cursor:pointer;font:13px/1.35 var(--f)}
+.cz-pack b{display:block;font-size:15px}.cz-pack span{display:block;color:var(--suave);font-size:12px;margin:4px 0 8px}.cz-pack em{font-style:normal;font-weight:700;font-size:16px}
+.cz-pack[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:#fff}.cz-pack[aria-pressed="true"] span{color:#BDB7AE}
+.cz-op{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #EFECE6;cursor:pointer}
+.cz-op:first-of-type{border-top:0}
+.cz-op .t{flex:1;min-width:0}.cz-op .t b{display:block;font-size:14px}.cz-op .t small{display:block;color:var(--suave);font-size:12px;margin-top:2px}
+.cz-op .pr{font-weight:700;white-space:nowrap;font-size:14px}
+.cz-op input[type=radio]{width:20px;height:20px;accent-color:var(--tinta);flex:none}
+.cz-op.on{background:linear-gradient(90deg,#FFF4E3,transparent)}
+.cz-cant{display:flex;align-items:center;gap:6px;flex:none}
+.cz-cant button{appearance:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--linea);background:#fff;font:700 17px/1 var(--f);cursor:pointer}
+.cz-cant button:disabled{opacity:.35;cursor:default}
+.cz-cant output{min-width:18px;text-align:center;font-weight:700}
+.cz-fila{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.cz input[type=date],.cz input[type=number],.cz input[type=tel]{width:100%;background:var(--campo);border:1px solid var(--linea);border-radius:8px;padding:11px 12px;outline:none}
+.cz-plazos{display:flex;gap:6px;flex-wrap:wrap}
+.cz-plazos button{appearance:none;flex:1;min-width:70px;border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:9px 6px;font:700 13px var(--f);cursor:pointer}
+.cz-plazos button small{display:block;font-weight:400;font-size:11px;color:var(--suave)}
+.cz-plazos button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}.cz-plazos button[aria-pressed="true"] small{color:#FFB84D}
+.cz-res{position:sticky;top:76px;background:var(--tinta);color:#fff;border-radius:14px;padding:18px}
+.cz-res h2{font:700 13px var(--f);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;color:var(--naranja)}
+.cz-lin{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px solid #2E2E2E}
+.cz-lin span:last-child{white-space:nowrap}.cz-lin.desc span:last-child{color:#7FD6A0}.cz-lin.inc{color:#BDB7AE}
+.cz-vacio{color:#9A948B;font-size:13px;margin:4px 0 10px}
+.cz-tot{margin-top:12px;padding-top:10px;border-top:2px solid var(--naranja)}
+.cz-tot .cz-lin{border:0}
+.cz-grande{font:700 30px/1.05 var(--f);margin:8px 0 2px}.cz-grande small{font-size:13px;font-weight:400;color:#BDB7AE}
+.cz-total-contrato{font-size:13.5px;color:#E8E4DD}
+.cz-ahorro{display:inline-block;margin-top:8px;background:var(--naranja);color:var(--tinta);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.cz-sug{margin-top:12px;background:#2A2A2A;border-radius:10px;padding:10px 12px;font-size:13px}.cz-sug button{margin-top:8px}
+.cz-acc{display:grid;gap:8px;margin-top:16px}
+.cz-acc .btn{width:100%}
+.cz-iva{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;cursor:pointer}.cz-iva input{width:18px;height:18px;accent-color:var(--naranja)}
+.cz details summary{cursor:pointer;font:700 13px var(--f);letter-spacing:.06em}
+@media (max-width:600px){.top .pestanas{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.top .pestanas::-webkit-scrollbar{display:none}.top .quien{display:none}.top .etiqueta-top{display:none}}
+@media (max-width:900px){.cz{grid-template-columns:1fr}.cz-res{position:static}.cz-packs{grid-template-columns:1fr}.cz-fila{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="v-noticia">
@@ -231,6 +274,7 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
     <nav class="pestanas" role="tablist">
       <button role="tab" aria-selected="true" data-pestana="armar">Nueva publicación</button>
       <button role="tab" aria-selected="false" data-pestana="publicadas" id="tab-publicadas">Publicadas</button>
+      <button role="tab" aria-selected="false" data-pestana="cotizador">Cotizador</button>
     </nav>
     <div class="top-der">
       <span class="insignia" id="insignia" hidden>SIN CONEXIÓN</span>
@@ -373,6 +417,55 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
   <section class="lista" id="publicadas" hidden>
     <h1>Publicadas</h1>
     <div id="lista-publicadas"></div>
+  </section>
+
+  <section class="cz" id="cotizador" hidden>
+    <div>
+      <h1>Cotizador</h1>
+      <p class="cz-sub">Elegí lo que quiere el cliente y el sistema calcula el precio, los descuentos y arma el presupuesto o el contrato para imprimir. Precios por mes, sin IVA</p>
+      <div class="cz-caja"><h2><i></i>Packs</h2><div class="cz-packs" id="cz-packs"></div></div>
+      <div id="cz-catalogo"></div>
+      <div class="cz-caja"><h2><i></i>Plazo del contrato</h2><div class="cz-plazos" id="cz-plazos"></div>
+        <div class="cz-fila" style="margin-top:14px">
+          <label class="campo"><span>Empieza el</span><input type="date" id="cz-inicio"></label>
+          <label class="campo"><span>Descuento extra <em>%, opcional</em></span><input type="number" id="cz-extra" min="0" max="50" step="1" value="0" inputmode="numeric"></label>
+        </div>
+      </div>
+      <div class="cz-caja"><h2><i></i>Datos del cliente</h2>
+        <div class="cz-fila">
+          <label class="campo"><span>Nombre o razón social</span><input type="text" id="cz-c-nombre"></label>
+          <label class="campo"><span>CUIT o DNI</span><input type="text" id="cz-c-cuit" inputmode="numeric"></label>
+          <label class="campo"><span>Negocio o marca</span><input type="text" id="cz-c-marca"></label>
+          <label class="campo"><span>Teléfono</span><input type="tel" id="cz-c-tel"></label>
+          <label class="campo"><span>Domicilio</span><input type="text" id="cz-c-dom"></label>
+          <label class="campo"><span>Ciudad</span><select id="cz-c-ciudad"><option>Río Grande</option><option>Ushuaia</option><option>Tolhuin</option></select></label>
+        </div>
+        <label class="campo"><span>Observaciones <em>opcional, salen en el contrato</em></span><textarea id="cz-obs" rows="2"></textarea></label>
+      </div>
+      <div class="cz-caja"><details id="cz-ladoa"><summary>Datos de LADO A para el contrato</summary>
+        <p class="cz-sub" style="margin-top:10px">Se completan una sola vez y quedan guardados en este dispositivo</p>
+        <div class="cz-fila">
+          <label class="campo"><span>Razón social</span><input type="text" id="cz-l-nombre" placeholder="Ej.: Juan Pérez"></label>
+          <label class="campo"><span>CUIT</span><input type="text" id="cz-l-cuit"></label>
+          <label class="campo"><span>Domicilio</span><input type="text" id="cz-l-dom"></label>
+          <label class="campo"><span>Quién firma</span><input type="text" id="cz-l-firma"></label>
+          <label class="campo"><span>Alias o CBU para transferir</span><input type="text" id="cz-l-cbu"></label>
+          <label class="campo"><span>Teléfono o WhatsApp</span><input type="text" id="cz-l-tel"></label>
+        </div>
+      </details></div>
+    </div>
+    <aside class="cz-res" aria-live="polite">
+      <h2>Resumen</h2>
+      <div id="cz-lineas"></div>
+      <div id="cz-totales"></div>
+      <div id="cz-sug"></div>
+      <label class="cz-iva"><input type="checkbox" id="cz-iva" checked> Sumar IVA (21 %)</label>
+      <div class="cz-acc">
+        <button class="btn btn-naranja" id="cz-contrato" type="button">Imprimir contrato</button>
+        <button class="btn btn-borde" id="cz-presupuesto" type="button">Imprimir presupuesto</button>
+        <button class="btn btn-borde btn-chico" id="cz-limpiar" type="button" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #444">Empezar de nuevo</button>
+      </div>
+    </aside>
   </section>
 </div>
 
@@ -813,8 +906,8 @@ $('#lista-publicadas').addEventListener('click', async e => {
 });
 $$('.pestanas button').forEach(b => b.addEventListener('click', () => {
   $$('.pestanas button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-  const pub = b.dataset.pestana === 'publicadas';
-  $('#armar').hidden = pub; $('#publicadas').hidden = !pub;
+  const k = b.dataset.pestana, pub = k === 'publicadas';
+  $('#armar').hidden = k !== 'armar'; $('#publicadas').hidden = !pub; $('#cotizador').hidden = k !== 'cotizador';
   if (pub) cargarPublicadas();
 }));
 
@@ -871,6 +964,211 @@ Placas.listo().then(async () => {
   if (primeraVez || !servidor) cargarFoto(FOTO_EJEMPLO, 0);
   document.documentElement.dataset.listo = '1';
 });
+/* ===================== Cotizador ===================== */
+/* Precios por mes, sin IVA. Para cambiar un precio, cambiá el número acá */
+const CZ_CATALOGO = [
+  { g:'Pantallas LED', id:'pant', uno:true, ops:[
+    ['pant-g', 'Pantalla grande (5 × 4 m)', 'Spot de 6 segundos · 300 salidas por día, 9.000 por mes', 120000],
+    ['pant-c', 'Pantalla chica (3 × 3 m)', 'Spot de 6 segundos · 300 salidas por día, 9.000 por mes', 50000],
+    ['pant-2', 'Las dos pantallas', 'Spot de 6 segundos · 300 salidas por día en cada una', 170000]] },
+  { g:'Radio · programa LADO A', id:'radio', uno:true, ops:[
+    ['radio-1', '1 salida por programa', 'Spot en el programa de radio LADO A', 50000],
+    ['radio-2', '2 salidas por programa', 'Spot en el programa de radio LADO A', 100000],
+    ['radio-3', '3 salidas por programa', 'Spot en el programa de radio LADO A', 150000]] },
+  { g:'Web · portada', id:'webp', ops:[
+    ['w-central', 'Banner central', '1180 × 120 · debajo del logo, a todo lo ancho', 100000, 1],
+    ['w-chico', 'Banner chico', '300 × 100 · debajo de "Último momento" (hay 3)', 50000, 3],
+    ['w-mediano', 'Banner mediano', '580 × 300 · debajo de las secciones (hay 2)', 50000, 2],
+    ['w-lateral', 'Banner de Lo más leído', '300 × 250 · al costado de las últimas noticias', 60000, 1],
+    ['w-medio', 'Banner del medio', '970 × 90 · entre "Las últimas noticias" y "Todas las noticias"', 80000, 1],
+    ['w-abajo', 'Banner de abajo', '970 × 90 · al pie de la página', 100000, 1]] },
+  { g:'Web · noticias', id:'webn', ops:[
+    ['n-especial', 'Banner especial', '300 × 600 · al costado de todas las noticias', 70000, 1],
+    ['n-noticia', 'Banner de noticia', '300 × 250 · al costado de todas las noticias (hay 2)', 50000, 2],
+    ['n-cuadrado', 'Banner cuadrado de noticia', '300 × 300 · al costado de todas las noticias', 50000, 1]] },
+  { g:'Redes · Instagram y Facebook', id:'redes', ops:[
+    ['redes', '2 publicaciones por mes', 'Promociones, ofertas o videos en @ladoa.tdf', 150000, 4]] },
+];
+const CZ_PACKS = [
+  { id:'arranque', n:'Pack Arranque', para:'Para empezar a aparecer', precio:210000, items:{ 'w-chico':1, 'redes':1, radio:'radio-1' } },
+  { id:'visibilidad', n:'Pack Visibilidad', para:'Pantalla, radio, web y redes', precio:290000, items:{ pant:'pant-c', 'w-mediano':1, radio:'radio-2', 'redes':1 } },
+  { id:'todo', n:'Pack Todo LADO A', para:'Lo máximo en todos los soportes', precio:470000, items:{ pant:'pant-2', 'w-central':1, radio:'radio-3', 'redes':1 } },
+];
+const CZ_PLAZOS = [[1, 0], [3, 10], [6, 15], [12, 20]];
+const CZ_IVA = 0.21;
+const czPlata = n => '$' + Math.round(n).toLocaleString('es-AR');
+const czOp = id => { for (const g of CZ_CATALOGO) for (const o of g.ops) if (o[0] === id) return { g, o }; return null; };
+let CZ = { uno:{}, cant:{}, pack:'', meses:1 };
+
+function czLineas() {
+  const L = [];
+  for (const g of CZ_CATALOGO) {
+    if (g.uno) { const id = CZ.uno[g.id]; if (id) { const { o } = czOp(id); L.push({ id, g:g.g, n:o[1], d:o[2], u:o[3], c:1 }); } }
+    else for (const o of g.ops) { const c = CZ.cant[o[0]] || 0; if (c) L.push({ id:o[0], g:g.g, n:o[1], d:o[2], u:o[3], c }); }
+  }
+  return L;
+}
+const czCumple = (p, uno, cant) => Object.entries(p.items).every(([k, v]) => typeof v === 'string' ? uno[k] === v : (cant[k] || 0) >= v);
+const czValorPack = p => Object.entries(p.items).reduce((s, [k, v]) => s + (typeof v === 'string' ? czOp(v).o[3] : czOp(k).o[3] * v), 0);
+function czCalculo() {
+  const L = czLineas(), lista = L.reduce((s, l) => s + l.u * l.c, 0);
+  const pack = CZ_PACKS.find(p => p.id === CZ.pack);
+  const descPack = pack ? czValorPack(pack) - pack.precio : 0;
+  const pctPlazo = (CZ_PLAZOS.find(x => x[0] === CZ.meses) || [1, 0])[1];
+  const trasPack = lista - descPack, descPlazo = Math.round(trasPack * pctPlazo / 100);
+  const pctExtra = Math.min(50, Math.max(0, Number($('#cz-extra').value) || 0));
+  const descExtra = Math.round((trasPack - descPlazo) * pctExtra / 100);
+  const neto = trasPack - descPlazo - descExtra, conIva = $('#cz-iva').checked;
+  const iva = conIva ? Math.round(neto * CZ_IVA) : 0, mensual = neto + iva;
+  return { L, lista, pack, descPack, pctPlazo, descPlazo, pctExtra, descExtra, neto, conIva, iva, mensual, total: mensual * CZ.meses, ahorro: lista - neto };
+}
+function czDibujarCatalogo() {
+  $('#cz-packs').innerHTML = CZ_PACKS.map(p => `<button type="button" class="cz-pack" data-pack="${p.id}" aria-pressed="${CZ.pack === p.id}"><b>${p.n}</b><span>${p.para}</span><em>${czPlata(p.precio)}</em> <small>/mes</small></button>`).join('');
+  $('#cz-catalogo').innerHTML = CZ_CATALOGO.map(g => `<div class="cz-caja"><h2><i></i>${g.g}</h2>${g.uno
+    ? [['', 'No', 'Sin ' + g.g.split(' ')[0].toLowerCase(), 0]].concat(g.ops).map(o => `<label class="cz-op${CZ.uno[g.id] === o[0] || (!CZ.uno[g.id] && !o[0]) ? ' on' : ''}"><input type="radio" name="cz-${g.id}" value="${o[0]}" data-grupo="${g.id}"${(CZ.uno[g.id] || '') === o[0] ? ' checked' : ''}><span class="t"><b>${o[1]}</b>${o[2] ? `<small>${o[2]}</small>` : ''}</span><span class="pr">${o[3] ? czPlata(o[3]) : ''}</span></label>`).join('')
+    : g.ops.map(o => { const c = CZ.cant[o[0]] || 0; return `<div class="cz-op${c ? ' on' : ''}"><span class="t"><b>${o[1]}</b><small>${o[2]}</small></span><span class="pr">${czPlata(o[3])}${o[4] > 1 ? '<small style="display:block;font-weight:400;font-size:11px;color:var(--suave)">cada uno</small>' : ''}</span>
+      <span class="cz-cant"><button type="button" data-menos="${o[0]}" aria-label="Sacar uno"${c ? '' : ' disabled'}>−</button><output>${c}</output><button type="button" data-mas="${o[0]}" aria-label="Agregar uno"${c >= o[4] ? ' disabled' : ''}>+</button></span></div>`; }).join('')}</div>`).join('');
+  $('#cz-plazos').innerHTML = CZ_PLAZOS.map(([m, d]) => `<button type="button" data-meses="${m}" aria-pressed="${CZ.meses === m}">${m === 1 ? '1 mes' : m + ' meses'}<small>${d ? d + ' % menos' : 'sin descuento'}</small></button>`).join('');
+}
+function czDibujarResumen() {
+  const r = czCalculo();
+  if (r.pack && !czCumple(r.pack, CZ.uno, CZ.cant)) { CZ.pack = ''; czDibujarCatalogo(); return czDibujarResumen(); }
+  $('#cz-lineas').innerHTML = r.L.length ? r.L.map(l => `<div class="cz-lin"><span>${l.c > 1 ? l.c + ' × ' : ''}${l.n}</span><span>${czPlata(l.u * l.c)}</span></div>`).join('') : '<p class="cz-vacio">Todavía no elegiste nada. Tocá un pack o marcá lo que quiere el cliente</p>';
+  if (!r.L.length) { $('#cz-totales').innerHTML = ''; $('#cz-sug').innerHTML = ''; return; }
+  $('#cz-totales').innerHTML = `<div class="cz-tot">
+    ${r.descPack ? `<div class="cz-lin desc"><span>Descuento ${r.pack.n}</span><span>−${czPlata(r.descPack)}</span></div>` : ''}
+    ${r.descPlazo ? `<div class="cz-lin desc"><span>Contrato de ${CZ.meses} meses (−${r.pctPlazo} %)</span><span>−${czPlata(r.descPlazo)}</span></div>` : ''}
+    ${r.descExtra ? `<div class="cz-lin desc"><span>Descuento extra (−${r.pctExtra} %)</span><span>−${czPlata(r.descExtra)}</span></div>` : ''}
+    <div class="cz-lin"><span>Subtotal por mes</span><span>${czPlata(r.neto)}</span></div>
+    ${r.conIva ? `<div class="cz-lin inc"><span>IVA 21 %</span><span>${czPlata(r.iva)}</span></div>` : ''}
+    <div class="cz-grande">${czPlata(r.mensual)} <small>por mes${r.conIva ? ', con IVA' : ', sin IVA'}</small></div>
+    ${CZ.meses > 1 ? `<div class="cz-total-contrato">Total del contrato (${CZ.meses} meses): <b>${czPlata(r.total)}</b></div>` : ''}
+    ${r.ahorro > 0 ? `<span class="cz-ahorro">Ahorra ${czPlata(r.ahorro)} por mes (${Math.round(r.ahorro / r.lista * 100)} %)</span>` : ''}</div>`;
+  /* Si lo elegido ya incluye un pack, lo sugiere */
+  const sug = !CZ.pack && CZ_PACKS.filter(p => czCumple(p, CZ.uno, CZ.cant)).sort((a, b) => (czValorPack(b) - b.precio) - (czValorPack(a) - a.precio))[0];
+  $('#cz-sug').innerHTML = sug ? `<div class="cz-sug">Lo que eligió incluye el <b>${sug.n}</b>: ahorra ${czPlata(czValorPack(sug) - sug.precio)} más por mes<br><button type="button" class="btn btn-naranja btn-chico" data-pack="${sug.id}">Aplicar ${sug.n}</button></div>` : '';
+}
+function czRefrescar() { czDibujarCatalogo(); czDibujarResumen(); czGuardar(); }
+function czAplicarPack(id) {
+  if (CZ.pack === id) { CZ.pack = ''; return czRefrescar(); }
+  const p = CZ_PACKS.find(x => x.id === id);
+  Object.entries(p.items).forEach(([k, v]) => { if (typeof v === 'string') CZ.uno[k] = v; else CZ.cant[k] = Math.max(CZ.cant[k] || 0, v); });
+  CZ.pack = id; czRefrescar();
+}
+$('#cotizador').addEventListener('click', e => {
+  const t = e.target.closest('[data-pack],[data-mas],[data-menos],[data-meses]'); if (!t) return;
+  if (t.dataset.pack) return czAplicarPack(t.dataset.pack);
+  if (t.dataset.meses) { CZ.meses = Number(t.dataset.meses); return czRefrescar(); }
+  const id = t.dataset.mas || t.dataset.menos, max = czOp(id).o[4];
+  CZ.cant[id] = Math.min(max, Math.max(0, (CZ.cant[id] || 0) + (t.dataset.mas ? 1 : -1))); czRefrescar();
+});
+$('#cotizador').addEventListener('change', e => {
+  if (e.target.dataset.grupo) { CZ.uno[e.target.dataset.grupo] = e.target.value; return czRefrescar(); }
+  if (/^cz-l-/.test(e.target.id)) czGuardarLadoA();
+  czDibujarResumen(); czGuardar();
+});
+$('#cz-extra').addEventListener('input', () => { czDibujarResumen(); czGuardar(); });
+const CZ_CLIENTE = ['nombre', 'cuit', 'marca', 'tel', 'dom', 'ciudad'], CZ_LADOA = ['nombre', 'cuit', 'dom', 'firma', 'cbu', 'tel'];
+function czGuardar() { try { localStorage.setItem('ladoa_cotizador', JSON.stringify({ CZ, extra:$('#cz-extra').value, iva:$('#cz-iva').checked, inicio:$('#cz-inicio').value, obs:$('#cz-obs').value, c:Object.fromEntries(CZ_CLIENTE.map(k => [k, $('#cz-c-' + k).value])) })); } catch (e) {} }
+function czGuardarLadoA() { try { localStorage.setItem('ladoa_datos_contrato', JSON.stringify(Object.fromEntries(CZ_LADOA.map(k => [k, $('#cz-l-' + k).value])))); } catch (e) {} }
+$('#cotizador').addEventListener('input', e => { if (/^cz-c-|^cz-obs/.test(e.target.id)) czGuardar(); if (/^cz-l-/.test(e.target.id)) czGuardarLadoA(); });
+function czCargar() {
+  const hoy = new Date(); $('#cz-inicio').value = new Date(hoy.getFullYear(), hoy.getMonth() + (hoy.getDate() > 20 ? 1 : 0), hoy.getDate() > 20 ? 1 : hoy.getDate()).toISOString().slice(0, 10);
+  try { const l = JSON.parse(localStorage.getItem('ladoa_datos_contrato') || '{}'); CZ_LADOA.forEach(k => { if (l[k]) $('#cz-l-' + k).value = l[k]; }); if (!l.nombre) $('#cz-ladoa').open = true; } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem('ladoa_cotizador') || 'null'); if (s) { CZ = Object.assign({ uno:{}, cant:{}, pack:'', meses:1 }, s.CZ); $('#cz-extra').value = s.extra || 0; $('#cz-iva').checked = s.iva !== false; if (s.inicio) $('#cz-inicio').value = s.inicio; $('#cz-obs').value = s.obs || ''; CZ_CLIENTE.forEach(k => { if (s.c && s.c[k]) $('#cz-c-' + k).value = s.c[k]; }); } } catch (e) {}
+  czDibujarCatalogo(); czDibujarResumen();
+}
+$('#cz-limpiar').addEventListener('click', () => {
+  if (!confirm('¿Borrar esta cotización y empezar una nueva?')) return;
+  CZ = { uno:{}, cant:{}, pack:'', meses:1 }; $('#cz-extra').value = 0; $('#cz-obs').value = ''; CZ_CLIENTE.forEach(k => { if (k !== 'ciudad') $('#cz-c-' + k).value = ''; });
+  czRefrescar();
+});
+
+/* ---------- impresión: presupuesto y contrato ---------- */
+const czEsc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const czFecha = iso => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d).toLocaleDateString('es-AR', { day:'numeric', month:'long', year:'numeric' }); };
+function czFin(iso, meses) { const [a, m, d] = iso.split('-').map(Number); const f = new Date(a, m - 1 + meses, d - 1); return f.toLocaleDateString('es-AR', { day:'numeric', month:'long', year:'numeric' }); }
+const czLetras = (() => {
+  const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+  const D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+  const C = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+  const menos1000 = n => { if (n === 100) return 'cien'; const c = Math.floor(n / 100), r = n % 100; const dec = r < 30 ? U[r] : D[Math.floor(r / 10)] + (r % 10 ? ' y ' + U[r % 10] : ''); return [C[c], dec].filter(Boolean).join(' '); };
+  return n => { n = Math.round(n); if (!n) return 'cero'; const mill = Math.floor(n / 1e6), miles = Math.floor(n % 1e6 / 1000), r = n % 1000; const p = [];
+    if (mill) p.push(mill === 1 ? 'un millón' : menos1000(mill).replace(/uno$/, 'un') + ' millones'); if (miles) p.push(miles === 1 ? 'mil' : menos1000(miles).replace(/uno$/, 'ún') + ' mil'); if (r) p.push(menos1000(r));
+    return p.join(' '); };
+})();
+function czDocumento(tipo) {
+  const r = czCalculo();
+  if (!r.L.length) return aviso('Elegí al menos un espacio de publicidad');
+  const c = Object.fromEntries(CZ_CLIENTE.map(k => [k, $('#cz-c-' + k).value.trim()])), l = Object.fromEntries(CZ_LADOA.map(k => [k, $('#cz-l-' + k).value.trim()]));
+  if (tipo === 'contrato' && !c.nombre) { aviso('Completá el nombre del cliente'); $('#cz-c-nombre').focus(); return; }
+  const raya = '<span class="raya"></span>', v = (x, alt = raya) => x ? czEsc(x) : alt;
+  const inicio = $('#cz-inicio').value || new Date().toISOString().slice(0, 10), hoy = new Date().toISOString().slice(0, 10);
+  const nro = hoy.replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 900) + 100);
+  const tabla = `<table><thead><tr><th>Espacio</th><th>Cant.</th><th>Precio por mes</th></tr></thead><tbody>
+    ${r.L.map(x => `<tr><td><b>${czEsc(x.n)}</b><small>${czEsc(x.g)} · ${czEsc(x.d)}</small></td><td>${x.c}</td><td>${czPlata(x.u * x.c)}</td></tr>`).join('')}</tbody>
+    <tfoot>${r.descPack ? `<tr><td colspan="2">Descuento ${czEsc(r.pack.n)}</td><td>−${czPlata(r.descPack)}</td></tr>` : ''}
+    ${r.descPlazo ? `<tr><td colspan="2">Descuento por contrato de ${CZ.meses} meses (${r.pctPlazo} %)</td><td>−${czPlata(r.descPlazo)}</td></tr>` : ''}
+    ${r.descExtra ? `<tr><td colspan="2">Descuento especial (${r.pctExtra} %)</td><td>−${czPlata(r.descExtra)}</td></tr>` : ''}
+    <tr><td colspan="2">Subtotal por mes</td><td>${czPlata(r.neto)}</td></tr>
+    ${r.conIva ? `<tr><td colspan="2">IVA 21 %</td><td>${czPlata(r.iva)}</td></tr>` : ''}
+    <tr class="tot"><td colspan="2">Total por mes${r.conIva ? ' (IVA incluido)' : ' (sin IVA)'}</td><td>${czPlata(r.mensual)}</td></tr>
+    ${CZ.meses > 1 ? `<tr class="tot2"><td colspan="2">Total del contrato · ${CZ.meses} meses</td><td>${czPlata(r.total)}</td></tr>` : ''}</tfoot></table>`;
+  const cab = `<header><div class="logo">${M.logo({ color:'#141414', plana:true })}</div><div class="der"><b>${tipo === 'contrato' ? 'CONTRATO DE PUBLICIDAD' : 'PRESUPUESTO'}</b><br>N.º ${nro}<br>${czFecha(hoy)}</div></header>`;
+  const meses = CZ.meses === 1 ? 'un (1) mes' : `${czLetras(CZ.meses)} (${CZ.meses}) meses`;
+  let cuerpo;
+  if (tipo === 'presupuesto') {
+    cuerpo = `${cab}<h1>Presupuesto de publicidad</h1>
+      <p class="para">Para: <b>${v(c.nombre, '—')}</b>${c.marca ? ' · ' + czEsc(c.marca) : ''}${c.tel ? ' · Tel. ' + czEsc(c.tel) : ''}</p>
+      <p class="para">Plazo: ${CZ.meses === 1 ? '1 mes' : CZ.meses + ' meses'}, desde el ${czFecha(inicio)}</p>${tabla}
+      <div class="notas"><p>Precios en pesos argentinos. Presupuesto válido por 15 días.</p><p>El diseño de las piezas para web y redes está incluido. Las piezas se aprueban antes de salir.</p><p>Pago por mes adelantado, por transferencia${l.cbu ? ' al alias/CBU ' + czEsc(l.cbu) : ''}.</p>
+      ${$('#cz-obs').value.trim() ? `<p>${czEsc($('#cz-obs').value.trim())}</p>` : ''}</div>
+      <footer><b>ladoanoticias.com.ar</b> · @ladoa.tdf${l.tel ? ' · ' + czEsc(l.tel) : ''}</footer>`;
+  } else {
+    let n = 0; const cl = t => `<p class="cl"><b>${['PRIMERA', 'SEGUNDA', 'TERCERA', 'CUARTA', 'QUINTA', 'SEXTA', 'SÉPTIMA', 'OCTAVA', 'NOVENA', 'DÉCIMA', 'UNDÉCIMA'][n++]}.</b> ${t}</p>`;
+    cuerpo = `${cab}<h1>Contrato de publicidad</h1>
+      <p>En la ciudad de ${czEsc(c.ciudad)}, provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur, a los ${czFecha(hoy)}, entre <b>${v(l.nombre)}</b>, CUIT ${v(l.cuit)}, con domicilio en ${v(l.dom)}, titular del medio <b>LADO A</b>, en adelante <b>"LADO A"</b>, por una parte; y <b>${v(c.nombre)}</b>, CUIT/DNI ${v(c.cuit)}, con domicilio en ${v(c.dom)}${c.marca ? `, que anuncia como <b>${czEsc(c.marca)}</b>` : ''}, en adelante <b>"EL ANUNCIANTE"</b>, por la otra, acuerdan celebrar el presente contrato de publicidad, sujeto a las siguientes cláusulas:</p>
+      ${cl('<u>Objeto.</u> LADO A se compromete a difundir la publicidad de EL ANUNCIANTE en los siguientes espacios, con las características que se detallan:')}
+      ${tabla}
+      ${cl(`<u>Plazo.</u> El contrato tiene una duración de ${meses}, desde el ${czFecha(inicio)} hasta el ${czFin(inicio, CZ.meses)}. Al vencer, podrá renovarse de común acuerdo por escrito.`)}
+      ${cl(`<u>Precio.</u> EL ANUNCIANTE pagará la suma de <b>${czPlata(r.mensual)}</b> (pesos ${czLetras(r.mensual)}) por mes${r.conIva ? ', IVA incluido' : ', más IVA si corresponde'}${CZ.meses > 1 ? `, lo que hace un total de <b>${czPlata(r.total)}</b> por todo el contrato` : ''}.`)}
+      ${cl(`<u>Forma de pago.</u> El pago se hace por mes adelantado, del 1 al 10 de cada mes, por transferencia bancaria${l.cbu ? ` al alias/CBU <b>${czEsc(l.cbu)}</b>` : ''}. LADO A entregará el comprobante correspondiente. La falta de pago en término permite a LADO A suspender la difusión hasta que se regularice.`)}
+      ${CZ.meses > 3 ? cl('<u>Actualización.</u> Los precios se mantienen durante los primeros tres meses. Después, LADO A podrá actualizarlos cada tres meses según la variación del Índice de Precios al Consumidor (IPC) del INDEC, avisando con quince (15) días de anticipación.') : ''}
+      ${cl('<u>Material.</u> EL ANUNCIANTE entregará el material (logos, fotos, textos, videos o audios) con al menos cinco (5) días hábiles de anticipación al inicio. Si no lo tiene, LADO A diseñará las piezas para web y redes sin costo adicional. Toda pieza será aprobada por EL ANUNCIANTE antes de su difusión.')}
+      ${cl('<u>Responsabilidad por el contenido.</u> EL ANUNCIANTE es responsable del contenido de su publicidad, de que sea veraz y de contar con los derechos sobre marcas, imágenes y música que entregue. LADO A podrá rechazar piezas que sean engañosas, ofensivas, discriminatorias o contrarias a la ley.')}
+      ${cl('<u>Interrupciones.</u> Si un espacio no puede difundirse por fallas técnicas, cortes de luz o fuerza mayor, LADO A compensará las salidas o los días perdidos dentro del mismo mes o el siguiente, o descontará la parte proporcional.')}
+      ${cl('<u>Rescisión.</u> Cualquiera de las partes podrá dar por terminado el contrato avisando por escrito con treinta (30) días de anticipación. Si EL ANUNCIANTE rescinde antes de cumplir el plazo, deberá devolver los descuentos por plazo recibidos hasta ese momento.')}
+      ${$('#cz-obs').value.trim() ? cl('<u>Condiciones particulares.</u> ' + czEsc($('#cz-obs').value.trim())) : ''}
+      ${cl(`<u>Domicilios y jurisdicción.</u> Las partes fijan domicilio en los indicados arriba, donde serán válidas las notificaciones. Para cualquier controversia se someten a los tribunales ordinarios del Distrito Judicial ${c.ciudad === 'Ushuaia' ? 'Sur, con asiento en Ushuaia' : 'Norte, con asiento en Río Grande'}.`)}
+      <p>En prueba de conformidad, se firman dos ejemplares de un mismo tenor y a un solo efecto, en el lugar y la fecha indicados.</p>
+      <div class="firmas"><div><span></span>Por LADO A<br><b>${v(l.firma || l.nombre, '')}</b></div><div><span></span>EL ANUNCIANTE<br><b>${v(c.nombre, '')}</b><br>Aclaración y DNI</div></div>
+      <footer><b>ladoanoticias.com.ar</b> · @ladoa.tdf${l.tel ? ' · ' + czEsc(l.tel) : ''}</footer>`;
+  }
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${tipo === 'contrato' ? 'Contrato' : 'Presupuesto'} ${czEsc(c.nombre || '')} · LADO A</title>
+    <link rel="stylesheet" href="${location.origin}/assets/fuentes.css"><link rel="stylesheet" href="${location.origin}/assets/fuentes-texto.css"><style>
+    @page{size:A4;margin:16mm 17mm}*{box-sizing:border-box}body{margin:0;font:10.5pt/1.5 Inter,Arial,sans-serif;color:#141414;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #141414;padding-bottom:4mm;margin-bottom:6mm}
+    header .logo svg{height:12mm;width:auto}header .der{font:9.5pt/1.4 'Courier Prime',monospace;text-align:right}
+    h1{font:700 20pt/1.1 'Courier Prime',monospace;margin:0 0 4mm}p{margin:0 0 3mm;text-align:justify}.para{text-align:left}
+    .cl u{text-decoration:none;font-weight:700}
+    table{width:100%;border-collapse:collapse;margin:2mm 0 5mm;font-size:9.5pt;break-inside:avoid}th{text-align:left;font:700 8.5pt 'Courier Prime',monospace;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid #141414;padding:1.5mm 2mm}
+    td{padding:2mm;border-bottom:1px solid #E3DFD8;vertical-align:top}td small{display:block;color:#77716A;font-size:8.3pt}
+    th:nth-child(2),td:nth-child(2){text-align:center;width:14mm}th:last-child,td:last-child{text-align:right;white-space:nowrap;width:34mm}
+    tfoot td{border-bottom:0;padding:1.2mm 2mm;text-align:right}tfoot td:first-child{text-align:right;color:#4A4640}
+    tfoot .tot td{font:700 12pt 'Courier Prime',monospace;color:#141414;border-top:2px solid #FF9A00;padding-top:2.5mm}tfoot .tot2 td{font-weight:700;color:#141414}
+    .raya{display:inline-block;min-width:45mm;border-bottom:1px solid #141414;height:1em;vertical-align:baseline}
+    .notas{margin-top:6mm;font-size:9.5pt;color:#3A3732;border-left:3px solid #FF9A00;padding-left:4mm}
+    .firmas{display:grid;grid-template-columns:1fr 1fr;gap:20mm;margin-top:22mm;text-align:center;font-size:9.5pt;break-inside:avoid}.firmas span{display:block;border-top:1px solid #141414;margin-bottom:2mm}
+    footer{margin-top:10mm;padding-top:3mm;border-top:1px solid #E3DFD8;font:9pt 'Courier Prime',monospace;color:#4A4640}footer b{color:#C96A00}
+    </style></head><body>${cuerpo}</body></html>`;
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(f);
+  f.onload = async () => { try { await f.contentDocument.fonts.ready; } catch (e) {} setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 300); };
+  f.srcdoc = html;
+}
+$('#cz-contrato').addEventListener('click', () => czDocumento('contrato'));
+$('#cz-presupuesto').addEventListener('click', () => czDocumento('presupuesto'));
+czCargar();
 </script>
 </body>
 </html>
