@@ -370,6 +370,8 @@ a:hover .mini-f img{transform:scale(1.05)}
 .pub-vacio small{font:400 11px/1 var(--s);letter-spacing:.06em}
 .pub[data-pub-grupo="pie"],.pub[data-pub-grupo="portada-2"]{--w-pc:970px;--r-pc:970/90;--w-cel:320px;--r-cel:320/100}
 .pub[data-pub-grupo="portada-1"]{--w-pc:none;--r-pc:480/250;--w-cel:none;--r-cel:480/250}
+.pub[data-pub-grupo="portada-1"] .pub-fila{max-width:none}
+.mast .pub[data-pub-grupo="central"]{grid-column:1/-1;width:100%;max-width:none;margin:6px 0 0;padding:0;--w-pc:none;--r-pc:1180/120;--w-cel:none;--r-cel:320/100}
 .pub-fila.dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pub[data-pub-grupo="lateral"]{--w-pc:300px;--r-pc:300/250;--w-cel:300px;--r-cel:300/250;padding:0;margin:26px 0 0}
 .pub[data-pub-grupo="pie"]{margin:10px auto 40px}
@@ -485,6 +487,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   <div class="wrap mast-in">
     <a class="logo" href="#" id="logo" aria-label="LADO A, ir a la portada"></a>
     <p class="lema" id="lema">Noticias de Tierra del Fuego AIAS<span class="cursor" aria-hidden="true"></span></p>
+    <div class="pub" data-pub-grupo="central"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="central" href="#"></a></div>
     <div class="lados" role="tablist" aria-label="Elegí el lado">
       <button role="tab" aria-selected="true" data-lado="A"><span class="k">A</span><span>Lado A<small>Noticias</small></span></button>
       <button role="tab" aria-selected="false" data-lado="B"><span class="k">B</span><span>Lado B<small>Historias y opinión</small></span></button>
@@ -711,7 +714,7 @@ function item(n) { return `<a class="item" href="${href(n)}"><span class="kicker
 
 /* ============================ Datos ============================ */
 /* ---------- Publicidad: banners cargados en /api/banners ({ espacio: { img, url, alt } }) ---------- */
-const MEDIDAS_PUB = { 'superior-1':'300 × 100', 'superior-2':'300 × 100', 'superior-3':'300 × 100', 'portada-1a':'480 × 250', 'portada-1b':'480 × 250', lateral:'300 × 250',
+const MEDIDAS_PUB = { central:'1180 × 120 · celular 320 × 100', 'superior-1':'300 × 100', 'superior-2':'300 × 100', 'superior-3':'300 × 100', 'portada-1a':'580 × 300', 'portada-1b':'580 × 300', lateral:'300 × 250',
   'portada-2':'970 × 90 · celular 320 × 100', 'nota-1':'300 × 250', 'nota-2':'300 × 600', 'nota-3':'300 × 250', 'nota-4':'300 × 300', pie:'970 × 90 · celular 320 × 100' };
 async function publicidad() {
   let B = {};
