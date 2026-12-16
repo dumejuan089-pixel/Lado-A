@@ -367,7 +367,35 @@
     credito(ctx, { x:0, y:0, w:W, h:H * .55 }, S);
   }
 
-  var TPL = { noticia:noticia, urgente:urgente, cita:cita, dato:dato, texto:texto, simple:simple, festejo:festejo };
+  /* FOTO SOLA: para las páginas de un carrusel que son solo fotos. La foto ocupa toda la placa,
+     Si la foto es nuestra (S.propia = 'si'), lleva la marca de agua: el logo de LADO A chiquito y «Prensa LADO A».
+     Si es de otro, no lleva marca: solo el crédito que se escriba. */
+  function foto(ctx, W, H, f, o) {
+    var S = o.S, m = f.m, story = H > 1600;
+    ctx.fillStyle = C.tinta; ctx.fillRect(0, 0, W, H);
+    if (o.foto) cubrir(ctx, o.foto, o.vista, { x:0, y:0, w:W, h:H }, o.alRegistrar);
+    else {
+      fuente(ctx, 400, 26); ctx.fillStyle = '#6E6A64'; ctx.textAlign = 'center';
+      ctx.fillText('[ ACÁ VA LA FOTO ]', W / 2, H * .45); ctx.textAlign = 'start';
+    }
+    var d = story ? 34 : 28, yb = H - (story ? 250 : 44);        // en historias, arriba de la barra de respuestas
+    var propia = S.propia === 'si', cred = propia ? 'Prensa LADO A' : (S.credito || '').trim();
+    if (!propia && !cred) return;                                // foto de otro sin crédito: limpia, sin marca
+    var g = ctx.createLinearGradient(0, yb - d - 110, 0, H);      // sombra suave abajo para que se lean el logo y el crédito
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, propia ? 'rgba(0,0,0,.5)' : 'rgba(0,0,0,.35)');
+    ctx.fillStyle = g; ctx.fillRect(0, yb - d - 110, W, H - (yb - d - 110));
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 10;
+    if (propia) {                                                 // marca de agua solo en las fotos nuestras
+      M.dibujarLogo(ctx, m, yb - d, d, C.blanco);
+      rotulo(ctx, cred, W - m, Math.round(yb - d / 2 + CAP * 17 / 2), 17, C.blanco, 700, 'right');
+    } else {                                                      // foto de otro: solo el crédito, como lo escribieron
+      fuente(ctx, 400, 18); ctx.fillStyle = C.blanco; ctx.textAlign = 'right';
+      ctx.fillText(cred, W - m, Math.round(yb - d / 2 + 6)); ctx.textAlign = 'start';
+    }
+    ctx.restore();
+  }
+
+  var TPL = { noticia:noticia, urgente:urgente, cita:cita, dato:dato, texto:texto, simple:simple, festejo:festejo, foto:foto };
 
   /* opts: { tpl, fmt, S, foto, vista:{zoom,fx,fy}, escala, alRegistrar } */
   function render(ctx, opts) {
@@ -393,7 +421,7 @@
   }
   window.Placas = {
     render:render, listo:listo, hoy:hoy, alto:function (fmt) { return (F[fmt] || F['4:5']).H; },
-    FORMATOS:F, COLORES:C, PLANTILLAS:['noticia', 'urgente', 'cita', 'dato', 'texto', 'simple', 'festejo'],
+    FORMATOS:F, COLORES:C, PLANTILLAS:['noticia', 'urgente', 'cita', 'dato', 'texto', 'simple', 'festejo', 'foto'],
     SECCIONES:['Provinciales', 'Política nacional', 'Economía nacional', 'Internacional', 'Policiales', 'Sociedad', 'Deportes', 'Cultura', 'Servicios', 'Opinión', 'Historias'],
     CIUDADES:['Río Grande', 'Ushuaia', 'Tolhuin']
   };

@@ -41,7 +41,7 @@ const rutaRedaccion = env => {
   const r = String(env.REDACCION_RUTA || '').trim().replace(/^\/+|\/+$/g, '');
   return /^[A-Za-z0-9_-]{3,60}$/.test(r) && !['api', 'assets', 'subidas', 'nota'].includes(r.toLowerCase()) ? '/' + r : '/redaccion';
 };
-const urlPublica = (env, req) => String(env.PUBLIC_URL || new URL(req.url).origin).replace(/\/+$/, '');
+const urlPublica = (env, req) => String(env.PUBLIC_URL || (req ? new URL(req.url).origin : '')).replace(/\/+$/, '');
 
 /* ---------------------------- sesiones ---------------------------- */
 async function clave(env) {
@@ -229,6 +229,30 @@ async function nota(req, env, id) {
 }
 
 /* ---------------------------- API ---------------------------- */
+const MAX_COPY_IG = 2200;               // límite de Instagram y Facebook para el texto de la publicación
+const MAX_COPY = 20000, MAX_CUERPO = 60000;   // en la web el texto puede ser mucho más largo
+/* Manda una nota ya guardada a Instagram y Facebook. Devuelve la nota con los resultados. */
+async function difundir(env, req, n, destinos) {
+  const redes = estadoMeta(env, req), copy = n.copy || '';
+  const urls = (n.placas || [n.placa]).filter(Boolean).map(p => redes.urlPublica + p), M = meta(env, await tokenInstagram(env));
+  const largo = copy.length > MAX_COPY_IG ? `El texto tiene ${copy.length} caracteres y Instagram y Facebook aceptan hasta ${MAX_COPY_IG}. Acortá el copy (el texto completo puede ir en la web).` : '';
+  if (destinos.facebook) { try { if (largo) throw new Error(largo); n.facebook = await M.facebook(urls, copy); } catch (e) { n.facebook = { error: e.message }; } }
+  if (destinos.instagram) {
+    try { if (largo) throw new Error(largo); n.instagram = n.video ? await M.reel(redes.urlPublica + n.video, copy, urls[0]) : await M.instagram(urls, copy, n.formato === '9:16'); }
+    catch (e) { n.instagram = { error: e.message }; }
+  }
+  return n;
+}
+/* Fecha programada válida: entre 2 minutos y 60 días desde ahora */
+function fechaProgramada(v) {
+  if (!v) return null;
+  const t = Date.parse(v);
+  if (!Number.isFinite(t)) throw new Error('La fecha programada no es válida.');
+  if (t < Date.now() + 2 * 60 * 1000) throw new Error('La hora programada tiene que ser al menos 2 minutos después de ahora.');
+  if (t > Date.now() + 60 * 24 * 60 * 60 * 1000) throw new Error('Se puede programar hasta 60 días adelante.');
+  return new Date(t).toISOString();
+}
+
 async function publicarNota(req, env, usuario) {
   let b, archivos = [], foto = null;
   const tipo = req.headers.get('content-type') || '';
@@ -236,12 +260,15 @@ async function publicarNota(req, env, usuario) {
   const fd = await req.formData();
   try { b = JSON.parse(fd.get('datos') || '{}'); } catch { return json({ error: 'Datos inválidos.' }, 400); }
   archivos = fd.getAll('placa'); foto = fd.get('foto');
-  const destinos = b.destinos || {}, copy = limpiarTexto(b.copy, 2200), titulo = limpiarTexto(b.titulo, 220);
+  const destinos = b.destinos || {}, copy = limpiarTexto(b.copy, MAX_COPY), titulo = limpiarTexto(b.titulo, 300);
   if (!titulo) return json({ error: 'Falta el título.' }, 400);
   if ((copy.match(/#[\p{L}\p{N}_]+/gu) || []).length > 30) return json({ error: 'Instagram acepta hasta 30 hashtags.' }, 400);
   if (!destinos.web && !destinos.instagram && !destinos.facebook) return json({ error: 'Elegí al menos un destino.' }, 400);
+  if ((destinos.instagram || destinos.facebook) && copy.length > MAX_COPY_IG) return json({ error: `El copy tiene ${copy.length} caracteres y Instagram y Facebook aceptan hasta ${MAX_COPY_IG}. Acortalo y poné el texto largo en «Texto completo para la web».` }, 400);
   if (!archivos.length) return json({ error: 'Falta la placa.' }, 400);
   if (archivos.length > MAX_PLACAS) return json({ error: `Una publicación puede tener hasta ${MAX_PLACAS} placas.` }, 400);
+  let programada;
+  try { programada = fechaProgramada(b.programada); } catch (e) { return json({ error: e.message }, 400); }
   const redes = estadoMeta(env, req);
   if ((destinos.instagram || destinos.facebook) && !redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
   const id = nuevoId();
@@ -251,14 +278,57 @@ async function publicarNota(req, env, usuario) {
     for (let i = 0; i < archivos.length; i++) placas.push(await guardarImagen(env, archivos[i], archivos.length > 1 ? `${id}-placa-${i + 1}` : `${id}-placa`));
     fotoUrl = foto && typeof foto !== 'string' ? await guardarImagen(env, foto, id + '-foto') : placas[0];
   } catch (e) { return json({ error: e.message }, 400); }
-  const n = { id, creada: new Date().toISOString(), autor: usuario, titulo, bajada: limpiarTexto(b.bajada, 400), seccion: limpiarTexto(b.seccion, 40),
-    ciudad: limpiarTexto(b.ciudad, 40), copy, cuerpo: limpiarTexto(b.cuerpo, 20000), plantilla: limpiarTexto(b.plantilla, 20), formato: limpiarTexto(b.formato, 8),
+  let n = { id, creada: programada || new Date().toISOString(), autor: usuario, titulo, bajada: limpiarTexto(b.bajada, 600), seccion: limpiarTexto(b.seccion, 40),
+    ciudad: limpiarTexto(b.ciudad, 40), copy, cuerpo: limpiarTexto(b.cuerpo, MAX_CUERPO), plantilla: limpiarTexto(b.plantilla, 20), formato: limpiarTexto(b.formato, 8),
     placa: placas[0], placas, foto: fotoUrl, web: Boolean(destinos.web), facebook: null, instagram: null };
-  const urls = placas.map(p => redes.urlPublica + p), M = meta(env, await tokenInstagram(env));
-  if (destinos.facebook) { try { n.facebook = await M.facebook(urls, copy); } catch (e) { n.facebook = { error: e.message }; } }
-  if (destinos.instagram) { try { n.instagram = await M.instagram(urls, copy, n.formato === '9:16'); } catch (e) { n.instagram = { error: e.message }; } }
+  if (programada) {                     // queda guardada y sale sola a la hora elegida
+    n.web = false;
+    n.programada = { cuando: programada, web: Boolean(destinos.web), instagram: Boolean(destinos.instagram), facebook: Boolean(destinos.facebook) };
+  } else n = await difundir(env, req, n, destinos);
   const lista = await leerNotas(env); lista.unshift(n); await guardarNotas(env, lista);
   return json({ ok: true, nota: n });
+}
+async function editarNota(req, env, id, usuario) {
+  if (!(req.headers.get('content-type') || '').includes('multipart/form-data')) return json({ error: 'Actualizá la Redacción (recargá la página) y probá de nuevo.' }, 400);
+  const fd = await req.formData(); let b;
+  try { b = JSON.parse(fd.get('datos') || '{}'); } catch { return json({ error: 'Datos inválidos.' }, 400); }
+  const titulo = limpiarTexto(b.titulo, 300);
+  if (!titulo) return json({ error: 'Falta el título.' }, 400);
+  const foto = fd.get('foto');
+  let fotoUrl = null;
+  if (foto && typeof foto !== 'string') {
+    try { fotoUrl = await guardarImagen(env, foto, `${id}-foto-${Date.now().toString(36)}`); } catch (e) { return json({ error: e.message }, 400); }
+  }
+  const lista = await leerNotas(env), n = lista.find(x => x.id === id);
+  if (!n) return json({ error: 'No encontramos esa nota.' }, 404);
+  Object.assign(n, { titulo, bajada: limpiarTexto(b.bajada, 600), seccion: limpiarTexto(b.seccion, 40) || n.seccion, ciudad: limpiarTexto(b.ciudad, 40), cuerpo: limpiarTexto(b.cuerpo, MAX_CUERPO) });
+  if (fotoUrl) { n.foto = fotoUrl; n.foco = null; }
+  n.editada = { cuando: new Date().toISOString(), por: usuario };
+  await guardarNotas(env, lista);
+  return json({ ok: true, nota: n });
+}
+/* Publica una nota programada (la llama el cron o el botón «Publicar ahora») */
+async function salirProgramada(env, req, n) {
+  const p = n.programada; delete n.programada;
+  n.creada = new Date().toISOString();
+  if (p.web) n.web = true;
+  return difundir(env, req, n, p);
+}
+/* Cada 5 minutos: publica las notas programadas cuya hora ya llegó.
+   Primero las marca como «saliendo» y guarda, para que otra corrida no las publique dos veces. */
+async function revisarProgramadas(env) {
+  let lista = await leerNotas(env);
+  const ahora = Date.now(), toca = lista.filter(n => n.programada && !n.programada.saliendo && Date.parse(n.programada.cuando) <= ahora);
+  if (!toca.length) return;
+  const marca = Date.now();
+  toca.forEach(n => { n.programada.saliendo = marca; });
+  await guardarNotas(env, lista);
+  for (const n of toca) await salirProgramada(env, null, n);
+  /* Se vuelve a leer la lista para no pisar cambios hechos mientras tanto, y se ponen arriba las que salieron */
+  lista = await leerNotas(env);
+  const ids = new Set(toca.map(n => n.id));
+  lista = toca.concat(lista.filter(n => !ids.has(n.id)));
+  await guardarNotas(env, lista);
 }
 
 async function api(req, env, ruta) {
@@ -281,9 +351,22 @@ async function api(req, env, ruta) {
   }
   if (ruta === '/api/logout' && metodo === 'POST') return json({ ok: true }, 200, { 'set-cookie': cookie('', 0) });
   if (!usuario) return json({ error: 'Tenés que iniciar sesión.' }, 401);
-  if (ruta === '/api/publicaciones' && metodo === 'GET') return json((await leerNotas(env)).slice(0, 60), 200, { 'cache-control': 'no-store' });
+  if (ruta === '/api/publicaciones' && metodo === 'GET') return json((await leerNotas(env)).slice(0, 100).map(n => ({ ...n, cuerpoWeb: n.cuerpo || cuerpoDesdeCopy(n) })), 200, { 'cache-control': 'no-store' });
+  /* Editar una nota en la web (en Instagram y Facebook no se puede cambiar lo publicado) */
+  const me = ruta.match(/^\/api\/notas\/([^/]+)\/editar$/);
+  if (me && metodo === 'POST') return editarNota(req, env, decodeURIComponent(me[1]), usuario);
   if (ruta === '/api/publicar' && metodo === 'POST') return publicarNota(req, env, usuario);
   /* Publicar en Instagram una nota que ya está cargada (placas y copy guardados) */
+  /* Notas programadas: publicar ya o cancelar (vuelve a borrador fuera de la web) */
+  const mp = ruta.match(/^\/api\/notas\/([^/]+)\/(ya|cancelar)$/);
+  if (mp && metodo === 'POST') {
+    let lista = await leerNotas(env); const n = lista.find(x => x.id === decodeURIComponent(mp[1]));
+    if (!n || !n.programada) return json({ error: 'Esa nota no está programada.' }, 404);
+    if (mp[2] === 'cancelar') { lista = lista.filter(x => x !== n); await guardarNotas(env, lista); return json({ ok: true }); }
+    await salirProgramada(env, req, n);
+    lista = [n].concat(lista.filter(x => x !== n)); await guardarNotas(env, lista);
+    return json({ ok: true, nota: n });
+  }
   const mi = ruta.match(/^\/api\/notas\/([^/]+)\/instagram$/);
   if (mi && metodo === 'POST') {
     const lista = await leerNotas(env), n = lista.find(x => x.id === decodeURIComponent(mi[1]));
@@ -292,9 +375,7 @@ async function api(req, env, ruta) {
     const redes = estadoMeta(env, req);
     if (!redes.instagram) return json({ error: 'Instagram no está conectado.' }, 400);
     if (!redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
-    const urls = (n.placas || [n.placa]).filter(Boolean).map(p => redes.urlPublica + p), M = meta(env, await tokenInstagram(env));
-    try { n.instagram = n.video ? await M.reel(redes.urlPublica + n.video, n.copy || '', urls[0]) : await M.instagram(urls, n.copy || '', n.formato === '9:16'); }
-    catch (e) { n.instagram = { error: e.message }; }
+    await difundir(env, req, n, { instagram: true });
     await guardarNotas(env, lista);
     return n.instagram.error ? json({ error: n.instagram.error }, 502) : json({ ok: true, instagram: n.instagram });
   }
@@ -318,7 +399,11 @@ async function renovarInstagram(env) {
 }
 
 export default {
-  async scheduled(evento, env, ctx) { ctx.waitUntil(renovarInstagram(env)); },
+  async scheduled(evento, env, ctx) {
+    /* Dos crons: cada 5 minutos (programadas) y uno semanal (renovar el token de Instagram) */
+    if (evento.cron === '17 9 * * 1') ctx.waitUntil(renovarInstagram(env));
+    else ctx.waitUntil(revisarProgramadas(env));
+  },
   async fetch(req, env) {
     const u = new URL(req.url);
     if (u.hostname.startsWith('www.')) { u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }

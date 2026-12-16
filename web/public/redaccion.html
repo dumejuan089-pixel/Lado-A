@@ -132,7 +132,7 @@ input[type=range]{flex:1;accent-color:var(--naranja);height:28px}
 .seg button small{display:block;font:400 11px var(--f);opacity:.85;margin-top:2px}
 .seg button[aria-checked="true"]{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .seg + .seg,.seg + .campo,.campo + .seg{margin-top:12px}
-.plantillas{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:12px}
+.plantillas{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
 .plantillas button{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
 .plantillas canvas{width:100%;height:auto;display:block;box-shadow:0 0 0 1px var(--linea);background:#fff;transition:box-shadow .15s}
 .plantillas span{font:700 11px/1.1 var(--f);color:var(--suave)}
@@ -140,7 +140,7 @@ input[type=range]{flex:1;accent-color:var(--naranja);height:28px}
 .plantillas [aria-checked="true"] span{color:var(--tinta)}
 [data-ver]{display:none}
 .v-noticia [data-ver~="noticia"].rango,.v-urgente [data-ver~="urgente"].rango,.v-cita [data-ver~="cita"].rango,.v-dato [data-ver~="dato"].rango,.v-texto [data-ver~="texto"].rango,.v-festejo [data-ver~="festejo"].rango{display:flex}
-.v-noticia [data-ver~="noticia"],.v-urgente [data-ver~="urgente"],.v-cita [data-ver~="cita"],.v-dato [data-ver~="dato"],.v-texto [data-ver~="texto"],.v-simple [data-ver~="simple"],.v-festejo [data-ver~="festejo"]{display:block}
+.v-noticia [data-ver~="noticia"],.v-urgente [data-ver~="urgente"],.v-cita [data-ver~="cita"],.v-dato [data-ver~="dato"],.v-texto [data-ver~="texto"],.v-simple [data-ver~="simple"],.v-festejo [data-ver~="festejo"],.v-foto [data-ver~="foto"]{display:block}
 .solo-una[hidden]{display:none !important}
 .contador{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:6px}
 .contador .mal{color:var(--error);font-weight:700}
@@ -169,6 +169,10 @@ summary{cursor:pointer;font:700 12.5px var(--f);color:var(--suave)}
 .marcas{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .marca{font:700 11px var(--f);padding:6px 9px;border-radius:999px;background:#F1EFEB;color:var(--suave);text-decoration:none}
 .marca.ok{background:#E9F5EE;color:var(--ok)}
+.marca.prog{background:#FFF1DC;color:#8A5200}
+.cuando{margin-top:14px}
+.cuando input[type=datetime-local]{width:100%;margin-top:10px;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;box-sizing:border-box}
+#cuenta-copy.aviso{color:#8A5200}
 .marca.mal{background:#F6EDEC;color:var(--error)}
 .vacio{color:var(--suave);padding:30px 0}
 
@@ -176,6 +180,7 @@ summary{cursor:pointer;font:700 12.5px var(--f);color:var(--suave)}
 dialog{border:0;border-radius:16px;padding:28px;width:min(440px,calc(100vw - 32px));box-shadow:0 40px 100px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(4px)}
 dialog h2{margin:0 0 16px;font:700 20px var(--f)}
+dialog.editar{width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto}
 .estado{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
 .estado:last-of-type{border-bottom:0}
 .estado .ic{width:22px;height:22px;flex:none;display:grid;place-items:center}
@@ -329,8 +334,14 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
           <button role="radio" data-valor="marco">Con marco blanco</button>
           <button role="radio" data-valor="sangre">A sangre</button>
         </div>
+        <div data-ver="foto" style="margin-top:12px"><span class="pista" style="display:block;margin:0 0 6px">¿De quién es la foto?</span>
+          <div class="seg" role="radiogroup" data-clave="propia">
+            <button role="radio" data-valor="no">De otro medio o archivo<small>sin marca de agua</small></button>
+            <button role="radio" data-valor="si">Nuestra<small>logo + Prensa LADO A</small></button>
+          </div></div>
+        <p class="pista" id="pista-foto-sola" hidden>Foto sola: la foto ocupa toda la placa, sin texto. Si es nuestra, lleva el logo de LADO A chiquito y «Prensa LADO A». Si es de otro, no lleva marca de agua: poné abajo el crédito.</p>
         <p class="pista" id="pista-sin-foto" hidden>Esta plantilla no lleva foto. Si cargás una, queda guardada para esta página.</p>
-        <p class="pista">Arrastrá la foto en la vista previa para encuadrarla. Que la línea blanca del corte no pase por una cara. Si elegís varias fotos juntas, cada una suma una página al carrusel.</p>
+        <p class="pista">Arrastrá la foto en la vista previa para encuadrarla. Que la línea blanca del corte no pase por una cara. Si elegís varias fotos juntas, la primera va en esta página y cada una de las demás suma una página de «Foto sola» al carrusel.</p>
         <label class="campo" style="margin-top:12px"><span>Crédito de la foto <em>opcional</em></span><input type="text" data-clave="credito" placeholder="Foto: Gentileza"></label>
       </div>
 
@@ -390,10 +401,10 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
       <div class="paso" data-solo-servidor>
         <h2><i>04</i> COPY</h2>
         <label class="campo"><span>Texto de la publicación <button class="btn btn-borde btn-chico" type="button" id="armar-copy" style="min-height:30px;padding:0 12px">Armar automático</button></span>
-          <textarea data-clave="copy" id="copy" rows="7" placeholder="Escribí el texto que acompaña la placa en Instagram y Facebook"></textarea></label>
-        <div class="contador"><span id="cuenta-copy">0 / 2200</span><span id="cuenta-hash">0 / 30 hashtags</span></div>
-        <details><summary>Texto completo para la web (opcional)</summary>
-          <label class="campo" style="margin-top:10px"><span>Cuerpo de la nota</span><textarea data-clave="cuerpo" rows="8" placeholder="Si lo dejás vacío, en la web se muestra el copy"></textarea></label>
+          <textarea data-clave="copy" id="copy" rows="7" maxlength="20000" placeholder="Escribí el texto que acompaña la placa en Instagram y Facebook"></textarea></label>
+        <div class="contador"><span id="cuenta-copy">0 / 2200 en Instagram</span><span id="cuenta-hash">0 / 30 hashtags</span></div>
+        <details><summary>Texto completo para la web (opcional, sin límite práctico)</summary>
+          <label class="campo" style="margin-top:10px"><span>Cuerpo de la nota <em id="cuenta-cuerpo">hasta 60.000 caracteres</em></span><textarea data-clave="cuerpo" rows="8" maxlength="60000" placeholder="Si lo dejás vacío, en la web se muestra el copy"></textarea></label>
         </details>
       </div>
 
@@ -403,6 +414,16 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
           <label class="destino" id="d-instagram"><input type="checkbox" data-destino="instagram"><span><b>Instagram</b><small id="d-ig-txt">Feed</small></span><span class="pill">CONECTADO</span></label>
           <label class="destino" id="d-facebook"><input type="checkbox" data-destino="facebook"><span><b>Facebook</b><small id="d-fb-txt">Página</small></span><span class="pill">CONECTADO</span></label>
           <label class="destino" id="d-web"><input type="checkbox" data-destino="web" checked><span><b>Web de LADO A</b><small>Portada y sección</small></span><span class="pill">LISTO</span></label>
+        </div>
+        <div class="cuando">
+          <div class="seg" role="radiogroup" id="cuando">
+            <button role="radio" data-cuando="ya" aria-checked="true">Publicar ahora</button>
+            <button role="radio" data-cuando="prog" aria-checked="false">Programar</button>
+          </div>
+          <div id="cuando-prog" hidden>
+            <input type="datetime-local" id="cuando-fecha" aria-label="Día y hora de publicación">
+            <p class="pista" style="margin:8px 0 0">Hora de Tierra del Fuego. Sale sola a esa hora (con hasta 5 minutos de diferencia), aunque cierres la Redacción. La ves en «Publicadas» y la podés adelantar o cancelar.</p>
+          </div>
         </div>
       </div>
 
@@ -469,6 +490,27 @@ dialog h2{margin:0 0 16px;font:700 20px var(--f)}
   </section>
 </div>
 
+<dialog id="editar" class="editar">
+  <h2>Editar en la web</h2>
+  <p class="pista" style="margin:-8px 0 14px">Los cambios se ven en la web. En Instagram y Facebook lo publicado no cambia.</p>
+  <form id="form-editar">
+    <label class="campo"><span>Título</span><textarea name="titulo" rows="2" maxlength="300" required></textarea></label>
+    <label class="campo"><span>Bajada</span><textarea name="bajada" rows="2" maxlength="600"></textarea></label>
+    <div class="dos">
+      <label class="campo"><span>Sección</span><select name="seccion" id="ed-seccion"></select></label>
+      <label class="campo"><span>Ciudad</span><select name="ciudad" id="ed-ciudad"></select></label>
+    </div>
+    <label class="campo"><span>Texto de la nota <em id="ed-cuenta"></em></span><textarea name="cuerpo" rows="12" maxlength="60000"></textarea></label>
+    <p class="pista" style="margin:-4px 0 12px">Un párrafo por bloque, con una línea en blanco entre párrafos. Para un subtítulo, empezá la línea con «## ».</p>
+    <div class="campo"><span>Foto de la web</span>
+      <div class="fila" style="gap:12px;align-items:center"><img id="ed-foto" alt="" style="width:120px;height:80px;object-fit:cover;border-radius:8px;background:#F1EFEB">
+        <button type="button" class="btn btn-borde btn-chico" id="ed-cambiar-foto">Cambiar foto</button><input type="file" id="ed-archivo" accept="image/jpeg,image/png" hidden></div></div>
+    <div class="fila" style="justify-content:flex-end;gap:10px;margin-top:18px">
+      <button type="button" class="btn btn-borde" id="ed-cancelar">Cancelar</button>
+      <button type="submit" class="btn btn-tinta" id="ed-guardar">Guardar cambios</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="progreso">
   <h2 id="progreso-titulo">Publicando…</h2>
   <div id="progreso-lista"></div>
@@ -492,7 +534,7 @@ const GUARDADO = 'ladoa-redaccion-v2';
 const MAX_PAGINAS = 10;
 const COMUNES = ['fmt', 'seccion', 'ciudad', 'conFecha', 'copy', 'cuerpo'];   // valen para toda la publicación
 const BASE_PAGINA = { tpl:'simple', marco:'marco', tamTitulo:'1', posTexto:'izq', letraTitulo:'maquina', titulo:'', bajada:'', etiqueta:'Último momento', hora:'', cita:'', autor:'', cargo:'',
-  numero:'', dato:'', fuente:'', textoTitulo:'', textoCuerpo:'', pagina:'', textoSimple:'', credito:'', deslizar:false };
+  numero:'', dato:'', fuente:'', textoTitulo:'', textoCuerpo:'', pagina:'', textoSimple:'', credito:'', propia:'no', deslizar:false };
 const EJEMPLO = {
   comun:{ fmt:'4:5', seccion:'Policiales', ciudad:'Río Grande', conFecha:true, copy:'', cuerpo:'' },
   paginas:[Object.assign({}, BASE_PAGINA, { tpl:'noticia', titulo:'Título de la nota' })]
@@ -503,7 +545,8 @@ const PLANTILLA_NUEVA = {
   dato:{ numero:'73%', dato:'Acá va qué mide el número y por qué importa' },
   texto:{ textoTitulo:'Lo que se sabe', textoCuerpo:'- Primer dato clave.\n- Segundo dato.\n- Tercer dato.' },
   simple:{ textoSimple:'Escribí acá el texto de esta página.' },
-  festejo:{ titulo:'¡Somos campeones!', posTexto:'izq', letraTitulo:'maquina' }
+  festejo:{ titulo:'¡Somos campeones!', posTexto:'izq', letraTitulo:'maquina' },
+  foto:{}
 };
 let D = JSON.parse(JSON.stringify(EJEMPLO));
 let actual = 0;
@@ -545,7 +588,7 @@ async function revisarServidor() {
 
 /* ---------------- placa ---------------- */
 const cv = $('#c'), ctx = cv.getContext('2d');
-const NOMBRES = { noticia:'Noticia', urgente:'Último momento', cita:'Cita', dato:'Dato', texto:'Texto', simple:'Simple', festejo:'Festejo' };
+const NOMBRES = { noticia:'Noticia', urgente:'Último momento', cita:'Cita', dato:'Dato', texto:'Texto', simple:'Simple', festejo:'Festejo', foto:'Foto sola' };
 const SIN_FOTO = t => t === 'dato' || t === 'texto';
 let raf = 0, miniT = 0, tiraT = 0, igT = 0;
 const opciones = (i, extra) => Object.assign({ tpl:D.paginas[i].tpl, fmt:D.comun.fmt, S:estado(i), foto:fotos[i], vista:vistaDe(i) }, extra);
@@ -648,7 +691,7 @@ function sincronizar(forzar) {
   document.body.className = 'v-' + p.tpl;
   $('#armar').classList.toggle('multi', N > 1);
   $$('#plantillas button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.tpl === p.tpl)));
-  $$('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.valor === valor(g.dataset.clave)))));
+  $$('.seg[data-clave]').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.valor === valor(g.dataset.clave)))));
   $$('[data-clave]').forEach(el => {
     if (el.classList.contains('seg')) return;
     const v = valor(el.dataset.clave);
@@ -660,6 +703,7 @@ function sincronizar(forzar) {
   $('#d-fb-txt').textContent = N > 1 ? `Publicación con ${N} fotos` : 'Página';
   $('#op-deslizar').hidden = N > 1;
   $('#pista-sin-foto').hidden = !SIN_FOTO(p.tpl);
+  $('#pista-foto-sola').hidden = p.tpl !== 'foto';
   $$('.h-pag').forEach(el => { el.textContent = N > 1 ? `· página ${actual + 1} de ${N}` : ''; });
   $('#paginas').classList.toggle('una', N < 2);
   $('#pag-mas').innerHTML = N < 2 ? '+ Agregar página <small>(carrusel)</small>' : '+<br>Página';
@@ -673,7 +717,7 @@ function sincronizar(forzar) {
   contarCopy();
 }
 function poner(k, v) { if (COMUNES.includes(k)) D.comun[k] = v; else P()[k] = v; }
-function cambiar(k, v) { poner(k, v); guardar(); dibujar(); if (k === 'copy') contarCopy(); }
+function cambiar(k, v) { poner(k, v); guardar(); dibujar(); if (k === 'copy' || k === 'cuerpo') contarCopy(); }
 $('#plantillas').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const p = P(); if (p.tpl === b.dataset.tpl) return;
@@ -682,7 +726,7 @@ $('#plantillas').addEventListener('click', e => {
   if (p.tpl === 'festejo' && D.comun.fmt !== '9:16') { D.comun.fmt = '9:16'; aviso('Festejo es para historias: el formato pasó a Historia 9:16.'); }
   guardar(); sincronizar(true); dibujar();
 });
-$$('.seg').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; poner(g.dataset.clave, b.dataset.valor); guardar(); sincronizar(); dibujar(); }));
+$$('.seg[data-clave]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; poner(g.dataset.clave, b.dataset.valor); guardar(); sincronizar(); dibujar(); }));
 $$('[data-clave]').forEach(el => {
   if (el.classList.contains('seg')) return;
   el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
@@ -693,7 +737,11 @@ $$('[data-clave]').forEach(el => {
 });
 function contarCopy() {
   const t = D.comun.copy || '', n = t.length, h = (t.match(/#[\p{L}\p{N}_]+/gu) || []).length;
-  $('#cuenta-copy').textContent = `${n} / 2200`; $('#cuenta-copy').className = n > 2200 ? 'mal' : '';
+  const aRedes = $$('[data-destino="instagram"],[data-destino="facebook"]').some(i => i.checked && !i.disabled);
+  $('#cuenta-copy').textContent = `${n} / 2200 en Instagram`;
+  $('#cuenta-copy').className = n > 2200 ? (aRedes ? 'mal' : 'aviso') : '';
+  const nc = (D.comun.cuerpo || '').length;
+  $('#cuenta-cuerpo').textContent = nc ? `${nc.toLocaleString('es-AR')} / 60.000` : 'hasta 60.000 caracteres';
   $('#cuenta-hash').textContent = `${h} / 30 hashtags`; $('#cuenta-hash').className = h > 30 ? 'mal' : '';
 }
 const hashtag = t => '#' + String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '');
@@ -702,6 +750,7 @@ function tituloDe(p) {
   if (p.tpl === 'cita') return (p.cita || '').trim() ? `“${p.cita.trim()}”${(p.autor || '').trim() ? ', dijo ' + p.autor.trim() : ''}` : '';
   if (p.tpl === 'dato') return `${(p.numero || '').trim()} ${(p.dato || '').trim()}`.trim();
   if (p.tpl === 'texto') return (p.textoTitulo || '').trim();
+  if (p.tpl === 'foto') return '';
   if (p.tpl === 'simple') return recortar(((p.textoSimple || '').trim().split('\n')[0] || '').trim(), 180);
   return (p.titulo || '').trim();
 }
@@ -736,9 +785,9 @@ function cargarArchivos(lista) {
   if (!imgs.length) return;
   cargarFoto(URL.createObjectURL(imgs[0]), actual, imgs.length === 1);
   const lugar = MAX_PAGINAS - D.paginas.length, extra = imgs.slice(1, 1 + lugar);
-  extra.forEach(f => cargarFoto(URL.createObjectURL(f), agregarPagina(paginaNueva({ tpl:'simple' })), false));
+  extra.forEach(f => cargarFoto(URL.createObjectURL(f), agregarPagina(paginaNueva({ tpl:'foto' })), false));
   if (extra.length) { guardar(); armarTira(); sincronizar(); }
-  if (imgs.length > 1) aviso(imgs.length - 1 > lugar ? `${LIMITE} Quedaron afuera ${imgs.length - 1 - lugar} fotos.` : `Listo: ${extra.length} páginas nuevas con foto.`);
+  if (imgs.length > 1) aviso(imgs.length - 1 > lugar ? `${LIMITE} Quedaron afuera ${imgs.length - 1 - lugar} fotos.` : `Listo: ${extra.length} páginas nuevas de foto sola.`);
 }
 $('#elegir-foto').addEventListener('click', () => $('#archivo').click());
 $('#archivo').addEventListener('change', e => { cargarArchivos(e.target.files); e.target.value = ''; });
@@ -832,6 +881,16 @@ $('#publicar').addEventListener('click', async () => {
   const ej = paginaConEjemplo();
   if (ej >= 0 && !confirm(N > 1 ? `La página ${ej + 1} todavía tiene texto de ejemplo. ¿Publicar igual?` : 'La placa todavía tiene texto de ejemplo. ¿Publicar igual?')) return irA(ej);
   if ((destinos.instagram || destinos.facebook) && !(D.comun.copy || '').trim() && !confirm('La publicación no tiene copy. ¿Publicar igual?')) return;
+  if ((destinos.instagram || destinos.facebook) && (D.comun.copy || '').length > 2200) return aviso('El copy pasa los 2200 caracteres que acepta Instagram. Acortalo y poné el texto largo en «Texto completo para la web».');
+  let programada = null;
+  if (cuando === 'prog') {
+    const v = $('#cuando-fecha').value, t = v ? new Date(v).getTime() : NaN;
+    if (!Number.isFinite(t)) return aviso('Elegí el día y la hora para programar.');
+    if (t < Date.now() + 2 * 60 * 1000) return aviso('La hora programada tiene que ser al menos 2 minutos después de ahora.');
+    programada = new Date(t).toISOString();
+    const lindo = new Date(t).toLocaleString('es-AR', { weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+    if (!confirm(`¿Programar esta publicación para el ${lindo}?`)) return;
+  }
   const envio = {
     instagram:['Instagram', N > 1 ? (historia ? `Subiendo ${N} historias…` : `Subiendo el carrusel de ${N} fotos…`) : 'Enviando…'],
     facebook:['Facebook', N > 1 ? `Subiendo ${N} fotos…` : 'Enviando…'],
@@ -844,7 +903,7 @@ $('#publicar').addEventListener('click', async () => {
   await espera(40);                                   // que se vea el diálogo antes de armar las imágenes
   try {
     const datos = { titulo, bajada:(p0.tpl === 'noticia' || p0.tpl === 'urgente') ? p0.bajada : '',
-      seccion:D.comun.seccion, ciudad:D.comun.ciudad, copy:D.comun.copy, cuerpo:D.comun.cuerpo, plantilla:p0.tpl, formato:D.comun.fmt, destinos };
+      seccion:D.comun.seccion, ciudad:D.comun.ciudad, copy:D.comun.copy, cuerpo:D.comun.cuerpo, plantilla:p0.tpl, formato:D.comun.fmt, destinos, programada };
     const placas = D.paginas.map((_, i) => imagenDe(i, 'image/jpeg', .9)), foto = fotoParaWeb();
     let r;
     if (multipart) {                                  // servidor en Cloudflare: las imágenes van como archivos
@@ -858,6 +917,11 @@ $('#publicar').addEventListener('click', async () => {
       r = j;
     } else r = await api('/api/publicar', { method:'POST', body:JSON.stringify(Object.assign({ placas, foto }, datos)) });
     const n = r.nota, filas = [];
+    if (n.programada) {
+      const cu = new Date(n.programada.cuando).toLocaleString('es-AR', { weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+      $('#progreso-lista').innerHTML = filaEstado('Programada', 'ok', `Sale el ${esc(cu)}. La ves en «Publicadas».`);
+      $('#progreso-titulo').textContent = '¡Programada!'; $('#cerrar-progreso').hidden = false; return;
+    }
     const ver = (x, txt) => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${txt}</a>` : 'Publicada';
     if (destinos.instagram) filas.push(n.instagram && !n.instagram.error ? filaEstado('Instagram', 'ok', ver(n.instagram, n.instagram.historias > 1 ? `${n.instagram.historias} historias publicadas` : 'Ver publicación')) : filaEstado('Instagram', 'mal', esc(n.instagram && n.instagram.error)));
     if (destinos.facebook) filas.push(n.facebook && !n.facebook.error ? filaEstado('Facebook', 'ok', ver(n.facebook, 'Ver publicación')) : filaEstado('Facebook', 'mal', esc(n.facebook && n.facebook.error)));
@@ -873,25 +937,114 @@ $('#publicar').addEventListener('click', async () => {
 });
 $('#cerrar-progreso').addEventListener('click', () => $('#progreso').close());
 
+/* ---------------- editar una nota en la web ---------------- */
+let editando = null, fotoNueva = null;
+$('#ed-seccion').innerHTML = Placas.SECCIONES.map(s => `<option>${s}</option>`).join('');
+$('#ed-ciudad').innerHTML = '<option value="">Sin ciudad (nacional o provincial)</option>' + Placas.CIUDADES.map(c => `<option>${c}</option>`).join('');
+function contarEditor() { const n = $('#form-editar [name=cuerpo]').value.length; $('#ed-cuenta').textContent = `${n.toLocaleString('es-AR')} / 60.000`; }
+function abrirEditor(n) {
+  if (!n) return;
+  editando = n; fotoNueva = null;
+  const f = $('#form-editar');
+  f.titulo.value = n.titulo || ''; f.bajada.value = n.bajada || ''; f.cuerpo.value = n.cuerpoWeb || n.cuerpo || '';
+  if (n.seccion && !Placas.SECCIONES.includes(n.seccion)) $('#ed-seccion').insertAdjacentHTML('beforeend', `<option>${esc(n.seccion)}</option>`);
+  f.seccion.value = n.seccion || Placas.SECCIONES[0]; f.ciudad.value = n.ciudad || '';
+  $('#ed-foto').src = n.foto || n.placa || '';
+  contarEditor(); $('#editar').showModal(); f.titulo.focus();
+}
+$('#form-editar [name=cuerpo]').addEventListener('input', contarEditor);
+$('#ed-cancelar').addEventListener('click', () => $('#editar').close());
+$('#ed-cambiar-foto').addEventListener('click', () => $('#ed-archivo').click());
+$('#ed-archivo').addEventListener('change', e => {
+  const a = e.target.files[0]; e.target.value = ''; if (!a) return;
+  const img = new Image();
+  img.onload = () => {                           // achicada a 1600 px, como la foto de las notas nuevas
+    const w = Math.min(1600, img.naturalWidth), h = Math.round(img.naturalHeight * w / img.naturalWidth);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+    fotoNueva = c.toDataURL('image/jpeg', .86); $('#ed-foto').src = fotoNueva;
+  };
+  img.onerror = () => aviso('No se pudo abrir esa imagen.');
+  img.src = URL.createObjectURL(a);
+});
+$('#form-editar').addEventListener('submit', async e => {
+  e.preventDefault(); if (!editando) return;
+  const f = e.target, b = $('#ed-guardar');
+  const datos = { titulo:f.titulo.value, bajada:f.bajada.value, seccion:f.seccion.value, ciudad:f.ciudad.value, cuerpo:f.cuerpo.value.replace(/\*\*/g, '') };
+  const fd = new FormData(); fd.append('datos', JSON.stringify(datos));
+  if (fotoNueva) fd.append('foto', blobDe(fotoNueva), 'foto.jpg');
+  b.disabled = true; b.textContent = 'Guardando…';
+  try {
+    const r = await fetch(`/api/notas/${encodeURIComponent(editando.id)}/editar`, { method:'POST', credentials:'same-origin', headers:{ 'X-LadoA':'1' }, body:fd });
+    let j = {}; try { j = await r.json(); } catch (er) {}
+    if (r.status === 401) { $('#editar').close(); mostrarIngreso(); return aviso('La sesión venció. Volvé a entrar.'); }
+    if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
+    $('#editar').close(); aviso('Cambios guardados en la web.'); cargarPublicadas();
+  } catch (er) { aviso(er.message); }
+  finally { b.disabled = false; b.textContent = 'Guardar cambios'; }
+});
+
+/* ---------------- cuándo: ahora o programada ---------------- */
+let cuando = 'ya';
+function fechaLocal(d) { const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
+$('#cuando').addEventListener('click', e => {
+  const b = e.target.closest('[data-cuando]'); if (!b) return;
+  cuando = b.dataset.cuando;
+  $$('#cuando button').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+  $('#cuando-prog').hidden = cuando !== 'prog';
+  $('#publicar').lastChild.textContent = cuando === 'prog' ? 'Programar' : 'Publicar';
+  const f = $('#cuando-fecha');
+  if (cuando === 'prog') {
+    const en1h = new Date(Date.now() + 60 * 60 * 1000); en1h.setMinutes(0, 0, 0);
+    f.min = fechaLocal(new Date(Date.now() + 3 * 60 * 1000));
+    if (!f.value) f.value = fechaLocal(en1h);
+  }
+});
+$$('[data-destino]').forEach(i => i.addEventListener('change', contarCopy));
+
 /* ---------------- publicadas ---------------- */
+/* Una nota programada: cuándo sale, a dónde, y los botones para adelantarla o cancelarla */
+const NOMBRE_DESTINO = { web:'Web', instagram:'Instagram', facebook:'Facebook' };
+function marcasProgramada(n) {
+  const p = n.programada, cu = new Date(p.cuando).toLocaleString('es-AR', { weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+  const a = Object.keys(NOMBRE_DESTINO).filter(k => p[k]).map(k => NOMBRE_DESTINO[k]).join(', ');
+  return `<span class="marca prog">${p.saliendo ? 'Publicándose…' : 'Programada'} · ${esc(cu)} · ${esc(a)}</span>
+    <button class="marca" data-ya="${esc(n.id)}" style="border:0;cursor:pointer;background:#FF9A00;color:#141414;font-weight:700">Publicar ahora</button>
+    <button class="marca" data-editar="${esc(n.id)}" style="border:0;cursor:pointer;background:#141414;color:#fff">Editar</button>
+    <button class="marca" data-cancelar="${esc(n.id)}" style="border:0;cursor:pointer">Cancelar</button>`;
+}
+let PUBLICADAS = [];
 async function cargarPublicadas() {
   const cont = $('#lista-publicadas');
   cont.innerHTML = '<p class="vacio">Cargando…</p>';
   try {
-    const lista = await api('/api/publicaciones');
+    const lista = await api('/api/publicaciones'); PUBLICADAS = lista;
     if (!lista.length) { cont.innerHTML = '<p class="vacio">Todavía no hay publicaciones.</p>'; return; }
     cont.innerHTML = lista.map(n => {
       const red = (nom, x) => !x ? '' : x.error ? `<span class="marca mal" title="${esc(x.error)}">${nom} ✕</span>` : `<a class="marca ok" href="${esc(x.url || '#')}" target="_blank" rel="noopener">${nom} ✓</a>`;
       const f = new Date(n.creada).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' }), np = (n.placas || []).length;
       return `<div class="item"><div class="mini"><img src="${esc(n.placa)}" alt="" loading="lazy">${np > 1 ? `<span class="n" title="Carrusel de ${np} placas">${np} placas</span>` : ''}</div><div><h3>${esc(n.titulo)}</h3>
         <div class="datos">${esc([n.seccion, n.ciudad, f, n.autor].filter(Boolean).join(' · '))}</div>
-        <div class="marcas">${n.web ? `<a class="marca ok" href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Web ✓</a>` : '<span class="marca">Fuera de la web</span>'}${red('Instagram', n.instagram)}${red('Facebook', n.facebook)}
+        <div class="marcas">${n.programada ? marcasProgramada(n) : `${n.web ? `<a class="marca ok" href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Web ✓</a>` : '<span class="marca">Fuera de la web</span>'}${red('Instagram', n.instagram)}${red('Facebook', n.facebook)}
         ${!n.instagram || n.instagram.error ? `<button class="marca" data-ig="${esc(n.id)}" style="border:0;cursor:pointer;background:#FF9A00;color:#141414;font-weight:700">Publicar en Instagram</button>` : ''}
-        ${n.web ? `<button class="marca" data-ocultar="${esc(n.id)}" style="border:0;cursor:pointer">Sacar de la web</button>` : ''}</div></div></div>`;
+        <button class="marca" data-editar="${esc(n.id)}" style="border:0;cursor:pointer;background:#141414;color:#fff">Editar</button>
+        ${n.web ? `<button class="marca" data-ocultar="${esc(n.id)}" style="border:0;cursor:pointer">Sacar de la web</button>` : ''}`}</div></div></div>`;
     }).join('');
   } catch (e) { cont.innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
 }
 $('#lista-publicadas').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-editar]');
+  if (ed) return abrirEditor(PUBLICADAS.find(x => x.id === ed.dataset.editar));
+  const ya = e.target.closest('[data-ya]'), cancelar = e.target.closest('[data-cancelar]');
+  if (ya || cancelar) {
+    if (!confirm(ya ? '¿Publicar esta nota ahora, sin esperar la hora programada?' : '¿Cancelar esta publicación programada? Se borra y no sale en ningún lado.')) return;
+    const b = ya || cancelar; b.disabled = true; b.textContent = ya ? 'Publicando…' : 'Cancelando…';
+    try {
+      const r = await api(`/api/notas/${encodeURIComponent(b.dataset.ya || b.dataset.cancelar)}/${ya ? 'ya' : 'cancelar'}`, { method:'POST', body:'{}' });
+      const err = r.nota && [r.nota.instagram, r.nota.facebook].find(x => x && x.error);
+      aviso(ya ? (err ? 'Publicada, con un error: ' + err.error : 'Publicada.') : 'Programación cancelada.');
+    } catch (er) { aviso(er.message); }
+    cargarPublicadas(); return;
+  }
   const ig = e.target.closest('[data-ig]');
   if (ig) {
     if (!confirm('¿Publicar esta nota en Instagram ahora?')) return;
