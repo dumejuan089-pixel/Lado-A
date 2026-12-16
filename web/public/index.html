@@ -702,7 +702,7 @@ function arte(tipo, seed = 0) {
   return `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Imagen ilustrativa">${b}</svg>`;
 }
 function media(n, seed = 0) {
-  if (n.img) return `<img src="${esc(n.img)}" alt="${esc(n.titulo)}" loading="lazy">${n.video ? '<span class="play" aria-label="Video"></span>' : ''}`;
+  if (n.img) return `<img src="${esc(n.img)}" alt="${esc(n.titulo)}" loading="lazy"${n.foco ? ` style="object-position:${n.foco}"` : ''}>${n.video ? '<span class="play" aria-label="Video"></span>' : ''}`;
   return arte(n.arte, seed);
 }
 const href = n => `#nota/${encodeURIComponent(n.id)}`;
@@ -738,7 +738,7 @@ async function cargarNotas() {
   try {
     const r = await fetch('/api/notas', { cache:'no-store' });
     if (r.ok) { servidor = true; reales = (await r.json()).map(n => ({ id:n.id, sec:n.seccion || 'Noticias', ciudad:n.ciudad || '', titulo:n.titulo, bajada:n.bajada,
-      img:n.foto || n.placa, video:n.video || null, placa:n.placa, placas:n.placas || [], cuerpo:n.cuerpo, autor:n.autor, vistas:n.vistas || 0, min:(Date.now() - new Date(n.creada)) / 60000,
+      img:n.foto || n.placa, foco:n.foto && n.foco ? String(n.foco).replace(/[^0-9% .]/g, '') : '', video:n.video || null, placa:n.placa, placas:n.placas || [], cuerpo:n.cuerpo, autor:n.autor, vistas:n.vistas || 0, min:(Date.now() - new Date(n.creada)) / 60000,
       lado:(n.seccion === 'Opinión' || n.seccion === 'Historias') ? 'B' : 'A', opinion:n.seccion === 'Opinión', real:true })); }
   } catch (e) {}
   usandoEjemplos = CONFIG.ejemplos === 'siempre' || (CONFIG.ejemplos !== 'nunca' && !reales.length);
