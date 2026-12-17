@@ -269,10 +269,35 @@ a:hover .mini-f img{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){.pieza{transition:none}}
 
 /* El carrusel de placas dentro de la nota */
-.car-nota{margin-top:36px}
-.car-fila{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,46%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}
-.car-fila a{scroll-snap-align:start;display:block;box-shadow:0 0 0 1px var(--linea);background:#fff}
-.car-fila img{width:100%;height:auto}
+.car{position:relative;margin:30px auto 0;max-width:560px}
+.car-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff;box-shadow:0 0 0 1px var(--linea)}
+.car-pista::-webkit-scrollbar{display:none}
+.car-pista button{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;border:0;padding:0;margin:0;background:#fff;cursor:zoom-in;aspect-ratio:var(--ar,4/5)}
+.car-pista img{display:block;width:100%;height:100%;object-fit:contain}
+.car-flecha{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer;color:var(--tinta)}
+.car-flecha svg{width:18px;height:18px}
+.car-flecha.ant{left:10px}.car-flecha.sig{right:10px}
+.car-flecha[disabled]{opacity:0;pointer-events:none}
+.car-num{position:absolute;top:12px;right:12px;background:rgba(20,20,20,.72);color:#fff;font:600 12px/1 var(--s);padding:6px 9px;border-radius:999px}
+.car-puntos{display:flex;justify-content:center;gap:6px;padding:12px 0 0}
+.car-puntos i{width:7px;height:7px;border-radius:50%;background:#D6D1C9;transition:background .2s,transform .2s}
+.car-puntos i.on{background:var(--naranja);transform:scale(1.25)}
+.car-pista-txt{margin:8px 0 0;text-align:center;font-size:13px;color:var(--tx3)}
+@media (hover:none){.car-flecha{display:none}}
+/* Visor a pantalla completa */
+.visor{position:fixed;inset:0;z-index:120;background:rgba(10,10,10,.96);display:flex;flex-direction:column}
+.visor[hidden]{display:none}
+.visor-barra{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#fff;font:600 14px/1 var(--s)}
+.visor-barra button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.visor-barra svg{width:20px;height:20px}
+.visor-pista{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.visor-pista::-webkit-scrollbar{display:none}
+.visor-pista div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:0 12px 12px;min-height:0}
+.visor-pista img{max-width:100%;max-height:100%;object-fit:contain}
+.visor .car-flecha{background:rgba(255,255,255,.16);color:#fff;box-shadow:none;width:48px;height:48px;margin-top:-24px}
+.visor .car-puntos{padding:0 0 18px}
+.visor .car-puntos i{background:rgba(255,255,255,.35)}
+.visor .car-puntos i.on{background:var(--naranja)}
 
 /* Lado B */
 .b-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:40px;padding-bottom:10px}
@@ -574,6 +599,13 @@ a:hover .mini-f img{transform:scale(1.05)}
   <section class="relacionadas" aria-labelledby="h-rel"><h2 class="sec" id="h-rel">Seguí leyendo</h2><div class="g4" id="relacionadas"></div></section>
 </div>
 
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Placas de la nota">
+  <div class="visor-barra"><span id="visor-num"></span><button type="button" id="visor-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="visor-pista" id="visor-pista"></div>
+  <button type="button" class="car-flecha ant" id="visor-ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" class="car-flecha sig" id="visor-sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="car-puntos" id="visor-puntos"></div>
+</div>
 <div class="buscador" id="buscador" hidden role="dialog" aria-modal="true" aria-label="Buscar noticias">
   <div class="buscador-caja">
     <div class="buscador-campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -738,7 +770,7 @@ async function cargarNotas() {
   try {
     const r = await fetch('/api/notas', { cache:'no-store' });
     if (r.ok) { servidor = true; reales = (await r.json()).map(n => ({ id:n.id, sec:n.seccion || 'Noticias', ciudad:n.ciudad || '', titulo:n.titulo, bajada:n.bajada,
-      img:n.foto || n.placa, foco:n.foto && n.foco ? String(n.foco).replace(/[^0-9% .]/g, '') : '', video:n.video || null, placa:n.placa, placas:n.placas || [], cuerpo:n.cuerpo, autor:n.autor, vistas:n.vistas || 0, min:(Date.now() - new Date(n.creada)) / 60000,
+      img:n.foto || n.placa, foco:n.foto && n.foco ? String(n.foco).replace(/[^0-9% .]/g, '') : '', video:n.video || null, placa:n.placa, placas:n.placas || [], formato:n.formato || '4:5', cuerpo:n.cuerpo, autor:n.autor, vistas:n.vistas || 0, min:(Date.now() - new Date(n.creada)) / 60000,
       lado:(n.seccion === 'Opinión' || n.seccion === 'Historias') ? 'B' : 'A', opinion:n.seccion === 'Opinión', real:true })); }
   } catch (e) {}
   usandoEjemplos = CONFIG.ejemplos === 'siempre' || (CONFIG.ejemplos !== 'nunca' && !reales.length);
@@ -982,6 +1014,67 @@ const GUIA = `<p class="copete">Este es el copete: el primer párrafo responde q
   <blockquote class="cita"><p>Las citas textuales van entre comillas, sin retocar, y con nombre, apellido y cargo de quien habla.</p><cite>Manual de estilo · LADO A</cite></blockquote>
   <h2>Qué sigue</h2><p>El cierre cuenta qué va a pasar después: próximos pasos, fechas, teléfonos útiles o a quién recurrir.</p>
   <p class="aviso">Nota de ejemplo: este texto es una guía para redactar las notas de LADO A.</p>`;
+/* ---- Carrusel de placas: la portada primero, y se pasan como en Instagram ---- */
+const placasDe = n => (n.placas && n.placas.length ? n.placas : n.placa ? [n.placa] : []).filter(Boolean);
+const FLECHA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d ? 'M9 6l6 6-6 6' : 'M15 18l-6-6 6-6'}"/></svg>`;
+function carrusel(n) {
+  const L = placasDe(n), ar = n.formato === '9:16' ? '9/16' : n.formato === '1:1' ? '1/1' : '4/5', varias = L.length > 1;
+  return `<figure class="car" style="--ar:${ar}" aria-roledescription="carrusel" aria-label="Placas de la nota">
+    <div class="car-pista">${L.map((src, i) => `<button type="button" data-i="${i}" aria-label="Ver placa ${i + 1} de ${L.length} en grande"><img src="${esc(src)}" alt="Placa ${i + 1} de ${L.length}: ${esc(n.titulo)}"${i ? ' loading="lazy"' : ''}></button>`).join('')}</div>
+    ${varias ? `<span class="car-num">1 / ${L.length}</span>
+    <button type="button" class="car-flecha ant" aria-label="Placa anterior" disabled>${FLECHA(0)}</button>
+    <button type="button" class="car-flecha sig" aria-label="Placa siguiente">${FLECHA(1)}</button>
+    <div class="car-puntos" aria-hidden="true">${L.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+    <p class="car-pista-txt">Deslizá para ver las ${L.length} placas · tocá para agrandar</p>` : ''}</figure>`;
+}
+/* Mueve una pista con scroll-snap y mantiene número, puntos y flechas al día */
+function pasador(pista, total, alCambiar) {
+  let actual = 0;
+  const ir = i => { i = Math.max(0, Math.min(total - 1, i)); pista.scrollTo({ left: i * pista.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  pista.addEventListener('scroll', () => {
+    const i = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth));
+    if (i !== actual) { actual = i; alCambiar(i); }
+  }, { passive:true });
+  return { ir, get actual() { return actual; } };
+}
+function marcar(cont, i, total) {
+  const num = cont.querySelector('.car-num'); if (num) num.textContent = `${i + 1} / ${total}`;
+  cont.querySelectorAll('.car-puntos i').forEach((p, k) => p.classList.toggle('on', k === i));
+  const a = cont.querySelector('.car-flecha.ant'), s = cont.querySelector('.car-flecha.sig');
+  if (a) a.disabled = i === 0; if (s) s.disabled = i === total - 1;
+}
+function activarCarrusel(cont, L) {
+  if (!cont) return;
+  const pista = cont.querySelector('.car-pista'), P = pasador(pista, L.length, i => marcar(cont, i, L.length));
+  cont.querySelector('.car-flecha.ant')?.addEventListener('click', () => P.ir(P.actual - 1));
+  cont.querySelector('.car-flecha.sig')?.addEventListener('click', () => P.ir(P.actual + 1));
+  pista.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) abrirVisor(L, +b.dataset.i, i => P.ir(i)); });
+}
+/* Visor a pantalla completa: se desliza con el dedo, con las flechas o con el teclado */
+const visor = $('#visor'); let VISOR = null;
+function abrirVisor(L, desde, alCerrar) {
+  const pista = $('#visor-pista');
+  pista.innerHTML = L.map((src, i) => `<div><img src="${esc(src)}" alt="Placa ${i + 1} de ${L.length}"></div>`).join('');
+  $('#visor-puntos').innerHTML = L.length > 1 ? L.map(() => '<i></i>').join('') : '';
+  $('#visor-ant').hidden = $('#visor-sig').hidden = L.length < 2;
+  const pintar = i => { $('#visor-num').textContent = L.length > 1 ? `${i + 1} / ${L.length}` : ''; marcar(visor, i, L.length); };
+  visor.hidden = false;
+  const P = pasador(pista, L.length, pintar);
+  VISOR = { P, alCerrar, foco: document.activeElement };
+  pista.scrollLeft = desde * pista.clientWidth; pintar(desde);
+  $('#visor-cerrar').focus({ preventScroll:true });
+}
+function cerrarVisor() {
+  if (visor.hidden) return;
+  visor.hidden = true;
+  const v = VISOR; VISOR = null;
+  if (v) { v.alCerrar && v.alCerrar(v.P.actual); v.foco && document.contains(v.foco) && v.foco.focus({ preventScroll:true }); }
+}
+$('#visor-cerrar').addEventListener('click', cerrarVisor);
+$('#visor-ant').addEventListener('click', () => VISOR && VISOR.P.ir(VISOR.P.actual - 1));
+$('#visor-sig').addEventListener('click', () => VISOR && VISOR.P.ir(VISOR.P.actual + 1));
+$('#visor-pista').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.tagName === 'DIV') cerrarVisor(); });
+
 function abrirNota(id) {
   const n = NOTAS.find(x => x.id === id); if (!n) return cerrarNota();
   if (lector.hidden) ultimoFoco = document.activeElement;
@@ -996,10 +1089,10 @@ function abrirNota(id) {
         <a href="https://wa.me/?text=${txt}" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
         <button type="button" id="copiar" aria-label="Copiar enlace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
       </div></div>
-    ${n.video ? `<figure class="nota-video"><video src="${esc(n.video)}" poster="${esc(n.placa || n.img || '')}" controls playsinline preload="metadata"></video></figure>` : n.opinion ? '' : `<figure class="nota-fig"><div class="corte">${media(n, 1)}<span class="tab">${esc(n.sec)}</span></div><figcaption>${n.img ? (n.ejemplo ? 'Epígrafe: qué muestra la foto y quién la tomó.' : '') : 'Imagen ilustrativa.'}</figcaption></figure>`}
+    ${n.video ? `<figure class="nota-video"><video src="${esc(n.video)}" poster="${esc(n.placa || n.img || '')}" controls playsinline preload="metadata"></video></figure>` : n.opinion ? '' : placasDe(n).length ? carrusel(n) : `<figure class="nota-fig"><div class="corte">${media(n, 1)}<span class="tab">${esc(n.sec)}</span></div><figcaption>${n.img ? (n.ejemplo ? 'Epígrafe: qué muestra la foto y quién la tomó.' : '') : 'Imagen ilustrativa.'}</figcaption></figure>`}
     <div class="cuerpo">${n.real ? (parrafos(n.cuerpo) || '') : GUIA}</div>
-    ${(n.placas || []).length > 1 ? `<section class="car-nota" aria-labelledby="h-car"><h2 class="sec" id="h-car">Las ${n.placas.length} placas de esta nota</h2>
-      <div class="car-fila">${n.placas.map((src, i) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="Placa ${i + 1} de ${n.placas.length}" loading="lazy"></a>`).join('')}</div></section>` : ''}`;
+`;
+  activarCarrusel($('#nota .car'), placasDe(n));
   const cp = $('#nota .cuerpo p'); if (cp && n.real) cp.classList.add('copete');
   const rel = NOTAS.filter(x => x.id !== n.id && (x.lado || 'A') === (n.lado || 'A') && (x.sec === n.sec || x.ciudad && x.ciudad === n.ciudad)).slice(0, 4);
   $('#relacionadas').innerHTML = rel.map((x, i) => cuadro(x, i + 2)).join('');
@@ -1010,6 +1103,7 @@ function abrirNota(id) {
   if (n.real && servidor) fetch(`/api/notas/${encodeURIComponent(n.id)}/vista`, { method:'POST', headers:{ 'X-LadoA':'1' } }).catch(() => {});
 }
 function cerrarNota() {
+  cerrarVisor();
   if (lector.hidden) return;
   lector.hidden = true; document.body.classList.remove('lock'); document.title = 'LADO A · Noticias';
   if (ultimoFoco && document.contains(ultimoFoco)) ultimoFoco.focus({ preventScroll:true });
@@ -1040,6 +1134,12 @@ $('#cerrar-buscador').addEventListener('click', () => { buscador.hidden = true; 
 buscador.addEventListener('click', e => { if (e.target === buscador || e.target.closest('.resultados a')) buscador.hidden = true; });
 q.addEventListener('input', buscar);
 addEventListener('keydown', e => {
+  if (!visor.hidden) {
+    if (e.key === 'Escape') { e.preventDefault(); cerrarVisor(); }
+    else if (e.key === 'ArrowRight' && VISOR) VISOR.P.ir(VISOR.P.actual + 1);
+    else if (e.key === 'ArrowLeft' && VISOR) VISOR.P.ir(VISOR.P.actual - 1);
+    return;
+  }
   if (e.key === 'Escape') { if (!buscador.hidden) buscador.hidden = true; else if (!lector.hidden) $('#volver').click(); }
   if (e.key === '/' && buscador.hidden && lector.hidden && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); $('#abrir-buscador').click(); }
 });

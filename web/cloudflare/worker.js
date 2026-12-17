@@ -101,7 +101,7 @@ async function guardarImagen(env, archivo, nombre) {
 const cuerpoDesdeCopy = n => String(n.copy || '').split(/\n{2,}/).map(p => p.trim())
   .filter(p => p && p !== n.titulo && p !== n.bajada && !/^(#[\p{L}\p{N}_]+\s*)+$/u.test(p) && !/^deslizá/i.test(p)).join('\n\n');
 const publica = n => ({ id: n.id, creada: n.creada, titulo: n.titulo, bajada: n.bajada, seccion: n.seccion, ciudad: n.ciudad,
-  foto: n.foto, foco: n.foco || null, video: n.video || null, placa: n.placa, placas: n.placas || (n.placa ? [n.placa] : []), cuerpo: n.cuerpo || cuerpoDesdeCopy(n), autor: n.firma || 'Redacción LADO A', vistas: 0 });
+  foto: n.foto, foco: n.foco || null, video: n.video || null, placa: n.placa, placas: n.placas || (n.placa ? [n.placa] : []), formato: n.formato || '4:5', cuerpo: n.cuerpo || cuerpoDesdeCopy(n), autor: n.firma || 'Redacción LADO A', vistas: 0 });
 
 /* ---------------------------- Meta (Instagram y Facebook) ---------------------------- */
 function estadoMeta(env, req) {
