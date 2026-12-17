@@ -263,14 +263,15 @@ async function publicarNota(req, env, usuario) {
   const destinos = b.destinos || {}, copy = limpiarTexto(b.copy, MAX_COPY), titulo = limpiarTexto(b.titulo, 300);
   if (!titulo) return json({ error: 'Falta el título.' }, 400);
   if ((copy.match(/#[\p{L}\p{N}_]+/gu) || []).length > 30) return json({ error: 'Instagram acepta hasta 30 hashtags.' }, 400);
-  if (!destinos.web && !destinos.instagram && !destinos.facebook) return json({ error: 'Elegí al menos un destino.' }, 400);
-  if ((destinos.instagram || destinos.facebook) && copy.length > MAX_COPY_IG) return json({ error: `El copy tiene ${copy.length} caracteres y Instagram y Facebook aceptan hasta ${MAX_COPY_IG}. Acortalo y poné el texto largo en «Texto completo para la web».` }, 400);
+  const guardada = Boolean(b.guardar);   // «Guardar publicación»: queda hecha en Publicadas, sin salir a ningún lado
+  if (!guardada && !destinos.web && !destinos.instagram && !destinos.facebook) return json({ error: 'Elegí al menos un destino.' }, 400);
+  if (!guardada && (destinos.instagram || destinos.facebook) && copy.length > MAX_COPY_IG) return json({ error: `El copy tiene ${copy.length} caracteres y Instagram y Facebook aceptan hasta ${MAX_COPY_IG}. Acortalo y poné el texto largo en «Texto completo para la web».` }, 400);
   if (!archivos.length) return json({ error: 'Falta la placa.' }, 400);
   if (archivos.length > MAX_PLACAS) return json({ error: `Una publicación puede tener hasta ${MAX_PLACAS} placas.` }, 400);
   let programada;
-  try { programada = fechaProgramada(b.programada); } catch (e) { return json({ error: e.message }, 400); }
+  try { programada = guardada ? null : fechaProgramada(b.programada); } catch (e) { return json({ error: e.message }, 400); }
   const redes = estadoMeta(env, req);
-  if ((destinos.instagram || destinos.facebook) && !redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
+  if (!guardada && (destinos.instagram || destinos.facebook) && !redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
   const id = nuevoId();
   let placas, fotoUrl;
   try {
@@ -281,7 +282,8 @@ async function publicarNota(req, env, usuario) {
   let n = { id, creada: programada || new Date().toISOString(), autor: usuario, titulo, bajada: limpiarTexto(b.bajada, 600), seccion: limpiarTexto(b.seccion, 40),
     ciudad: limpiarTexto(b.ciudad, 40), copy, cuerpo: limpiarTexto(b.cuerpo, MAX_CUERPO), plantilla: limpiarTexto(b.plantilla, 20), formato: limpiarTexto(b.formato, 8),
     placa: placas[0], placas, foto: fotoUrl, web: Boolean(destinos.web), facebook: null, instagram: null };
-  if (programada) {                     // queda guardada y sale sola a la hora elegida
+  if (guardada) { n.web = false; n.borrador = { cuando: n.creada, por: usuario }; }
+  else if (programada) {                // queda guardada y sale sola a la hora elegida
     n.web = false;
     n.programada = { cuando: programada, web: Boolean(destinos.web), instagram: Boolean(destinos.instagram), facebook: Boolean(destinos.facebook) };
   } else n = await difundir(env, req, n, destinos);
@@ -302,6 +304,13 @@ async function editarNota(req, env, id, usuario) {
   const lista = await leerNotas(env), n = lista.find(x => x.id === id);
   if (!n) return json({ error: 'No encontramos esa nota.' }, 404);
   Object.assign(n, { titulo, bajada: limpiarTexto(b.bajada, 600), seccion: limpiarTexto(b.seccion, 40) || n.seccion, ciudad: limpiarTexto(b.ciudad, 40), cuerpo: limpiarTexto(b.cuerpo, MAX_CUERPO) });
+  /* El texto para Instagram se puede cambiar mientras la nota no salió en Instagram */
+  if (typeof b.copy === 'string' && (!n.instagram || n.instagram.error)) {
+    const copy = limpiarTexto(b.copy, MAX_COPY);
+    if (copy.length > MAX_COPY_IG) return json({ error: `El texto para Instagram tiene ${copy.length} caracteres y acepta hasta ${MAX_COPY_IG}.` }, 400);
+    if ((copy.match(/#[\p{L}\p{N}_]+/gu) || []).length > 30) return json({ error: 'Instagram acepta hasta 30 hashtags.' }, 400);
+    n.copy = copy;
+  }
   if (fotoUrl) { n.foto = fotoUrl; n.foco = null; }
   n.editada = { cuando: new Date().toISOString(), por: usuario };
   await guardarNotas(env, lista);
@@ -368,7 +377,7 @@ async function api(req, env, ruta) {
   }
   if (ruta === '/api/logout' && metodo === 'POST') return json({ ok: true }, 200, { 'set-cookie': cookie('', 0) });
   if (!usuario) return json({ error: 'Tenés que iniciar sesión.' }, 401);
-  if (ruta === '/api/publicaciones' && metodo === 'GET') return json((await leerNotas(env)).slice(0, 100).map(n => ({ ...n, cuerpoWeb: n.cuerpo || cuerpoDesdeCopy(n) })), 200, { 'cache-control': 'no-store' });
+  if (ruta === '/api/publicaciones' && metodo === 'GET') return json((await leerNotas(env)).filter((n, i) => i < 100 || n.borrador || n.programada).map(n => ({ ...n, cuerpoWeb: n.cuerpo || cuerpoDesdeCopy(n) })), 200, { 'cache-control': 'no-store' });
   /* Editar una nota en la web (en Instagram y Facebook no se puede cambiar lo publicado) */
   const me = ruta.match(/^\/api\/notas\/([^/]+)\/editar$/);
   if (me && metodo === 'POST') return editarNota(req, env, decodeURIComponent(me[1]), usuario);
@@ -379,9 +388,42 @@ async function api(req, env, ruta) {
   if (mp && metodo === 'POST') {
     let lista = await leerNotas(env); const n = lista.find(x => x.id === decodeURIComponent(mp[1]));
     if (!n || !n.programada) return json({ error: 'Esa nota no está programada.' }, 404);
-    if (mp[2] === 'cancelar') { lista = lista.filter(x => x !== n); await guardarNotas(env, lista); return json({ ok: true }); }
+    if (mp[2] === 'cancelar') {
+      if (n.programada.saliendo) return json({ error: 'Ya se está publicando.' }, 409);
+      if (n.programada.deGuardada) { n.borrador = { cuando: n.creada, por: usuario }; delete n.programada; }   // vuelve a «Guardadas»
+      else lista = lista.filter(x => x !== n);
+      await guardarNotas(env, lista); return json({ ok: true });
+    }
     await salirProgramada(env, req, n);
     lista = [n].concat(lista.filter(x => x !== n)); await guardarNotas(env, lista);
+    return json({ ok: true, nota: n });
+  }
+  /* Publicaciones guardadas: publicarlas (ahora o programadas) o borrarlas */
+  const mg = ruta.match(/^\/api\/notas\/([^/]+)\/(publicar-guardada|borrar-guardada)$/);
+  if (mg && metodo === 'POST') {
+    let lista = await leerNotas(env); const n = lista.find(x => x.id === decodeURIComponent(mg[1]));
+    if (!n || !n.borrador) return json({ error: 'Esa publicación ya no está guardada. Recargá la lista.' }, 404);
+    if (mg[2] === 'borrar-guardada') { lista = lista.filter(x => x !== n); await guardarNotas(env, lista); return json({ ok: true }); }
+    let b = {}; try { b = await req.json(); } catch {}
+    const d = b.destinos || {}, destinos = { web: Boolean(d.web), instagram: Boolean(d.instagram), facebook: Boolean(d.facebook) };
+    if (!destinos.web && !destinos.instagram && !destinos.facebook) return json({ error: 'Elegí al menos un destino.' }, 400);
+    if (destinos.instagram || destinos.facebook) {
+      const redes = estadoMeta(env, req);
+      if (destinos.instagram && !redes.instagram) return json({ error: 'Instagram no está conectado.' }, 400);
+      if (destinos.facebook && !redes.facebook) return json({ error: 'Facebook no está conectado.' }, 400);
+      if (!redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
+      if ((n.copy || '').length > MAX_COPY_IG) return json({ error: `El texto tiene ${(n.copy || '').length} caracteres y Instagram y Facebook aceptan hasta ${MAX_COPY_IG}. Acortalo con «Editar».` }, 400);
+    }
+    let cuando; try { cuando = fechaProgramada(b.cuando); } catch (e) { return json({ error: e.message }, 400); }
+    delete n.borrador;
+    if (cuando) {                       // pasa a programada; si se cancela, vuelve a guardada
+      n.creada = cuando; n.programada = { cuando, ...destinos, deGuardada: true };
+      await guardarNotas(env, lista); return json({ ok: true, nota: n });
+    }
+    n.creada = new Date().toISOString(); if (destinos.web) n.web = true;
+    await difundir(env, req, n, destinos);
+    /* se vuelve a leer para no pisar cambios hechos mientras se publicaba, y la nota queda arriba */
+    lista = await leerNotas(env); lista = [n].concat(lista.filter(x => x.id !== n.id)); await guardarNotas(env, lista);
     return json({ ok: true, nota: n });
   }
   /* Programar Instagram para una nota que ya está en la web (o cancelar esa programación) */
@@ -416,6 +458,7 @@ async function api(req, env, ruta) {
     if (!redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
     if (n.programadaRedes && n.programadaRedes.saliendo) return json({ error: 'Ya se está publicando.' }, 409);
     delete n.programadaRedes;           // si estaba programada para más tarde, sale ahora
+    delete n.borrador;                  // si estaba guardada, ya no
     await difundir(env, req, n, { instagram: true });
     await guardarNotas(env, lista);
     return n.instagram.error ? json({ error: n.instagram.error }, 502) : json({ ok: true, instagram: n.instagram });
