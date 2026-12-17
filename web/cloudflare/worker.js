@@ -330,6 +330,23 @@ async function revisarProgramadas(env) {
   lista = toca.concat(lista.filter(n => !ids.has(n.id)));
   await guardarNotas(env, lista);
 }
+/* Notas ya publicadas con Instagram programado: salen a su hora, sin cambiar de lugar en la web */
+async function revisarRedesProgramadas(env) {
+  let lista = await leerNotas(env);
+  const ahora = Date.now(), toca = lista.filter(n => n.programadaRedes && !n.programadaRedes.saliendo && Date.parse(n.programadaRedes.cuando) <= ahora);
+  if (!toca.length) return;
+  const marca = Date.now();
+  toca.forEach(n => { n.programadaRedes.saliendo = marca; });
+  await guardarNotas(env, lista);
+  const hechas = new Map();
+  for (const n of toca) { const p = n.programadaRedes; delete n.programadaRedes; await difundir(env, null, n, { instagram: Boolean(p.instagram), facebook: Boolean(p.facebook) }); hechas.set(n.id, n); }
+  /* Se vuelve a leer para no pisar cambios hechos mientras tanto; solo se actualizan esas notas */
+  lista = (await leerNotas(env)).map(x => {
+    const h = hechas.get(x.id); if (!h) return x;
+    const y = { ...x, instagram: h.instagram, facebook: h.facebook }; delete y.programadaRedes; return y;
+  });
+  await guardarNotas(env, lista);
+}
 
 async function api(req, env, ruta) {
   const metodo = req.method, usuario = await usuarioDe(req, env);
@@ -367,6 +384,28 @@ async function api(req, env, ruta) {
     lista = [n].concat(lista.filter(x => x !== n)); await guardarNotas(env, lista);
     return json({ ok: true, nota: n });
   }
+  /* Programar Instagram para una nota que ya está en la web (o cancelar esa programación) */
+  const mr = ruta.match(/^\/api\/notas\/([^/]+)\/(programar-ig|cancelar-ig)$/);
+  if (mr && metodo === 'POST') {
+    const lista = await leerNotas(env), n = lista.find(x => x.id === decodeURIComponent(mr[1]));
+    if (!n) return json({ error: 'No encontramos esa nota.' }, 404);
+    if (mr[2] === 'cancelar-ig') {
+      if (!n.programadaRedes) return json({ error: 'Esa nota no tiene Instagram programado.' }, 404);
+      if (n.programadaRedes.saliendo) return json({ error: 'Ya se está publicando.' }, 409);
+      delete n.programadaRedes; await guardarNotas(env, lista); return json({ ok: true });
+    }
+    if (n.programada) return json({ error: 'Esta nota todavía está programada. Elegí Instagram al programarla.' }, 400);
+    if (n.instagram && !n.instagram.error) return json({ error: 'Esta nota ya está publicada en Instagram.' }, 400);
+    const redes = estadoMeta(env, req);
+    if (!redes.instagram) return json({ error: 'Instagram no está conectado.' }, 400);
+    if (!redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
+    if ((n.copy || '').length > MAX_COPY_IG) return json({ error: `El texto tiene ${(n.copy || '').length} caracteres y Instagram acepta hasta ${MAX_COPY_IG}.` }, 400);
+    let b, cuando; try { b = await req.json(); cuando = fechaProgramada(b.cuando); } catch (e) { return json({ error: e.message || 'Pedido no válido.' }, 400); }
+    if (!cuando) return json({ error: 'Elegí el día y la hora.' }, 400);
+    n.programadaRedes = { cuando, instagram: true, por: usuario };
+    await guardarNotas(env, lista);
+    return json({ ok: true, nota: n });
+  }
   const mi = ruta.match(/^\/api\/notas\/([^/]+)\/instagram$/);
   if (mi && metodo === 'POST') {
     const lista = await leerNotas(env), n = lista.find(x => x.id === decodeURIComponent(mi[1]));
@@ -375,6 +414,8 @@ async function api(req, env, ruta) {
     const redes = estadoMeta(env, req);
     if (!redes.instagram) return json({ error: 'Instagram no está conectado.' }, 400);
     if (!redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
+    if (n.programadaRedes && n.programadaRedes.saliendo) return json({ error: 'Ya se está publicando.' }, 409);
+    delete n.programadaRedes;           // si estaba programada para más tarde, sale ahora
     await difundir(env, req, n, { instagram: true });
     await guardarNotas(env, lista);
     return n.instagram.error ? json({ error: n.instagram.error }, 502) : json({ ok: true, instagram: n.instagram });
@@ -402,7 +443,7 @@ export default {
   async scheduled(evento, env, ctx) {
     /* Dos crons: cada 5 minutos (programadas) y uno semanal (renovar el token de Instagram) */
     if (evento.cron === '17 9 * * 1') ctx.waitUntil(renovarInstagram(env));
-    else ctx.waitUntil(revisarProgramadas(env));
+    else ctx.waitUntil(revisarProgramadas(env).then(() => revisarRedesProgramadas(env)));
   },
   async fetch(req, env) {
     const u = new URL(req.url);

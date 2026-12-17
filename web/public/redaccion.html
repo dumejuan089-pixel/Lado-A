@@ -511,6 +511,18 @@ dialog.editar{width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 40px);
     </div>
   </form>
 </dialog>
+<dialog id="prog-ig" class="editar" style="width:min(460px,calc(100vw - 32px))">
+  <h2>Programar en Instagram</h2>
+  <p class="pista" id="prog-ig-titulo" style="margin:-8px 0 14px"></p>
+  <form id="form-prog-ig">
+    <label class="campo"><span>Día y hora</span><input type="datetime-local" id="prog-ig-fecha" required></label>
+    <p class="pista" style="margin:8px 0 0">Hora de Tierra del Fuego. Sale sola a esa hora (con hasta 5 minutos de diferencia), con las placas y el texto que ya tiene la nota. En la web no cambia nada.</p>
+    <div class="fila" style="justify-content:flex-end;gap:10px;margin-top:18px">
+      <button type="button" class="btn btn-borde" id="prog-ig-cerrar">Cancelar</button>
+      <button type="submit" class="btn btn-tinta" id="prog-ig-ok">Programar</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="progreso">
   <h2 id="progreso-titulo">Publicando…</h2>
   <div id="progreso-lista"></div>
@@ -954,6 +966,20 @@ function abrirEditor(n) {
 }
 $('#form-editar [name=cuerpo]').addEventListener('input', contarEditor);
 $('#ed-cancelar').addEventListener('click', () => $('#editar').close());
+$('#prog-ig-cerrar').addEventListener('click', () => $('#prog-ig').close());
+$('#form-prog-ig').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('#prog-ig-fecha').value, b = $('#prog-ig-ok');
+  if (!v) return aviso('Elegí el día y la hora.');
+  b.disabled = true; b.textContent = 'Programando…';
+  try {
+    await api(`/api/notas/${encodeURIComponent($('#prog-ig').dataset.id)}/programar-ig`, { method:'POST', body: JSON.stringify({ cuando: new Date(v).toISOString() }) });
+    $('#prog-ig').close();
+    aviso('Programada en Instagram para el ' + new Date(v).toLocaleString('es-AR', { weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }) + '.');
+    cargarPublicadas();
+  } catch (er) { aviso(er.message); }
+  finally { b.disabled = false; b.textContent = 'Programar'; }
+});
 $('#ed-cambiar-foto').addEventListener('click', () => $('#ed-archivo').click());
 $('#ed-archivo').addEventListener('change', e => {
   const a = e.target.files[0]; e.target.value = ''; if (!a) return;
@@ -1012,6 +1038,12 @@ function marcasProgramada(n) {
     <button class="marca" data-editar="${esc(n.id)}" style="border:0;cursor:pointer;background:#141414;color:#fff">Editar</button>
     <button class="marca" data-cancelar="${esc(n.id)}" style="border:0;cursor:pointer">Cancelar</button>`;
 }
+/* Nota ya publicada en la web con Instagram programado para más tarde */
+function marcasIgProgramado(n) {
+  const p = n.programadaRedes, cu = new Date(p.cuando).toLocaleString('es-AR', { weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+  return `<span class="marca prog">${p.saliendo ? 'Publicándose en Instagram…' : 'Instagram programado · ' + esc(cu)}</span>
+    ${p.saliendo ? '' : `<button class="marca" data-cancelar-ig="${esc(n.id)}" style="border:0;cursor:pointer">Cancelar Instagram</button>`}`;
+}
 let PUBLICADAS = [];
 async function cargarPublicadas() {
   const cont = $('#lista-publicadas');
@@ -1025,7 +1057,9 @@ async function cargarPublicadas() {
       return `<div class="item"><div class="mini"><img src="${esc(n.placa)}" alt="" loading="lazy">${np > 1 ? `<span class="n" title="Carrusel de ${np} placas">${np} placas</span>` : ''}</div><div><h3>${esc(n.titulo)}</h3>
         <div class="datos">${esc([n.seccion, n.ciudad, f, n.autor].filter(Boolean).join(' · '))}</div>
         <div class="marcas">${n.programada ? marcasProgramada(n) : `${n.web ? `<a class="marca ok" href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Web ✓</a>` : '<span class="marca">Fuera de la web</span>'}${red('Instagram', n.instagram)}${red('Facebook', n.facebook)}
-        ${!n.instagram || n.instagram.error ? `<button class="marca" data-ig="${esc(n.id)}" style="border:0;cursor:pointer;background:#FF9A00;color:#141414;font-weight:700">Publicar en Instagram</button>` : ''}
+        ${n.programadaRedes ? marcasIgProgramado(n) : ''}
+        ${!n.instagram || n.instagram.error ? `<button class="marca" data-ig="${esc(n.id)}" style="border:0;cursor:pointer;background:#FF9A00;color:#141414;font-weight:700">Publicar en Instagram${n.programadaRedes ? ' ahora' : ''}</button>` : ''}
+        ${(!n.instagram || n.instagram.error) && !n.programadaRedes ? `<button class="marca" data-prog-ig="${esc(n.id)}" style="border:1px solid #FF9A00;cursor:pointer;background:#fff;color:#141414;font-weight:700">Programar en Instagram</button>` : ''}
         <button class="marca" data-editar="${esc(n.id)}" style="border:0;cursor:pointer;background:#141414;color:#fff">Editar</button>
         ${n.web ? `<button class="marca" data-ocultar="${esc(n.id)}" style="border:0;cursor:pointer">Sacar de la web</button>` : ''}`}</div></div></div>`;
     }).join('');
@@ -1043,6 +1077,22 @@ $('#lista-publicadas').addEventListener('click', async e => {
       const err = r.nota && [r.nota.instagram, r.nota.facebook].find(x => x && x.error);
       aviso(ya ? (err ? 'Publicada, con un error: ' + err.error : 'Publicada.') : 'Programación cancelada.');
     } catch (er) { aviso(er.message); }
+    cargarPublicadas(); return;
+  }
+  const pi = e.target.closest('[data-prog-ig]');
+  if (pi) {
+    const f = $('#prog-ig-fecha'), en1h = new Date(Date.now() + 60 * 60 * 1000); en1h.setMinutes(0, 0, 0);
+    f.min = fechaLocal(new Date(Date.now() + 3 * 60 * 1000)); f.value = fechaLocal(en1h);
+    const n = PUBLICADAS.find(x => x.id === pi.dataset.progIg);
+    $('#prog-ig-titulo').textContent = n ? n.titulo : '';
+    $('#prog-ig').dataset.id = pi.dataset.progIg; $('#prog-ig').showModal(); return;
+  }
+  const ci = e.target.closest('[data-cancelar-ig]');
+  if (ci) {
+    if (!confirm('¿Cancelar la publicación programada en Instagram? La nota sigue en la web.')) return;
+    ci.disabled = true; ci.textContent = 'Cancelando…';
+    try { await api(`/api/notas/${encodeURIComponent(ci.dataset.cancelarIg)}/cancelar-ig`, { method:'POST', body:'{}' }); aviso('Instagram cancelado. La nota sigue en la web.'); }
+    catch (er) { aviso(er.message); }
     cargarPublicadas(); return;
   }
   const ig = e.target.closest('[data-ig]');
