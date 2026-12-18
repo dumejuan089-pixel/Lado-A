@@ -1,0 +1,4 @@
+# Copiar como .dev.vars (solo para la copia de prueba en la compu; NO son las claves reales)
+SESSION_SECRET=prueba-local-cualquier-texto-largo-1234567890
+REDACCION_USUARIO=redaccion
+REDACCION_CLAVE=clave-de-prueba-123

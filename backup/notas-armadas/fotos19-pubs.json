@@ -1,0 +1,167 @@
+[
+ {
+  "n": "china",
+  "sec": "Internacional",
+  "ciudad": "",
+  "titulo": "Un terremoto en el noroeste de China dejó al menos 62 muertos",
+  "bajada": "El sismo de magnitud 5,8 golpeó la provincia de Gansu de madrugada y derrumbó viviendas",
+  "cuerpo": "Un terremoto de magnitud 5,8 sacudió este lunes el noroeste de China y dejó al menos 62 muertos y 129 heridos, según el último balance de la agencia oficial Xinhua. De las víctimas, 60 murieron en la provincia de Gansu y dos en la vecina región de Ningxia.\n\n## Dónde fue\n\nEl sismo ocurrió a las 5:13, hora local, en el condado de Huining, en la ciudad de Baiyin, provincia de Gansu. El foco estuvo a unos 10 kilómetros de profundidad. El Servicio Geológico de Estados Unidos (USGS) lo midió en 5,4.\n\n## Los daños\n\nEl temblor derrumbó viviendas y dejó personas atrapadas bajo los escombros. Los rescatistas trabajan en una zona de montaña, con frío y nieve. Los primeros reportes hablaban de 39 muertos, pero la cifra fue subiendo durante el día.\n\n## La respuesta\n\nLa Administración de Terremotos de China activó una respuesta de emergencia de nivel tres, en una escala de cuatro. El presidente Xi Jinping ordenó \"máximos esfuerzos\" en el rescate.",
+  "copy": "🌏 Un terremoto en el noroeste de China dejó al menos 62 muertos\n\n➡️ Fue de magnitud 5,8 en la provincia de Gansu\n➡️ Hay 129 heridos y viviendas derrumbadas\n➡️ Los rescatistas trabajan con frío y nieve\n\nDeslizá para ver más 👉\n\n#China #Terremoto #Gansu #LadoA",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Un terremoto en el noroeste de China dejó al menos 62 muertos",
+    "bajada": "El sismo de magnitud 5,8 golpeó la provincia de Gansu de madrugada y derrumbó viviendas"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué pasó?",
+    "textoCuerpo": "- Un sismo de magnitud 5,8 a las 5:13, hora local\n- Epicentro en Huining, provincia de Gansu\n- A unos 10 km de profundidad"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Las víctimas",
+    "textoCuerpo": "- Al menos 62 muertos: 60 en Gansu y 2 en Ningxia\n- 129 heridos\n- Viviendas derrumbadas y gente bajo los escombros"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "El rescate",
+    "textoCuerpo": "- Emergencia de nivel 3, en una escala de 4\n- Xi Jinping pidió \"máximos esfuerzos\"\n- Los rescatistas trabajan con frío y nieve"
+   }
+  ]
+ },
+ {
+  "n": "trambus",
+  "sec": "Nacional",
+  "ciudad": "",
+  "titulo": "El TramBus se prendió fuego en Caballito el día de su debut",
+  "bajada": "No hubo heridos y el servicio quedó suspendido mientras se investigan las causas",
+  "cuerpo": "Una unidad del TramBus, el nuevo servicio de colectivos eléctricos articulados de la Ciudad de Buenos Aires, se prendió fuego este lunes en Caballito, en su primer día de funcionamiento. Fue en la esquina de Rivadavia y La Plata.\n\n## Qué pasó\n\nEl fuego afectó la parte superior y trasera de la unidad, donde están las baterías. Las llamas llegaron a unos cinco metros de altura sobre el techo. Los pasajeros salieron por sus propios medios y no hubo heridos. Los bomberos apagaron el incendio con espuma.\n\n## Por qué\n\nTodavía no se sabe. Según el Gobierno porteño, el fuego se habría originado en el equipo de aire acondicionado, pero tiene que confirmarse con peritajes. Otras versiones apuntan a las baterías, y desde la Ciudad dijeron que no descartan que haya sido intencional.\n\n## Qué sigue\n\nEl servicio quedó suspendido temporalmente. La Ciudad les pidió a las empresas operadoras un informe detallado de lo ocurrido.",
+  "copy": "🔥 El TramBus se prendió fuego en Caballito el día de su debut\n\n➡️ Fue en Rivadavia y La Plata\n➡️ No hubo heridos: los pasajeros salieron solos\n➡️ La causa todavía se investiga\n➡️ El servicio quedó suspendido\n\nDeslizá para ver más 👉\n\n#TramBus #Caballito #CABA #LadoA",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "El TramBus se prendió fuego en Caballito el día de su debut",
+    "bajada": "No hubo heridos y el servicio quedó suspendido mientras se investigan las causas"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué pasó?",
+    "textoCuerpo": "- Una unidad se incendió en Rivadavia y La Plata\n- El fuego tomó el techo y la parte trasera, donde van las baterías\n- Los pasajeros salieron solos y no hubo heridos"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Por qué?",
+    "textoCuerpo": "- La Ciudad apunta al aire acondicionado\n- Otras versiones hablan de las baterías\n- No descartan que haya sido intencional"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué sigue?",
+    "textoCuerpo": "- El servicio quedó suspendido temporalmente\n- Las empresas operadoras tienen que presentar un informe\n- Habrá peritajes para confirmar la causa"
+   }
+  ]
+ },
+ {
+  "n": "independiente",
+  "sec": "Deportes",
+  "ciudad": "",
+  "titulo": "Independiente debe 35,5 millones de dólares, según su auditoría",
+  "bajada": "La dirigencia saliente presentó los números antes de que asuma Luciano Nakis",
+  "cuerpo": "La dirigencia saliente de Independiente presentó una auditoría que informa un pasivo de 35,5 millones de dólares, con corte al 11 de diciembre. Los números se conocieron días antes de que asuma el nuevo presidente, Luciano Nakis.\n\n## Los números\n\nEl pasivo total es de US$ 35.516.713. De eso, unos 9,7 millones son deudas financieras, y cerca de 5 millones corresponden a cheques de pago diferido. La auditoría también estima contingencias por casi 8 millones de dólares y unos 750.000 dólares para pagar el medio aguinaldo del personal.\n\n## La comparación\n\nSegún la gestión saliente, el pasivo es menor que el de unos 46 millones de dólares que había cuando asumió. El informe calcula todo con un dólar a 1.655 pesos: por cada 100 pesos que suba el dólar, la deuda medida en dólares baja unos 844.000.\n\n## Qué viene\n\nNakis prometió en la campaña hacer su propia auditoría de la gestión anterior, así que los números todavía pueden cambiar.",
+  "copy": "🔴 Independiente debe 35,5 millones de dólares, según su auditoría\n\n➡️ La presentó la dirigencia saliente\n➡️ Incluye 750.000 dólares para el aguinaldo\n➡️ Luciano Nakis promete su propia auditoría\n\nDeslizá para ver los números 👉\n\n#Independiente #Nakis #FútbolArgentino #LadoA",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Independiente debe 35,5 millones de dólares, según su auditoría",
+    "bajada": "La dirigencia saliente presentó los números antes de que asuma Luciano Nakis"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Los números",
+    "textoCuerpo": "- Pasivo total: US$ 35,5 millones\n- Deuda financiera: US$ 9,7 millones\n- Contingencias: casi US$ 8 millones\n- Medio aguinaldo: US$ 750.000"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Es mucho?",
+    "textoCuerpo": "- La gestión saliente dice que encontró unos US$ 46 millones\n- Calcula todo con un dólar a $1.655\n- Si sube el dólar, la deuda medida en dólares baja"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué viene?",
+    "textoCuerpo": "- Nakis asume esta semana\n- Prometió hacer su propia auditoría\n- Los números todavía pueden cambiar"
+   }
+  ]
+ },
+ {
+  "n": "acuerdo",
+  "sec": "Nacional",
+  "ciudad": "",
+  "titulo": "Argentina y EE. UU. firmaron un acuerdo de IA, energía nuclear y espacio",
+  "bajada": "Es un memorando firmado en el G20: qué incluye y qué podría significar",
+  "cuerpo": "Argentina y Estados Unidos firmaron este lunes, en el marco de la cumbre del G20 en Miami, un memorando de entendimiento de cooperación tecnológica que algunos medios llaman \"Acuerdo de Prosperidad Tecnológica\". Abarca inteligencia artificial, energía nuclear, exploración espacial, telecomunicaciones y minerales críticos.\n\n## Qué incluye\n\nEn lo nuclear, los dos países se comprometen a negociar un nuevo acuerdo de cooperación nuclear civil para reemplazar el actual, que vence en octubre de 2027. En lo espacial, abarca infraestructura terrestre y satelital, observación de la Tierra, coordinación del tránsito espacial y el uso de energía nuclear en el espacio. Argentina, además, ratificó su apoyo a los Acuerdos Artemis. En tecnología, apunta a sumar sistemas avanzados de inteligencia artificial, reforzar la seguridad de la infraestructura digital y desarrollar redes 5G y 6G.\n\n## Quién lo coordina\n\nDel lado estadounidense, el Departamento de Estado. Del lado argentino, la Secretaría Legal y Técnica de la Presidencia.\n\n## Qué podría significar\n\nUn memorando no es un contrato: marca prioridades y abre la puerta a acuerdos más concretos, pero no fija montos de inversión. Si avanza, podría facilitar inversiones estadounidenses en centros de datos, telecomunicaciones y minería de minerales críticos, como el litio. En lo nuclear, asegura la continuidad de la cooperación con Estados Unidos cuando venza el convenio actual, en un momento en que el Gobierno vende una parte de Nucleoeléctrica. También acerca más a la Argentina a Washington en sectores donde China también busca socios, como las telecomunicaciones y el espacio.\n\n## Lo que falta\n\nEl memorando no trae plazos ni montos. Su impacto real va a depender de los acuerdos que se firmen después y de las inversiones que efectivamente lleguen.",
+  "copy": "🤝 Argentina y EE. UU. firmaron un acuerdo de IA, energía nuclear y espacio\n\n➡️ Lo firmaron en el G20 de Miami\n➡️ Incluye un nuevo convenio nuclear, satélites, 5G y 6G y minerales críticos\n➡️ No fija montos de inversión\n\nDeslizá para entender qué podría significar 👉\n\n#Argentina #EstadosUnidos #G20 #InteligenciaArtificial #LadoA",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Argentina y EE. UU. firmaron un acuerdo de IA, energía nuclear y espacio",
+    "bajada": "Es un memorando firmado en el G20: qué incluye y qué podría significar"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué se firmó?",
+    "textoCuerpo": "- Un memorando de entendimiento de cooperación tecnológica\n- Se firmó en la cumbre del G20 en Miami\n- Abarca IA, energía nuclear, espacio, telecomunicaciones y minerales críticos"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué incluye?",
+    "textoCuerpo": "- Negociar un nuevo acuerdo nuclear civil: el actual vence en 2027\n- Satélites, observación de la Tierra y tránsito espacial\n- Inteligencia artificial, seguridad digital y redes 5G y 6G"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué podría significar?",
+    "textoCuerpo": "- Más inversiones de EE. UU. en datos, telecomunicaciones y minería\n- Continuidad de la cooperación nuclear\n- Un acercamiento mayor a Washington frente a China"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Lo que falta",
+    "textoCuerpo": "- Un memorando no es un contrato\n- No fija montos ni plazos\n- Su impacto depende de los acuerdos que vengan"
+   }
+  ]
+ },
+ {
+  "n": "perez",
+  "sec": "Provinciales",
+  "ciudad": "Río Grande",
+  "titulo": "¿Martín Pérez va por la gobernación?",
+  "bajada": "El intendente de Río Grande se mostró como candidato para 2027 y sacude al peronismo fueguino",
+  "cuerpo": "El intendente de Río Grande, Martín Pérez, dio el primer paso hacia la gobernación de Tierra del Fuego. Publicó un video con el lema \"TDF: Trabajo, Desarrollo y Futuro\", que cierra con la frase \"Martín Pérez 2027\". Por eso varios medios hablan del lanzamiento de su candidatura, aunque todavía no es formal: las elecciones son en 2027.\n\n## Quién lo impulsa\n\nSu partido, Provincia Grande, anunció una campaña para llevarlo a la gobernación y busca armar un frente amplio con candidatos en todas las categorías. El concejal de Río Grande Jonatan Bogado lo respaldó: \"Martín es el mejor candidato que podemos ofrecer para construir un proyecto provincial\". En agosto, el exintendente Ricardo Furlan ya lo había mencionado como posible candidato.\n\n## Por qué inquieta al peronismo\n\nEl gobernador Gustavo Melella respalda al intendente de Ushuaia, Walter Vuoto. Si el peronismo quiere ir unido en 2027, uno de los dos tendría que bajarse.\n\n## El juego nacional\n\nSegún publicaron medios nacionales, Pérez se estaría acercando a la estructura de Axel Kicillof y a peronistas de otras provincias que exploran una alianza sin Cristina Kirchner para 2027.\n\n## Lo que falta\n\nTodavía no hay inscripción de candidaturas ni internas definidas. Las elecciones son en 2027, el mismo año en que termina su mandato como intendente de Río Grande.",
+  "copy": "🗳️ ¿Martín Pérez va por la gobernación?\n\n➡️ Publicó un video con el lema \"TDF: Trabajo, Desarrollo y Futuro\" y la firma \"Martín Pérez 2027\"\n➡️ Provincia Grande lo impulsa como candidato a gobernador\n➡️ Melella apoya a Walter Vuoto: el peronismo tendrá que ordenarse\n➡️ Todavía no es una candidatura formal\n\nDeslizá para entenderlo 👉\n\n#RíoGrande #TierraDelFuego #MartínPérez #Elecciones2027 #LadoA",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "¿Martín Pérez va por la gobernación?",
+    "bajada": "El intendente de Río Grande se mostró como candidato para 2027 y sacude al peronismo fueguino"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué hizo?",
+    "textoCuerpo": "- Publicó un video con el lema \"TDF: Trabajo, Desarrollo y Futuro\"\n- Cierra con la frase \"Martín Pérez 2027\"\n- Todavía no es una candidatura formal"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Quién lo apoya?",
+    "textoCuerpo": "- Su partido, Provincia Grande, lanzó una campaña por él\n- Busca un frente amplio con candidatos en todas las categorías\n- El concejal Jonatan Bogado: \"Es el mejor candidato que podemos ofrecer\""
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Por qué inquieta al peronismo?",
+    "textoCuerpo": "- Melella respalda a Walter Vuoto, intendente de Ushuaia\n- Para ir unidos, uno de los dos tendría que bajarse\n- Pérez se acercaría a Kicillof y a peronistas de otras provincias"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué falta?",
+    "textoCuerpo": "- Las elecciones son en 2027\n- Ese año también termina su mandato como intendente\n- No hay inscripción ni internas definidas"
+   }
+  ]
+ }
+]

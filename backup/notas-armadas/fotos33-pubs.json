@@ -1,0 +1,43 @@
+[
+ {
+  "n": "cepa",
+  "sec": "Economía nacional",
+  "ciudad": "",
+  "titulo": "Tres años de Milei: el CEPA midió diez indicadores de la economía real y todos empeoraron",
+  "bajada": "Empleo, salarios, jubilaciones, consumo, industria, deudas y tarifas. Qué dice el informe y qué no mide",
+  "cuerpo": "El Centro de Economía Política Argentina (CEPA) publicó el informe “Tres años de Milei: el balance de la economía real”, en el que compara diez indicadores entre noviembre de 2023 y los últimos datos de 2026. Según el estudio, que usa datos del INDEC, la ANSES, el Banco Central y la Superintendencia de Riesgos del Trabajo, los diez empeoraron.\n\n## Empleo\n\nEntre noviembre de 2023 y agosto de 2026 se perdieron 467.989 puestos de trabajo registrados: unos 466 por día. La cantidad de empleadores pasó de 512.357 a 479.928. La desocupación subió del 6,2 % al 7,9 % y la informalidad, del 41,4 % al 45 %.\n\n## Salarios y jubilaciones\n\nLos salarios registrados perdieron un 7 % de poder adquisitivo. La jubilación mínima con bono perdió un 19,4 %: el bono sigue congelado en $70.000.\n\n## Consumo e industria\n\nLas ventas en supermercados están un 10,6 % por debajo del promedio previo a la asunción de Milei. La producción industrial cayó un 10,7 % frente al promedio de 2023.\n\n## Deudas y tarifas\n\nLa morosidad de las familias con los bancos pasó del 2,7 % al 12,2 %, el nivel más alto desde 2004. La canasta de servicios públicos del AMBA aumentó un 950 % entre diciembre de 2023 y noviembre de 2026, frente a una inflación del 269 %.\n\n## Lo que el informe no mide\n\nEl CEPA es un centro de estudios con una mirada crítica del Gobierno. Su informe se concentra en la economía real y no analiza la baja de la inflación ni el superávit fiscal, los dos logros que destaca la gestión de Milei.",
+  "copy": "📊 Tres años de Milei: el CEPA midió diez indicadores y todos empeoraron\n\n➡️ 467.989 empleos registrados menos\n➡️ Morosidad de las familias: del 2,7% al 12,2%\n➡️ Jubilación mínima: −19,4%\n\nDeslizá para ver los números 👉\n\n#LadoA #CEPA #Economía #Empleo #Salarios",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Tres años de Milei: diez indicadores de la economía real empeoraron",
+    "bajada": "Lo dice un informe del CEPA con datos oficiales"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Empleo",
+    "textoCuerpo": "Noviembre 2023 → 2026\n\n- Puestos registrados\n- Empleadores\n- Desocupación\n- Informalidad"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Salarios y jubilaciones",
+    "textoCuerpo": "Poder de compra desde 2023\n\n- Salarios registrados\n- Jubilación mínima con bono\n- Bono jubilados, congelado"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Consumo e industria",
+    "textoCuerpo": "Frente a antes de 2024\n\n- Ventas en supermercados\n- Producción industrial"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Deudas y tarifas",
+    "textoCuerpo": "Noviembre 2023 → 2026\n\n- Morosidad de las familias\n- Tarifas de servicios (AMBA)\n- Inflación del período"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Lo que no mide",
+    "textoCuerpo": "- El CEPA es crítico del Gobierno\n- No analiza la baja de la inflación\n- Ni el superávit fiscal que destaca Milei"
+   }
+  ]
+ }
+]

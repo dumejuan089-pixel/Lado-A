@@ -1,0 +1,33 @@
+[
+ {
+  "n": "sutef",
+  "sec": "Provinciales",
+  "ciudad": "",
+  "titulo": "SUTEF pidió el juicio político del Fiscal de Estado por las exoneraciones de 17 docentes",
+  "bajada": "El gremio lo responsabiliza por el proceso que terminó con el Decreto 3004/15, que la Justicia declaró nulo. Lo presentó al cumplirse 11 años de las exoneraciones",
+  "cuerpo": "El SUTEF presentó un pedido de juicio político contra el Fiscal de Estado de Tierra del Fuego, Virgilio Martínez de Sucre. El gremio docente lo hizo el miércoles 16 de diciembre, cuando se cumplieron 11 años de la exoneración de 17 docentes por el Decreto provincial 3004/15.\n\nEl sindicato sostiene que el Fiscal de Estado tuvo «un papel central» en ese proceso, al que califica de «persecución política y sindical», y pide su remoción.\n\n## Qué plantea el gremio\n\n- Que los dictámenes que intervinieron no recomendaban las exoneraciones y aun así se avanzó con las sanciones\n- Que se vulneraron las garantías constitucionales y el derecho de defensa de los docentes\n- Que la ofensiva empezó en el gobierno de Fabiana Ríos y siguió en la gestión de Rosana Bertone\n\n## Qué dijo la Justicia\n\nLas exoneraciones fueron por la participación de los docentes en una protesta en Casa de Gobierno en mayo de 2013. En diciembre de 2022, una sentencia declaró nulo el Decreto 3004/15. La Cámara de Apelaciones confirmó el fallo en 2024 y la nulidad quedó firme en mayo de 2026, cuando el Superior Tribunal de Justicia rechazó el recurso que había presentado el propio Fiscal de Estado.\n\n## Lo que falta\n\n«La nulidad judicial confirmó que teníamos razón, pero la reparación todavía está pendiente», sostuvo el SUTEF, que señaló que todavía queda un docente exonerado y derechos laborales por restituir.\n\nEl pedido de juicio político tiene que ser tratado por la Legislatura.",
+  "copy": "⚖️ SUTEF pidió el juicio político del Fiscal de Estado\n\nEl gremio docente lo responsabiliza por el proceso que terminó con la exoneración de 17 docentes por el Decreto 3004/15, hace 11 años.\n\n➡️ Dice que los dictámenes no recomendaban las exoneraciones\n➡️ La Justicia declaró nulo el decreto en 2022 y el fallo quedó firme en mayo de 2026\n➡️ El recurso que había presentado el Fiscal de Estado fue rechazado\n➡️ Todavía queda un docente exonerado\n\n#LadoA #SUTEF #JuicioPolítico #TierraDelFuegoAIAS",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "SUTEF pidió el juicio político del Fiscal de Estado",
+    "bajada": "Lo responsabiliza por las exoneraciones de 17 docentes en 2015, que la Justicia declaró nulas"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Qué plantea el gremio",
+    "textoCuerpo": "- Que el Fiscal de Estado tuvo un papel central en las exoneraciones\n- Que los dictámenes no las recomendaban y aun así se avanzó\n- Que se vulneró el derecho de defensa de los docentes"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Qué dijo la Justicia",
+    "textoCuerpo": "- 2022: una sentencia declaró nulo el Decreto 3004/15\n- 2024: lo confirmó la Cámara de Apelaciones\n- Mayo de 2026: quedó firme, tras el rechazo del recurso del Fiscal de Estado"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Lo que falta",
+    "textoCuerpo": "- Todavía queda un docente exonerado\n- Hay derechos laborales por restituir\n- El pedido de juicio político lo tiene que tratar la Legislatura"
+   }
+  ]
+ }
+]

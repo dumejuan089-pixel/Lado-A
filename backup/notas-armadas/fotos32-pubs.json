@@ -1,0 +1,33 @@
+[
+ {
+  "n": "desempleo",
+  "sec": "Economía nacional",
+  "ciudad": "",
+  "titulo": "El desempleo llegó al 7,9 %: cómo le fue a cada uno de los últimos cinco gobiernos",
+  "bajada": "Es el dato más alto de la gestión de Milei. La comparación con Cristina Kirchner, Macri y Alberto Fernández",
+  "cuerpo": "La desocupación llegó al 7,9 % en el segundo trimestre de 2026, según el INDEC. Son unas 1,2 millones de personas que buscan trabajo y no lo consiguen. Es 0,3 puntos más que un año atrás y el valor más alto desde que asumió Javier Milei. El INDEC publicará el dato del tercer trimestre el jueves 18 de diciembre.\n\n## Gobierno por gobierno\n\nPara comparar, tomamos el último dato disponible antes de que asumiera cada presidente y el último dato de su gestión.\n\n- Cristina Kirchner (2007-2011): asumió con 8,1 % y terminó su primer mandato con 6,7 %.\n- Cristina Kirchner (2011-2015): de 6,7 % a 5,9 %, el último dato que publicó el INDEC en su gestión.\n- Mauricio Macri (2015-2019): no hay dato al asumir, porque el INDEC dejó de publicar la serie durante la emergencia estadística. El primer dato de su gestión fue 9,3 % y terminó con 8,9 %. Su pico fue 10,6 %, a mediados de 2019.\n- Alberto Fernández (2019-2023): de 8,9 % a 5,7 %. En el medio, por la pandemia, la desocupación llegó al 13,1 %, el valor más alto de los cinco gobiernos.\n- Javier Milei (desde 2023): asumió con 5,7 % y hoy está en 7,9 %.\n\n## A tener en cuenta\n\nLos datos de 2007 a 2015 se publicaron con el INDEC intervenido, por lo que muchos especialistas los consideran poco confiables. Además, la tasa de desocupación no mide la calidad del empleo: en los últimos años creció el trabajo informal y por cuenta propia.\n\n## Qué significa\n\nMilei es, de los últimos cinco gobiernos, el único que tiene hoy más desocupación que cuando asumió. Aun así, la tasa actual está por debajo de los picos de las gestiones de Macri y de Alberto Fernández.",
+  "copy": "📉 El desempleo llegó al 7,9%: cómo le fue a cada gobierno\n\n➡️ Es el dato más alto de la gestión de Milei\n➡️ Son 1,2 millones de personas sin trabajo\n➡️ Comparamos los últimos cinco gobiernos\n\nDeslizá para ver la comparación 👉\n\n#LadoA #Desempleo #INDEC #Trabajo #Economía",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "El desempleo llegó al 7,9%: cómo le fue a cada gobierno",
+    "bajada": "Es el dato más alto de la gestión de Milei"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "El dato",
+    "textoCuerpo": "- Desocupación: 7,9% en el segundo trimestre\n- Son 1,2 millones de personas\n- 0,3 puntos más que hace un año"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Gobierno por gobierno",
+    "textoCuerpo": "Al asumir y al irse\n\n- Cristina Kirchner\n- Cristina Kirchner\n- Mauricio Macri\n- Alberto Fernández\n- Javier Milei"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Los picos",
+    "textoCuerpo": "- Alberto Fernández: 13,1%, en la pandemia\n- Mauricio Macri: 10,6%, a mediados de 2019\n- Javier Milei: 7,9%, el dato actual"
+   }
+  ]
+ }
+]

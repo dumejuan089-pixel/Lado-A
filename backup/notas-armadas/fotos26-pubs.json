@@ -1,0 +1,203 @@
+[
+{
+"n": "modulos",
+"sec": "Provinciales",
+"ciudad": "",
+"titulo": "Módulos alimentarios: cuándo y dónde se entregan en Río Grande, Ushuaia y Tolhuin",
+"bajada": "La entrega para titulares del programa Bienestar será del 21 al 23 de diciembre. Hay que ir con el DNI",
+"cuerpo": "El Ministerio de Bienestar Ciudadano y Justicia de Tierra del Fuego dio a conocer el cronograma de entrega de los módulos alimentarios de diciembre. Será entre el lunes 21 y el miércoles 23, en las tres ciudades, para los titulares del programa Bienestar.\n\n## Río Grande\n\nLa entrega será de 10 a 15, en un lugar distinto cada día según el barrio:\n\n- **Lunes 21:** Casa del Deporte (Señora de Itatí y Las Azucenas), para la Margen Sur.\n- **Martes 22:** Gimnasio Muriel (San Martín 2562), para Chacra IV.\n- **Miércoles 23:** Dirección de Abastecimiento Social (Estrada 770), para Chacra XI, Chacra XIII y alrededores.\n\n## Ushuaia\n\nEl martes 22, de 12 a 18, en el gimnasio de la Escuela N.° 13 (Luis Vernet 1800).\n\n## Tolhuin\n\nEl miércoles 23, de 10 a 16, en dos lugares: la Oficina de Adulto Mayor (Santiago Rupatini 655) y la Casa del Deporte (Seriot 321).\n\n## Qué hay que llevar\n\nLos titulares tienen que presentarse con su DNI en el lugar que les corresponde. Ante cualquier duda, conviene consultar antes en el Ministerio de Bienestar Ciudadano y Justicia, porque en otras entregas hubo cambios de último momento en el cronograma.",
+"copy": "🛒 Módulos alimentarios: cuándo y dónde se entregan\n\n➡️ Del 21 al 23 de diciembre, en Río Grande, Ushuaia y Tolhuin\n➡️ Para titulares del programa Bienestar\n➡️ Hay que ir con el DNI\n\nDeslizá para ver el lugar de tu ciudad 👉\n\n#LadoA #TierraDelFuego #RíoGrande #Ushuaia #Tolhuin #MódulosAlimentarios",
+"pags": [
+{
+"tpl": "noticia",
+"titulo": "Módulos alimentarios: cuándo y dónde se entregan",
+"bajada": "Del 21 al 23 de diciembre, para titulares del programa Bienestar. Hay que ir con el DNI"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Río Grande · de 10 a 15",
+"textoCuerpo": "- Lunes 21: Casa del Deporte (Itatí y Las Azucenas), Margen Sur\n- Martes 22: Gimnasio Muriel (San Martín 2562), Chacra IV\n- Miércoles 23: Abastecimiento Social (Estrada 770), Chacras XI y XIII"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Ushuaia",
+"textoCuerpo": "- Martes 22 de diciembre\n- De 12 a 18\n- Gimnasio de la Escuela N.° 13 (Luis Vernet 1800)"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Tolhuin",
+"textoCuerpo": "- Miércoles 23 de diciembre, de 10 a 16\n- Oficina de Adulto Mayor (Santiago Rupatini 655)\n- Casa del Deporte (Seriot 321)"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Qué llevar",
+"textoCuerpo": "- El DNI del titular\n- Ir al lugar que corresponde a tu barrio o ciudad\n- Ante dudas, consultá en Bienestar Ciudadano"
+}
+]
+},
+{
+"n": "inflacion",
+"sec": "Economía nacional",
+"ciudad": "",
+"titulo": "Inflación: 1,5 % en el país, pero 2,2 % en la Patagonia",
+"bajada": "El INDEC informó la inflación más baja de 2026. Nuestra región tuvo la suba más alta del país",
+"cuerpo": "La inflación de noviembre fue del 1,5 %, según informó este martes el INDEC. Es la más baja de 2026 y una baja importante frente al 2,2 % de octubre. Las consultoras privadas esperaban un número de entre 1,6 % y 1,9 %.\n\n## La Patagonia, la región más cara\n\nEl dato nacional esconde una diferencia que se siente en Tierra del Fuego: en la Patagonia los precios subieron un 2,2 % en noviembre, la cifra más alta de todas las regiones del país.\n\n## Qué subió más\n\nLos servicios aumentaron un 2,8 % y los bienes, un 0,8 %. Los precios regulados, como tarifas y combustibles, subieron un 2,6 %, mientras que los estacionales, como frutas y verduras, bajaron un 0,4 %. La inflación núcleo, que deja afuera esos dos grupos y muestra la tendencia de fondo, fue del 1,4 %.\n\n## El año\n\nEn los primeros once meses de 2026, la inflación acumulada llega al 28,3 %. En los últimos doce meses, la suba de precios fue del 31,9 %.\n\n## Qué significa\n\nQue la inflación baje no quiere decir que los precios bajen: quiere decir que suben más despacio. Y en la Patagonia, en noviembre, subieron bastante más rápido que en el resto del país.",
+"copy": "📊 Inflación: 1,5 % en el país, 2,2 % en la Patagonia\n\n➡️ Es la más baja de 2026\n➡️ Pero nuestra región tuvo la suba más alta\n➡️ Lo que más subió: los servicios, 2,8 %\n\nDeslizá para ver los números 👉\n\n#LadoA #Inflación #INDEC #Patagonia #TierraDelFuego",
+"pags": [
+{
+"tpl": "noticia",
+"titulo": "Inflación: 1,5% en el país, pero 2,2% en la Patagonia",
+"bajada": "El INDEC informó la más baja del año. Nuestra región tuvo la suba más alta"
+},
+{
+"tpl": "texto",
+"textoTitulo": "El número: 1,5%",
+"textoCuerpo": "- Es la inflación más baja de 2026\n- En octubre había sido 2,2%\n- Las consultoras esperaban entre 1,6% y 1,9%"
+},
+{
+"tpl": "texto",
+"textoTitulo": "¿Y en la Patagonia?",
+"textoCuerpo": "- Los precios subieron 2,2%\n- Es la región con la suba más alta del país\n- Casi un punto más que el promedio nacional"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Qué subió más",
+"textoCuerpo": "- Servicios: 2,8%\n- Tarifas y precios regulados: 2,6%\n- Bienes: 0,8%. Frutas y verduras bajaron 0,4%"
+},
+{
+"tpl": "texto",
+"textoTitulo": "¿Qué significa?",
+"textoCuerpo": "- En el año la inflación suma 28,3%\n- Los precios no bajan: suben más despacio\n- Y en la Patagonia, más rápido que en el resto"
+}
+]
+},
+{
+"n": "g20",
+"sec": "Nacional",
+"ciudad": "",
+"titulo": "G20: los dos acuerdos que firmó Argentina con Estados Unidos",
+"bajada": "Uno de tecnología, con inteligencia artificial, energía y minerales, y otro de cooperación espacial. Son memorandos: las inversiones todavía tienen que llegar",
+"cuerpo": "Javier Milei participó de la cumbre del G20 en Miami y la Argentina firmó dos acuerdos con Estados Unidos.\n\n## El acuerdo tecnológico\n\nEs un memorando de entendimiento llamado \"Acuerdo de Prosperidad Tecnológica\". Abarca inteligencia artificial, telecomunicaciones (5G y 6G), energía nuclear, minerales críticos y Vaca Muerta. Según el canciller Pablo Quirno, la Argentina es uno de los cinco países que lo firmaron, junto con Japón, Corea, Finlandia y Suecia.\n\n## El acuerdo espacial\n\nMilei dejó por un momento la reunión plenaria del G20 para presenciar la firma de una declaración conjunta de cooperación espacial entre el secretario de Estado norteamericano, Marco Rubio, y Quirno. Según El Cronista, el texto busca facilitar el financiamiento de proyectos a través de organismos estadounidenses como el Eximbank y la DFC.\n\n## La promesa de inversión\n\nEl embajador de Estados Unidos, Peter Lamelas, mencionó la posibilidad de un financiamiento de hasta US$3.500 millones del Eximbank para un proyecto de inteligencia artificial en Neuquén. Por ahora es una posibilidad, no un anuncio firmado.\n\n## Qué falta\n\nLos memorandos son acuerdos de intención: fijan temas y reglas de cooperación, pero no traen plata por sí mismos. Las inversiones y los créditos tienen que concretarse proyecto por proyecto.",
+"copy": "🤝 G20: los dos acuerdos que firmó Argentina con Estados Unidos\n\n➡️ Tecnología: inteligencia artificial, energía nuclear, minerales y Vaca Muerta\n➡️ Espacio: cooperación firmada con Marco Rubio\n➡️ Se habla de hasta US$3.500 millones para Neuquén\n\nDeslizá para ver qué dice cada uno 👉\n\n#LadoA #G20 #Milei #EstadosUnidos #Argentina",
+"pags": [
+{
+"tpl": "noticia",
+"titulo": "G20: los dos acuerdos que firmó Argentina con Estados Unidos",
+"bajada": "Uno de tecnología y otro espacial. Son memorandos: las inversiones todavía tienen que llegar"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Acuerdo 1: tecnología",
+"textoCuerpo": "- Inteligencia artificial, 5G y 6G\n- Energía nuclear, minerales críticos y Vaca Muerta\n- Lo firmaron 5 países: Argentina, Japón, Corea, Finlandia y Suecia"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Acuerdo 2: el espacio",
+"textoCuerpo": "- Lo firmaron Marco Rubio y el canciller Quirno\n- Milei dejó el plenario del G20 para presenciarlo\n- Busca financiamiento de organismos de EE.UU."
+},
+{
+"tpl": "texto",
+"textoTitulo": "La promesa",
+"textoCuerpo": "- Hasta US$3.500 millones para inteligencia artificial en Neuquén\n- Lo mencionó el embajador Peter Lamelas\n- Por ahora es una posibilidad, no un anuncio firmado"
+},
+{
+"tpl": "texto",
+"textoTitulo": "¿Qué falta?",
+"textoCuerpo": "- Los memorandos son acuerdos de intención\n- No traen plata por sí mismos\n- Las inversiones tienen que concretarse una por una"
+}
+]
+},
+{
+"n": "colombia",
+"sec": "Internacional",
+"ciudad": "",
+"titulo": "Colombia rompió relaciones con Cuba y Nicaragua: por qué lo hizo",
+"bajada": "El presidente Abelardo de la Espriella dijo que ambos gobiernos son dictaduras que violan los derechos humanos. Les dio 24 horas a sus diplomáticos para irse del país",
+"cuerpo": "Colombia rompió formalmente las relaciones diplomáticas con Cuba y Nicaragua. Lo anunció el presidente Abelardo de la Espriella el 14 de diciembre, y los diplomáticos de los dos países tienen 24 horas desde la notificación oficial para salir de Colombia. Antes, el presidente ya había ordenado cerrar las embajadas colombianas en La Habana y en Managua.\n\n## Por qué lo hizo\n\nDe la Espriella dijo que Colombia \"no tendrá ningún tipo de relación con regímenes autoritarios\". Justificó la decisión en las denuncias de violaciones sistemáticas de los derechos humanos en ambos países, documentadas por la Comisión Interamericana de Derechos Humanos (CIDH) y por organismos de las Naciones Unidas. También aclaró que la medida \"va contra los tiranos\" y no contra los pueblos de Cuba y Nicaragua.\n\nLa ruptura estaba entre sus promesas de campaña.\n\n## Las reacciones\n\nEl Gobierno de Cuba calificó la decisión de \"absurda\", y el embajador cubano se despidió con un \"Patria o muerte\" antes de regresar a La Habana. En Colombia, la medida dividió opiniones: legisladores oficialistas la respaldaron y la excanciller Rosa Villavicencio la cuestionó.",
+"copy": "🇨🇴 Colombia rompió relaciones con Cuba y Nicaragua\n\n➡️ Lo anunció el presidente Abelardo de la Espriella\n➡️ Dijo que ambos gobiernos son dictaduras que violan los derechos humanos\n➡️ Les dio 24 horas a sus diplomáticos para irse\n\nDeslizá para saber por qué 👉\n\n#LadoA #Colombia #Cuba #Nicaragua #Internacional",
+"pags": [
+{
+"tpl": "noticia",
+"titulo": "Colombia rompió relaciones con Cuba y Nicaragua",
+"bajada": "El presidente De la Espriella dijo que son dictaduras que violan los derechos humanos"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Qué decidió",
+"textoCuerpo": "- Rompió relaciones diplomáticas con los dos países\n- Sus diplomáticos tienen 24 horas para irse\n- Ya había cerrado las embajadas en La Habana y Managua"
+},
+{
+"tpl": "texto",
+"textoTitulo": "¿Por qué?",
+"textoCuerpo": "- Dice que son \"regímenes autoritarios\"\n- Por denuncias de la CIDH y la ONU sobre derechos humanos\n- \"Va contra los tiranos, no contra los pueblos\""
+},
+{
+"tpl": "texto",
+"textoTitulo": "Las reacciones",
+"textoCuerpo": "- Cuba calificó la decisión de \"absurda\"\n- El embajador cubano se fue con un \"Patria o muerte\"\n- En Colombia, la medida dividió opiniones"
+}
+]
+},
+{
+"n": "verano",
+"sec": "Provinciales",
+"ciudad": "Ushuaia",
+"titulo": "Ushuaia arrancó el verano con diez cruceros en un día y 74 % de ocupación",
+"bajada": "El sábado llegaron más de 6.500 pasajeros por mar. En el último fin de semana largo, cada turista gastó cerca de $1 millón",
+"cuerpo": "La temporada de verano arrancó fuerte en Ushuaia. El sábado 12 de diciembre hubo diez cruceros amarrados al mismo tiempo en el puerto, con más de 6.500 pasajeros, y entre el 12 y el 14 de diciembre el aeropuerto registró 42 vuelos.\n\n## El fin de semana largo\n\nEn el último fin de semana largo del año, Ushuaia tuvo una ocupación hotelera y parahotelera estimada del 74 %, según el relevamiento provincial. Cada turista gastó unos $330.000 por día y se quedó alrededor de tres días, lo que da un gasto de casi $1 millón por visitante.\n\nLos números varían según la fuente: otros relevamientos hablan de una ocupación de entre el 61 % y el 78 % para esos días, y no se informó el total de visitantes.\n\n## Por qué importa\n\nLos cruceros y los vuelos llenos mueven a toda la ciudad: hotelería, gastronomía, excursiones, transporte y comercio. Diciembre, enero y febrero son los meses más fuertes de la temporada en el Fin del Mundo.",
+"copy": "🚢 Ushuaia arrancó el verano con diez cruceros en un día\n\n➡️ Diez cruceros en un día y más de 6.500 pasajeros\n➡️ 42 vuelos en un fin de semana\n➡️ 74 % de ocupación en el último fin de semana largo\n\nDeslizá para ver los números 👉\n\n#LadoA #Ushuaia #Turismo #Cruceros #TierraDelFuego",
+"pags": [
+{
+"tpl": "noticia",
+"titulo": "Ushuaia arrancó el verano con diez cruceros en un día",
+"bajada": "Más de 6.500 pasajeros por mar y 74% de ocupación en el último fin de semana largo"
+},
+{
+"tpl": "texto",
+"textoTitulo": "Por mar y por aire",
+"textoCuerpo": "- Sábado 12: diez cruceros al mismo tiempo\n- Más de 6.500 pasajeros en un día\n- 42 vuelos entre el 12 y el 14 de diciembre"
+},
+{
+"tpl": "texto",
+"textoTitulo": "El fin de semana largo",
+"textoCuerpo": "- 74% de ocupación, según la provincia\n- Cada turista gastó unos $330.000 por día\n- Se quedaron unos tres días: casi $1 millón cada uno"
+}
+]
+},
+{
+"n": "presupuesto",
+"sec": "Provinciales",
+"ciudad": "",
+"titulo": "Tierra del Fuego podría arrancar 2027 sin presupuesto nuevo: qué significa",
+"bajada": "El proyecto sigue en la Legislatura y no estaría el acuerdo para aprobarlo antes de fin de año. La provincia seguiría con el presupuesto reconducido",
+"cuerpo": "Tierra del Fuego podría empezar 2027 sin una ley de presupuesto nueva. El proyecto que envió el Gobierno provincial sigue en la Legislatura y, según anticipan desde el propio Ejecutivo y economistas que siguen el tema, no estaría el acuerdo para aprobarlo antes de fin de año.\n\n## Qué es un presupuesto reconducido\n\nEl presupuesto es la ley que dice cuánta plata espera recaudar la provincia y en qué la puede gastar durante el año. Si la Legislatura no aprueba uno nuevo, la normativa provincial prevé que se \"reconduzca\" el vigente: se sigue usando el del año anterior, con sus mismas partidas.\n\nNo sería la primera vez. Según recordó la legisladora Victoria Vuoto, la provincia ya funciona este año con un presupuesto reconducido.\n\n## Por qué podría pasar\n\nEl proyecto para 2027 prevé gastos por unos $2,74 billones y un déficit de $137.955 millones. Se empezó a tratar en comisión el 4 de noviembre, pero no habría consenso entre los bloques. El economista Federico Rayes advirtió que hay \"alta probabilidad\" de que la provincia siga trabajando con una reconducción.\n\n## Qué cambiaría\n\nCon un presupuesto reconducido, el Estado seguiría funcionando y pagando sueldos, pero con números pensados para otro año, en un contexto de inflación. Además, no regirían las medidas nuevas que trae el proyecto: entre ellas, la suspensión durante 2027 del beneficio de reducción de Ingresos Brutos para los contribuyentes que pagan al día, y las autorizaciones para tomar nueva deuda.\n\n## Qué tendría que pasar\n\nPara que haya presupuesto nuevo, la Legislatura tendría que aprobarlo en lo que queda del año o durante 2027. Mientras tanto, la provincia seguiría con las cuentas del presupuesto anterior.",
+"copy": "🏛️ Tierra del Fuego podría arrancar 2027 sin presupuesto nuevo\n\n➡️ El proyecto sigue en la Legislatura\n➡️ No estaría el acuerdo para aprobarlo antes de fin de año\n➡️ La provincia seguiría con el presupuesto reconducido\n\nDeslizá para entender qué significa 👉\n\n#LadoA #TierraDelFuego #Presupuesto #Legislatura",
+"pags": [
+{
+"tpl": "noticia",
+"titulo": "Tierra del Fuego podría arrancar 2027 sin presupuesto nuevo",
+"bajada": "El proyecto sigue en la Legislatura y no estaría el acuerdo para aprobarlo antes de fin de año"
+},
+{
+"tpl": "texto",
+"textoTitulo": "¿Qué es un presupuesto reconducido?",
+"textoCuerpo": "- Si no se aprueba uno nuevo, se usa el del año anterior\n- Con las mismas partidas de gastos\n- La provincia ya funciona así este año"
+},
+{
+"tpl": "texto",
+"textoTitulo": "¿Por qué podría pasar?",
+"textoCuerpo": "- El proyecto prevé gastos por $2,74 billones\n- Y un déficit de casi $138.000 millones\n- No habría consenso entre los bloques"
+},
+{
+"tpl": "texto",
+"textoTitulo": "¿Qué cambiaría?",
+"textoCuerpo": "- El Estado seguiría funcionando y pagando sueldos\n- Pero con números pensados para otro año\n- No regirían las medidas nuevas del proyecto"
+},
+{
+"tpl": "texto",
+"textoTitulo": "¿Qué tendría que pasar?",
+"textoCuerpo": "- La Legislatura tendría que aprobarlo\n- Puede ser en lo que queda del año o en 2027\n- Mientras tanto, seguirían las cuentas anteriores"
+}
+]
+}
+]

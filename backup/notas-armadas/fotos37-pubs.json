@@ -1,0 +1,33 @@
+[
+ {
+  "n": "bio",
+  "sec": "Economía",
+  "ciudad": "",
+  "titulo": "Biocombustibles: ya es ley y sube la mezcla en la nafta y el gasoil",
+  "bajada": "Diputados la sancionó con 145 votos a favor y 69 en contra. El bioetanol en la nafta pasará del 12 al 15 % y el biodiésel en el gasoil, del 7,5 al 10 %",
+  "cuerpo": "La Cámara de Diputados convirtió en ley en la madrugada de este jueves el nuevo régimen de biocombustibles. Fueron 145 votos a favor y 69 en contra. El proyecto ya tenía media sanción del Senado, así que con esta votación quedó sancionado.\n\n## Qué cambia en el surtidor\n\nLa ley sube la proporción de biocombustibles que se mezcla con los combustibles que se venden en las estaciones de servicio. El bioetanol en las naftas pasará del 12 al 15 % y el biodiésel en el gasoil, del 7,5 al 10 %. Los nuevos porcentajes tienen que aplicarse dentro del año de sancionada la ley.\n\n## Las reglas\n\nEl régimen tendrá una vigencia de 15 años, un plazo que el sector pedía para poder planificar inversiones. En el bioetanol, la ley reserva un 6 % para el que se produce con caña de azúcar y otro 6 % para el que se hace con maíz.\n\n## Lo que estima el sector\n\nLa industria del bioetanol proyecta inversiones por unos 1.000 millones de dólares con la nueva ley. También calcula que, con un corte del 15 %, el país habría ahorrado 410 millones de dólares en importación de naftas.\n\nCórdoba es una de las provincias más beneficiadas: según datos del sector, en 2024 produjo el 73 % del bioetanol de maíz del país, en tres plantas.\n\n## Por qué nos toca\n\nEl cambio alcanza a la nafta y al gasoil que se venden en todo el país, incluida Tierra del Fuego.",
+  "copy": "⛽ Biocombustibles: ya es ley\n\nDiputados la sancionó con 145 votos a favor y 69 en contra.\n\n➡️ Bioetanol en la nafta: del 12 al 15%\n➡️ Biodiésel en el gasoil: del 7,5 al 10%\n➡️ Rige por 15 años\n➡️ El sector proyecta inversiones por US$1.000 millones\n\nDeslizá para ver más 👉\n\n#LadoA #Biocombustibles #Bioetanol #Diputados #TierraDelFuegoAIAS",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Biocombustibles: ya es ley",
+    "bajada": "Diputados la sancionó con 145 votos a favor y 69 en contra"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Qué cambia en el surtidor",
+    "textoCuerpo": "- Bioetanol en la nafta: del 12% al 15%\n- Biodiésel en el gasoil: del 7,5% al 10%\n- Dentro del año de sancionada la ley"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Las reglas",
+    "textoCuerpo": "- El régimen rige por 15 años\n- En el bioetanol, 6% para el de caña de azúcar\n- Y otro 6% para el de maíz"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Lo que estima el sector",
+    "textoCuerpo": "- US$1.000 millones en inversiones\n- Con el corte del 15%, US$410 millones menos en importación de naftas\n- Córdoba produjo el 73% del bioetanol de maíz en 2024"
+   }
+  ]
+ }
+]

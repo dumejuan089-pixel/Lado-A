@@ -1,0 +1,63 @@
+[
+ {
+  "n": "newsan",
+  "sec": "Provinciales",
+  "ciudad": "Ushuaia",
+  "titulo": "Newsan Food inauguró una planta de mariscos en Ushuaia",
+  "bajada": "Acompañaron el gobernador Gustavo Melella, los ministros Gabriela Castillo y Francisco Devita y el legislador Federico Greve",
+  "cuerpo": "Newsan Food inauguró este domingo una nueva planta en Ushuaia para procesar centollón, mejillones, calamar y otras especies. El corte de cinta fue en Avenida Perito Moreno 2552 y contó con la presencia del gobernador Gustavo Melella, la ministra de Energía, Gabriela Castillo, el ministro de Producción, Francisco Devita, y el legislador Federico Greve.\n\n## La planta\n\nEs parte de la unidad de negocios de pesca de la empresa. Según los datos presentados en la inauguración, tiene una capacidad de procesamiento de más de 1.200 kilos por hora y demandó más de USD 1,5 millones de inversión en tecnología e innovación aplicada a los procesos productivos.\n\n## Puerto Almanza\n\nEn la planta se presentaron los Mejillones Patagónicos Puerto Almanza, cultivados en el Canal Beagle. La empresa apunta a la gastronomía, los hoteles, los comercios, los distribuidores y el consumo familiar. En 2025, Tierra del Fuego exportó por primera vez mejillones de cultivo, de la mano de Newsan.\n\n## Qué significa para Tierra del Fuego\n\nLa planta permite procesar en la isla lo que se pesca y se cultiva en el Canal Beagle, sumando valor en origen. También amplía la actividad de una empresa conocida por la electrónica hacia la pesca y la acuicultura, dos sectores que buscan crecer en la provincia.",
+  "copy": "🦀 Newsan Food inauguró una planta de mariscos en Ushuaia\n\n➡️ Va a procesar centollón, mejillones, calamar y otras especies\n➡️ Más de 1.200 kg por hora de capacidad\n➡️ Más de USD 1,5 millones invertidos en tecnología\n➡️ Acompañaron el gobernador Gustavo Melella, la ministra de Energía Gabriela Castillo, el ministro de Producción Francisco Devita y el legislador Federico Greve\n\nDeslizá para ver qué significa para Tierra del Fuego 👉\n\n#Ushuaia #TierraDelFuego #NewsanFood #Pesca #Mejillones #LadoA",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Newsan Food inauguró una planta de mariscos en Ushuaia",
+    "bajada": "Acompañaron el gobernador Gustavo Melella, los ministros Gabriela Castillo y Francisco Devita y el legislador Federico Greve"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué se inauguró?",
+    "textoCuerpo": "- Una planta para procesar centollón, mejillones, calamar y otras especies\n- Está en Av. Perito Moreno 2552, Ushuaia\n- Es parte de la unidad de pesca de Newsan Food"
+   },
+   {
+    "tpl": "simple",
+    "foto": "p-recorrida.jpg",
+    "textoSimple": "Las autoridades recorrieron la nueva línea de procesamiento"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Los números",
+    "textoCuerpo": "- Más de 1.200 kg por hora de capacidad de procesamiento\n- Más de USD 1,5 millones invertidos en tecnología\n- Productos del Canal Beagle, procesados en la isla"
+   },
+   {
+    "tpl": "simple",
+    "foto": "p-linea.jpg",
+    "textoSimple": "La planta tiene capacidad para procesar más de 1.200 kg por hora"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué significa para TDF?",
+    "textoCuerpo": "- Lo que sale del Canal Beagle se procesa acá, con valor agregado\n- Una economía muy atada a la electrónica suma pesca y acuicultura\n- Más actividad para la producción local"
+   },
+   {
+    "tpl": "simple",
+    "foto": "p-equipo.jpg",
+    "textoSimple": "El equipo de la planta, durante la presentación"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Puerto Almanza",
+    "textoCuerpo": "- Es la marca de mejillones cultivados en el Canal Beagle\n- En 2025 la provincia exportó mejillones de cultivo por primera vez\n- Apuntan a gastronomía, hoteles, comercios y distribuidores"
+   },
+   {
+    "tpl": "simple",
+    "foto": "p-mejillones.jpg",
+    "textoSimple": "Mejillones Patagónicos Puerto Almanza, cultivados en el Canal Beagle"
+   },
+   {
+    "tpl": "simple",
+    "foto": "p-cinta.jpg",
+    "textoSimple": "El corte de cinta en Av. Perito Moreno 2552"
+   }
+  ]
+ }
+]

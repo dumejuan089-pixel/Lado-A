@@ -1,0 +1,28 @@
+[
+ {
+  "n": "ypf",
+  "sec": "Nacionales",
+  "ciudad": "",
+  "titulo": "Desactivaron un paquete con explosivos en la torre de YPF: iba dirigido a Horacio Marín",
+  "bajada": "Llegó por correo a la sede de Puerto Madero y lo detectaron al escanear la correspondencia. No hubo heridos. YPF lo calificó como un atentado y la causa la investiga el juez Ariel Lijo",
+  "cuerpo": "Un paquete con material explosivo llegó el jueves 17 de diciembre por la tarde a la torre de YPF en Puerto Madero, la sede central de la empresa en la Ciudad de Buenos Aires. Estaba dirigido a Horacio Marín, presidente y CEO de la petrolera.\n\nEl envío había sido entregado por Correo Argentino y lo detectó el personal de seguridad del edificio al pasar la correspondencia por el escáner. Cerca de las 15:13 se dio aviso a la Policía de la Ciudad.\n\n## Era un explosivo real\n\nLa Brigada de Explosivos confirmó que el paquete tenía material explosivo real con capacidad de detonar, lo retiró y lo neutralizó. No hubo heridos ni daños.\n\nEse mismo día llegó otra encomienda, dirigida al vicepresidente de la empresa, Marcos Pereda. También fue revisada por los especialistas, que determinaron que no tenía explosivos.\n\n## Qué dijo YPF\n\nLa empresa difundió un comunicado titulado «Atentado contra YPF». Allí lo calificó como un ataque contra la infraestructura crítica y estratégica del país e informó que colabora con la Justicia con toda la información que tiene.\n\n## La investigación\n\nLa causa quedó a cargo del Juzgado Federal N.º 4, del juez Ariel Lijo, que intervino de oficio por intimidación pública y dispuso el secreto de sumario. Hasta ahora no se informó oficialmente quién envió el paquete.",
+  "copy": "🚨 Desactivaron un paquete con explosivos en la torre de YPF en Puerto Madero\n\nIba dirigido a Horacio Marín, presidente de la empresa. Llegó por correo el jueves a la tarde.\n\n➡️ Lo detectó seguridad al escanear la correspondencia\n➡️ La Brigada de Explosivos confirmó que era material explosivo real y lo neutralizó\n➡️ No hubo heridos\n➡️ Otra encomienda, dirigida al vicepresidente Marcos Pereda, no tenía explosivos\n➡️ YPF lo calificó como un «atentado» contra la infraestructura estratégica del país\n➡️ Investiga el juez federal Ariel Lijo, con secreto de sumario\n\n#LadoA #YPF #PuertoMadero #Argentina",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Desactivaron un paquete con explosivos en la torre de YPF",
+    "bajada": "Iba dirigido a Horacio Marín, presidente de la empresa. No hubo heridos"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Qué pasó",
+    "textoCuerpo": "- El jueves a la tarde llegó por correo a la sede de YPF en Puerto Madero\n- Seguridad lo detectó al escanear la correspondencia\n- La Brigada de Explosivos confirmó que era material explosivo real y lo neutralizó\n- No hubo heridos ni daños"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Qué se sabe",
+    "textoCuerpo": "- YPF lo calificó como un atentado contra la infraestructura estratégica del país\n- Otra encomienda, para el vicepresidente Marcos Pereda, no tenía explosivos\n- Investiga el juez federal Ariel Lijo, con secreto de sumario\n- No se informó quién lo envió"
+   }
+  ]
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "n": "mel",
+  "sec": "Provinciales",
+  "ciudad": "Ushuaia",
+  "titulo": "Melella entregó los certificados del programa de alfabetización Yo Sí Puedo",
+  "bajada": "Unas 35 personas que aprendieron a leer y escribir recibieron su diploma en Ushuaia. El gobernador pedirá una ley para que la alfabetización sea política de Estado",
+  "cuerpo": "El gobernador Gustavo Melella encabezó en Ushuaia el acto de cierre del programa de alfabetización Yo Sí Puedo, junto al ministro de Educación, Pablo López Silva. Unas 35 personas recibieron sus certificados después de completar el trayecto.\n\n«Saber leer y escribir nos da igualdad, nos da libertad y nos permite ejercer plenamente nuestros derechos», escribió Melella después del acto. «Estos son, sin dudas, los momentos más lindos que nos toca vivir como servidores públicos».\n\n## Qué es el Yo Sí Puedo\n\nEs un método de alfabetización para jóvenes y adultos creado en 2001 por el Instituto Pedagógico Latinoamericano y Caribeño de Cuba, y aplicado en distintos países de América Latina.\n\n- Está pensado para personas que nunca aprendieron a leer y escribir o que dejaron la escuela muy temprano\n- Combina clases en video con el acompañamiento de un facilitador en cada grupo\n- Parte de lo que la persona ya conoce, como los números, para llegar a las letras\n- Las clases se dan en espacios comunitarios, cerca de donde viven los estudiantes\n\n## En la provincia\n\nEl programa funciona en Ushuaia, Río Grande, Tolhuin y Puerto Almanza. En el acto, Melella agradeció a los voluntarios, tutores, facilitadores, docentes y a las familias que acompañaron a los egresados.\n\n## Una ley\n\nEl gobernador anunció que pedirá a la Legislatura una ley para que la alfabetización sea una política de Estado en Tierra del Fuego.",
+  "copy": "📚 Melella entregó los certificados del programa Yo Sí Puedo en Ushuaia\n\nUnas 35 personas que aprendieron a leer y escribir recibieron su diploma.\n\n«Saber leer y escribir nos da igualdad, nos da libertad y nos permite ejercer plenamente nuestros derechos», dijo el gobernador.\n\n➡️ Es un método de alfabetización para jóvenes y adultos, con clases en video y un facilitador\n➡️ Funciona en Ushuaia, Río Grande, Tolhuin y Puerto Almanza\n➡️ Melella pedirá una ley para que la alfabetización sea política de Estado\n\n#LadoA #YoSíPuedo #Alfabetización #Ushuaia #TierraDelFuegoAIAS",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Melella entregó los certificados del Yo Sí Puedo",
+    "bajada": "Unas 35 personas que aprendieron a leer y escribir recibieron su diploma en Ushuaia"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Qué es el Yo Sí Puedo",
+    "textoCuerpo": "- Un método para que jóvenes y adultos aprendan a leer y escribir\n- Combina clases en video con un facilitador en cada grupo\n- Parte de lo que ya conocen, como los números, para llegar a las letras\n- Se cursa en espacios comunitarios"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "En Tierra del Fuego",
+    "textoCuerpo": "- Funciona en Ushuaia, Río Grande, Tolhuin y Puerto Almanza\n- Unas 35 personas recibieron su certificado\n- Melella pedirá una ley para que la alfabetización sea política de Estado"
+   },
+   {
+    "tpl": "cita",
+    "cita": "Saber leer y escribir nos da igualdad, nos da libertad y nos permite ejercer plenamente nuestros derechos",
+    "autor": "Gustavo Melella",
+    "cargo": "Gobernador de Tierra del Fuego"
+   }
+  ]
+ }
+]

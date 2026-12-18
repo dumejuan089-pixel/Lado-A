@@ -1,0 +1,38 @@
+[
+ {
+  "n": "fmi",
+  "sec": "Economía nacional",
+  "ciudad": "",
+  "titulo": "El FMI aprobó la revisión del acuerdo y girará US$ 900 millones",
+  "bajada": "El directorio del Fondo dio el visto bueno a la tercera revisión. Perdonó una meta fiscal que no se cumplió y advirtió por las reservas",
+  "cuerpo": "El directorio del Fondo Monetario Internacional (FMI) aprobó este martes la tercera revisión del acuerdo con la Argentina. Con ese visto bueno, el país recibirá un desembolso de unos US$ 900 millones.\n\n## Cuánta plata llegó hasta ahora\n\nCon este giro, el total desembolsado bajo el acuerdo actual llega a unos US$ 16.700 millones. El programa, firmado en 2025, es por US$ 20.000 millones a 48 meses.\n\n## Para qué es\n\nLa plata irá a la cuenta del Tesoro, que está en niveles muy bajos. El Gobierno la usaría para el pago a los bonistas del 9 de enero, cuando vencen capital e intereses de los Bonares y Globales por unos US$ 4.400 millones. Los US$ 900 millones del FMI cubren solo una parte de ese pago.\n\n## Un “perdón” fiscal\n\nPara aprobar la revisión, el FMI concedió un waiver, es decir, un perdón formal, porque la Argentina no cumplió la meta de resultado fiscal primario de junio. En cambio, dio por cumplida la meta de reservas de ese mes, que había sido modificada durante la negociación.\n\n## Las advertencias\n\nEl organismo advirtió que el país todavía tiene reservas insuficientes, necesidades de financiamiento elevadas y un acceso a los mercados internacionales que no se consolidó.\n\n## Qué significa\n\nLos dólares llegan justo antes de un vencimiento importante, pero el FMI deja claro que el problema de fondo, la falta de reservas, sigue abierto.",
+  "copy": "🌎 El FMI aprobó la revisión y girará US$ 900 millones\n\n➡️ Es la tercera revisión del acuerdo\n➡️ Perdonó una meta fiscal que no se cumplió\n➡️ La plata iría al pago de bonos del 9 de enero, de unos US$ 4.400 millones\n\nDeslizá para ver qué significa 👉\n\n#LadoA #FMI #Economía #Argentina #TierraDelFuego",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "El FMI aprobó la revisión y girará US$900 millones",
+    "bajada": "Perdonó una meta fiscal y advirtió por la falta de reservas"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Qué aprobó",
+    "textoCuerpo": "- La tercera revisión del acuerdo con la Argentina\n- Habilita un desembolso de unos US$900 millones\n- Ya son unos US$16.700 millones girados"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Para qué es la plata?",
+    "textoCuerpo": "- Va a la cuenta del Tesoro, que está muy baja\n- Se usaría para pagar a los bonistas el 9 de enero\n- Ese vencimiento es de unos US$4.400 millones"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "El “perdón”",
+    "textoCuerpo": "- No se cumplió la meta fiscal de junio\n- El FMI la perdonó con un waiver\n- La meta de reservas sí se dio por cumplida"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué significa?",
+    "textoCuerpo": "- Los dólares llegan antes de un vencimiento clave\n- Pero el FMI advierte: faltan reservas\n- Y el acceso a los mercados todavía no está firme"
+   }
+  ]
+ }
+]

@@ -1,0 +1,3 @@
+{ "name": "ladoanoticias-prueba", "main": "worker.js", "compatibility_date": "2026-11-01",
+  "kv_namespaces": [ { "binding": "DATOS", "id": "prueba" } ],
+  "vars": { "PUBLIC_URL": "https://ladoa.test", "SITIO_CERRADO": "no", "REDACCION_RUTA": "redaccion" } }

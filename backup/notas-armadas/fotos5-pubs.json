@@ -1,0 +1,181 @@
+[
+ {
+  "n": "malvinas",
+  "sec": "Política nacional",
+  "ciudad": "",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Malvinas: el Gobierno va contra otras cuatro empresas por el petróleo",
+    "bajada": "Iniciará procesos de sanción por actividad no autorizada en el proyecto Sea Lion"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué anunció?",
+    "textoCuerpo": "- Abrirá procedimientos de sanción contra cuatro empresas y fondos extranjeros\n- Son una proveedora de infraestructura submarina y tres fondos de inversión que son accionistas de Navitas, la petrolera del proyecto\n- Con estas, ya son cerca de 70 las empresas, accionistas y proveedores alcanzados"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué es Sea Lion?",
+    "textoCuerpo": "- Es un proyecto para sacar petróleo del mar, al norte de las islas\n- La Argentina lo considera ilegal porque se hace sin su autorización, en un territorio en disputa\n- Hace cinco días, el Tribunal Internacional del Derecho del Mar rechazó por 18 votos a 3 el pedido argentino para frenarlo"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué significa?",
+    "textoCuerpo": "- Las sanciones no son inmediatas: primero se abre un proceso administrativo\n- La ley prevé multas e inhabilitaciones para operar en el país a quienes participen sin permiso\n- Es una forma de presionar a quienes hacen negocios en las islas, mientras el Gobierno cuestiona la competencia de ese tribunal"
+   }
+  ]
+ },
+ {
+  "n": "comodoro",
+  "sec": "Sociedad",
+  "ciudad": "",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Explosión e incendio en una planta química de Comodoro Rivadavia",
+    "bajada": "Las llamas superaron los 30 metros. No hubo heridos"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué pasó?",
+    "textoCuerpo": "- Pasadas las 23:30 del miércoles hubo una explosión en una planta de tratamiento químico de PECOM, en el Parque Industrial\n- Las llamas se vieron desde Rada Tilly\n- Unas 15 personas que trabajaban en el sector fueron evacuadas y no hubo heridos"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Cómo sigue?",
+    "textoCuerpo": "- Bomberos de Comodoro y Rada Tilly trabajaron cerca de siete horas hasta apagar el fuego\n- Se cortó un tramo de la Ruta Nacional 3 y, según medios locales, unos 40 vehículos sufrieron daños\n- Todavía no se conocen las causas ni qué sustancias se quemaron, y preocupa el impacto ambiental"
+   }
+  ]
+ },
+ {
+  "n": "laperla",
+  "sec": "Sociedad",
+  "ciudad": "",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Identificaron en La Perla los restos de René Salamanca",
+    "bajada": "Fue el líder del SMATA Córdoba. Estaba desaparecido desde el golpe de 1976"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Quién era?",
+    "textoCuerpo": "- En 1972 fue elegido secretario general del SMATA Córdoba, al frente de la Lista Marrón\n- Lo secuestraron en su casa el 24 de marzo de 1976, el día del golpe\n- Estuvo cautivo en La Perla, donde fue torturado y asesinado"
+   },
+   {
+    "tpl": "dato",
+    "numero": "39",
+    "dato": "víctimas de la dictadura ya fueron identificadas en el predio de La Perla, y los trabajos siguen"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué es La Perla?",
+    "textoCuerpo": "- Fue el mayor centro clandestino de detención de Córdoba durante la última dictadura\n- Desde 2025, el Equipo Argentino de Antropología Forense excava en Loma del Torito, dentro del predio\n- La Justicia Federal de Córdoba le comunicó la identificación a su familia"
+   }
+  ]
+ },
+ {
+  "n": "pobreza",
+  "sec": "Sociedad",
+  "ciudad": "",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "La pobreza subió al 43,4%, según la UCA",
+    "bajada": "Hace un año era del 36,3%. La indigencia pasó del 6,8% al 9,8%"
+   },
+   {
+    "tpl": "dato",
+    "numero": "43,4%",
+    "dato": "de las personas en las ciudades del país es pobre por ingresos, según el Observatorio de la Deuda Social de la UCA"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "(gráfico)",
+    "textoCuerpo": "-"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué significa?",
+    "textoCuerpo": "- Son personas que viven en hogares cuyos ingresos no alcanzan para pagar la canasta básica\n- Subió 7,1 puntos en un año, aunque sigue 1,3 puntos por debajo del final de 2023\n- En los hogares de menores ingresos, la pobreza pasó del 65,1% al 75%\n- El 52% de la población tuvo problemas para cubrir sus gastos este año"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué dice el Gobierno?",
+    "textoCuerpo": "- El Ministerio de Capital Humano cuestionó el informe\n- El INDEC, el dato oficial, midió 32,3% en el primer semestre de 2026\n- La UCA y el INDEC usan métodos y períodos distintos, por eso sus cifras no se comparan de forma directa"
+   }
+  ]
+ },
+ {
+  "n": "mercadopago",
+  "sec": "Economía nacional",
+  "ciudad": "",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Mercado Pago ya tiene licencia para ser banco",
+    "bajada": "El Banco Central la aprobó. Va a operar como Mercado Banco en un plazo de 9 a 12 meses"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué significa?",
+    "textoCuerpo": "- Hasta ahora era una billetera virtual: guardaba plata, pero no podía prestar la de sus clientes\n- Como banco podrá tomar plazos fijos y dar créditos con esos depósitos\n- A cambio, queda bajo las mismas reglas que cualquier banco: capital, encajes y liquidez"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué cambia para vos?",
+    "textoCuerpo": "- Por ahora nada: la app, las transferencias, el QR, las tarjetas y los rendimientos siguen igual\n- Más adelante se podrán cobrar sueldos y jubilaciones en Mercado Pago\n- Las cuentas podrían pasar de CVU a CBU, como en un banco\n- La licencia no garantiza más créditos ni tasas más bajas"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué se viene?",
+    "textoCuerpo": "- La transición va a ser gradual y todavía no hay fecha para cobrar sueldos\n- Los bancos tradicionales piden precisiones sobre las reglas y hay división entre ellos\n- Siguen abiertas denuncias cruzadas por prácticas anticompetitivas"
+   }
+  ]
+ },
+ {
+  "n": "haberes",
+  "sec": "Provinciales",
+  "ciudad": "",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Estatales: los sueldos se cobran desde el sábado",
+    "bajada": "La Provincia deposita hoy los haberes y quedan disponibles desde las 0 del sábado 5"
+   }
+  ]
+ },
+ {
+  "n": "montedeoca",
+  "sec": "Provinciales",
+  "ciudad": "Ushuaia",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "La senadora que defiende la intervención tuvo un contrato en el puerto",
+    "bajada": "Belén Monte de Oca fue contratada en 2018 por la Dirección Provincial de Puertos, durante la gestión de Bertone"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué se conoció?",
+    "textoCuerpo": "- Según la Resolución DPP 139/2018, fue una contratación directa por excepción\n- Cobraba $504.000 en 12 cuotas de $42.000 por asesoramiento jurídico presencial en la Presidencia del organismo\n- Trabajadores del puerto pusieron en duda que haya ido a trabajar a las oficinas\n- No encontramos una respuesta de la senadora sobre el contrato"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué dice del puerto?",
+    "textoCuerpo": "- La senadora de La Libertad Avanza dijo que \"la provincia no está en condiciones de recibirlo\"\n- Cuestionó el proyecto de Melella para que los senadores fueguinos pidan el fin de la intervención\n- Admitió que la prórroga \"no es una buena noticia\" y dijo que quiere que el puerto vuelva a la Provincia\n- En marzo había defendido la intervención por las auditorías y para ordenar la administración"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué le responden?",
+    "textoCuerpo": "- La vicegobernadora Mónica Urquiza calificó sus dichos de desafortunados: \"El puerto es de los fueguinos y tiene que volver a la Provincia\"\n- Murcia, de la Dirección Provincial de Puertos: \"Si nos lo devuelven hoy, en cinco minutos lo ponemos en marcha\"\n- Los portuarios Valeria Barría y Gastón Castillo le pidieron que use su banca para pedir informes sobre los fondos del puerto"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "¿Qué se viene?",
+    "textoCuerpo": "- La intervención nacional ya lleva más de diez meses y fue prorrogada sin fecha de fin\n- La Legislatura tiene el proyecto de Melella con pedido de urgencia\n- El oficialismo busca aprobarlo en la próxima sesión o en una especial antes del 15 de diciembre"
+   }
+  ]
+ }
+]

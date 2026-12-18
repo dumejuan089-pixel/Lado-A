@@ -1,0 +1,13 @@
+Horario: todos los días 9:42 (hora de Tierra del Fuego)
+
+Tarea programada · Agenda diaria de LADO A (todos los días, para que esté antes de las 10:00 de Tierra del Fuego).
+
+Armá la edición de hoy del PDF «Agenda LADO A» y dejala en este chat.
+
+1. Fecha: usá la fecha de hoy en Tierra del Fuego (TZ=America/Argentina/Ushuaia date).
+2. Investigá con WebSearch (modo extended, varias búsquedas en paralelo) los hechos programados de HOY (de las 10 en adelante), de MAÑANA y de los próximos 14 días. Niveles: Internacional (ONU, cumbres, elecciones, bancos centrales), Nacional (Diputados y Senado: sesiones y comisiones; Casa Rosada; feriados; paros y movilizaciones anunciados), Economía (INDEC, Tesoro, BCRA), Provincial de Tierra del Fuego AIAS (Legislatura, gobierno, gremios, puerto de Ushuaia) y las tres ciudades (Río Grande, Ushuaia, Tolhuin: municipios, concejos deliberantes, cruceros, eventos), más Deportes de interés nacional. Priorizá lo que importa a Tierra del Fuego. Partí de la edición anterior (el JSON más reciente en la carpeta agenda/ del scratchpad, o agenda/ejemplo.json del repositorio) y revisá que cada hecho siga vigente: si se postergó o cambió, actualizalo; si ya pasó, sacalo. Si una página no carga (algunos sitios están bloqueados desde acá), seguí con lo que da la búsqueda.
+3. Reglas: cada hecho con al menos un link a su fuente; si no hay fuente, no va. Horas en hora argentina. Estado: confirmado (convocatoria o calendario oficial), previsto (anunciado, puede cambiar), a_confirmar (solo lo dijo un medio o las fechas no coinciden). No inventes nada. Lo que no tiene fecha va en «Sin fecha confirmada»; las fuentes que no respondieron, en «notas». Escribí en castellano rioplatense (voseo), claro y corto.
+4. Armá el JSON con el formato de agenda/ejemplo.json (secciones «Hoy», «Mañana», «Próximos días» y «Sin fecha confirmada»; edicion "10:00"; 3 o 4 destacados), guardalo en el scratchpad como agenda/AAAA-MM-DD.json y generá el PDF desde la raíz del repositorio con: node agenda/armar-pdf.js <json> <scratchpad>/agenda/agenda-ladoa-AAAA-MM-DD.pdf. Si no está agenda/armar-pdf.js, traé la rama con git fetch origin ccr-d1c0140d-6t7a8o y git checkout ccr-d1c0140d-6t7a8o.
+5. Mirá la primera página (pdftoppm) para comprobar que se ve bien.
+6. Mandá el PDF con SendUserFile (status: proactive, display: render) con un caption corto, y escribí en el chat las 3 o 4 cosas más importantes en una lista breve.
+7. No hagas commits ni pushes ni cambies el repositorio. Si algo falla, mandá igual lo que tengas y explicá qué faltó.

@@ -1,0 +1,33 @@
+[
+ {
+  "n": "higado",
+  "sec": "Sociedad",
+  "ciudad": "",
+  "titulo": "Por primera vez en el país, un hospital incorporó un equipo que mantiene un hígado funcionando fuera del cuerpo",
+  "bajada": "El Hospital Universitario Austral sumó una bomba de perfusión hepática que permite evaluar y mejorar el órgano antes del trasplante. Buscan aprovechar más hígados donados",
+  "cuerpo": "El Hospital Universitario Austral, en Pilar, incorporó la primera bomba de perfusión hepática del país, un equipo que mantiene un hígado oxigenado y funcionando fuera del cuerpo durante horas antes de trasplantarlo.\n\nLa tecnología permite evaluar cómo funciona el órgano y, en algunos casos, mejorar sus condiciones antes del implante. El objetivo es ampliar las posibilidades de trasplante y aprovechar hígados que hoy se descartan.\n\n## Cómo funciona\n\n- El hígado recibe oxígeno y nutrientes de manera continua\n- El equipo controla la temperatura, la presión y el flujo\n- La perfusión se hace a 37 grados, la temperatura del cuerpo, durante seis a ocho horas\n- Mientras tanto, los médicos pueden medir si el órgano funciona bien\n\nHasta ahora, los hígados donados se conservan en frío hasta el momento del trasplante, sin posibilidad de evaluarlos en funcionamiento. Con la perfusión, se pasa de conservar y esperar a una preservación dinámica.\n\n## La espera\n\nEn la Argentina se hacen entre 400 y 450 trasplantes de hígado por año, pero alrededor de mil pacientes siguen esperando un órgano, explicó Martín Fauda, director de la Unidad de Trasplante Hepático del hospital.\n\nEl hospital armó un área específica para el equipo, junto a uno de sus quirófanos.",
+  "copy": "🫀 Por primera vez en el país, un hospital incorporó un equipo que mantiene un hígado funcionando fuera del cuerpo\n\nEs una bomba de perfusión hepática y la sumó el Hospital Universitario Austral, en Pilar.\n\n➡️ Mantiene el hígado oxigenado, a 37 grados, durante 6 a 8 horas\n➡️ Permite evaluar el órgano y, en algunos casos, mejorarlo antes del trasplante\n➡️ Busca aprovechar hígados que hoy se descartan\n➡️ En el país hay unos mil pacientes esperando un hígado\n\n#LadoA #Salud #Trasplantes #DonaciónDeÓrganos #TierraDelFuegoAIAS",
+  "pags": [
+   {
+    "tpl": "noticia",
+    "titulo": "Un hígado funcionando fuera del cuerpo",
+    "bajada": "Por primera vez en el país, un hospital incorporó una bomba de perfusión hepática para trasplantes"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Cómo funciona",
+    "textoCuerpo": "- El hígado recibe oxígeno y nutrientes sin parar\n- Se mantiene a 37 grados, como dentro del cuerpo\n- Puede estar así de seis a ocho horas\n- El equipo controla temperatura, presión y flujo"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "Para qué sirve",
+    "textoCuerpo": "- Evaluar si el órgano funciona bien antes del trasplante\n- Mejorar sus condiciones en algunos casos\n- Aprovechar hígados que hoy se descartan"
+   },
+   {
+    "tpl": "texto",
+    "textoTitulo": "La espera",
+    "textoCuerpo": "- En el país se hacen entre 400 y 450 trasplantes de hígado por año\n- Unos mil pacientes siguen esperando un órgano\n- El equipo está en el Hospital Universitario Austral, en Pilar"
+   }
+  ]
+ }
+]

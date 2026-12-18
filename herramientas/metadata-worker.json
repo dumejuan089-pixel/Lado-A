@@ -1,0 +1,34 @@
+{
+ "main_module": "worker.js",
+ "compatibility_date": "2026-11-01",
+ "bindings": [
+  {
+   "type": "kv_namespace",
+   "name": "DATOS",
+   "namespace_id": "d1d954173ae34d218fcb0cfcd29c61e6"
+  },
+  {
+   "type": "plain_text",
+   "name": "PUBLIC_URL",
+   "text": "https://ladoanoticias.com.ar"
+  },
+  {
+   "type": "plain_text",
+   "name": "REDACCION_RUTA",
+   "text": "red4ccion"
+  },
+  {
+   "type": "plain_text",
+   "name": "META_GRAPH_VERSION",
+   "text": "v26.0"
+  },
+  {
+   "type": "plain_text",
+   "name": "SITIO_CERRADO",
+   "text": "no"
+  }
+ ],
+ "keep_bindings": [
+  "secret_text"
+ ]
+}

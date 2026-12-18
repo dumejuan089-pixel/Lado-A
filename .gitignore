@@ -1,1 +1,5 @@
 web/cloudflare/dist/
+backup/subidas/
+herramientas/prueba-local/.dev.vars
+herramientas/prueba-local/worker.js
+herramientas/prueba-local/.wrangler/
