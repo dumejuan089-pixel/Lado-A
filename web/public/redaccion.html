@@ -1108,6 +1108,7 @@ async function cargarPublicadas() {
         <div class="marcas">${n.borrador ? marcasGuardada(n) : n.programada ? marcasProgramada(n) : `${n.web ? `<a class="marca ok" href="/nota/${encodeURIComponent(n.id)}" target="_blank" rel="noopener">Web ✓</a>` : '<span class="marca">Fuera de la web</span>'}${red('Instagram', n.instagram)}${red('Facebook', n.facebook)}
         ${n.programadaRedes ? marcasIgProgramado(n) : ''}
         ${!n.instagram || n.instagram.error ? `<button class="marca" data-ig="${esc(n.id)}" style="border:0;cursor:pointer;background:#FF9A00;color:#141414;font-weight:700">Publicar en Instagram${n.programadaRedes ? ' ahora' : ''}</button>` : ''}
+        ${!n.facebook || n.facebook.error ? `<button class="marca" data-fb="${esc(n.id)}" style="border:0;cursor:pointer;background:#1877F2;color:#fff;font-weight:700">Publicar en Facebook</button>` : ''}
         ${(!n.instagram || n.instagram.error) && !n.programadaRedes ? `<button class="marca" data-prog-ig="${esc(n.id)}" style="border:1px solid #FF9A00;cursor:pointer;background:#fff;color:#141414;font-weight:700">Programar en Instagram</button>` : ''}
         <button class="marca" data-editar="${esc(n.id)}" style="border:0;cursor:pointer;background:#141414;color:#fff">Editar</button>
         ${n.web ? `<button class="marca" data-ocultar="${esc(n.id)}" style="border:0;cursor:pointer">Sacar de la web</button>` : ''}`}</div></div></div>`;
@@ -1162,6 +1163,14 @@ $('#lista-publicadas').addEventListener('click', async e => {
     if (!confirm('¿Publicar esta nota en Instagram ahora?')) return;
     ig.disabled = true; ig.textContent = 'Publicando…';
     try { await api(`/api/notas/${encodeURIComponent(ig.dataset.ig)}/instagram`, { method:'POST', body:'{}' }); aviso('Publicada en Instagram.'); }
+    catch (er) { aviso(er.message); }
+    cargarPublicadas(); return;
+  }
+  const fb = e.target.closest('[data-fb]');
+  if (fb) {
+    if (!confirm('¿Publicar esta nota en Facebook ahora?')) return;
+    fb.disabled = true; fb.textContent = 'Publicando…';
+    try { await api(`/api/notas/${encodeURIComponent(fb.dataset.fb)}/facebook`, { method:'POST', body:'{}' }); aviso('Publicada en Facebook.'); }
     catch (er) { aviso(er.message); }
     cargarPublicadas(); return;
   }

@@ -157,7 +157,8 @@ function meta(env, igToken) {
   const contenedor = async p => { const c = await llamar('POST', `${ig}/media`, p); await esperar(c.id); return c.id; };
   const publicar = async creation_id => (await llamar('POST', `${ig}/media_publish`, { creation_id })).id;
   return {
-    async facebook(urls, mensaje) {
+    async facebook(urls, mensaje, video) {
+      if (video) { const j = await llamar('POST', `${pagina}/videos`, { file_url: video, description: mensaje || '' }, 'fb'); return { id: j.id, url: `https://www.facebook.com/${pagina}/videos/${j.id}`, video: true }; }
       if (urls.length === 1) { const j = await llamar('POST', `${pagina}/photos`, { url: urls[0], message: mensaje || '' }, 'fb'); const id = j.post_id || j.id; return { id, url: `https://www.facebook.com/${id}` }; }
       const fotos = [];
       for (const url of urls) fotos.push((await llamar('POST', `${pagina}/photos`, { url, published: 'false' }, 'fb')).id);
@@ -236,7 +237,7 @@ async function difundir(env, req, n, destinos) {
   const redes = estadoMeta(env, req), copy = n.copy || '';
   const urls = (n.placas || [n.placa]).filter(Boolean).map(p => redes.urlPublica + p), M = meta(env, await tokenInstagram(env));
   const largo = copy.length > MAX_COPY_IG ? `El texto tiene ${copy.length} caracteres y Instagram y Facebook aceptan hasta ${MAX_COPY_IG}. Acortá el copy (el texto completo puede ir en la web).` : '';
-  if (destinos.facebook) { try { if (largo) throw new Error(largo); n.facebook = await M.facebook(urls, copy); } catch (e) { n.facebook = { error: e.message }; } }
+  if (destinos.facebook) { try { if (largo) throw new Error(largo); n.facebook = await M.facebook(urls, copy, n.video ? redes.urlPublica + n.video : ''); } catch (e) { n.facebook = { error: e.message }; } }
   if (destinos.instagram) {
     try { if (largo) throw new Error(largo); n.instagram = n.video ? await M.reel(redes.urlPublica + n.video, copy, urls[0]) : await M.instagram(urls, copy, n.formato === '9:16'); }
     catch (e) { n.instagram = { error: e.message }; }
@@ -462,6 +463,22 @@ async function api(req, env, ruta) {
     await difundir(env, req, n, { instagram: true });
     await guardarNotas(env, lista);
     return n.instagram.error ? json({ error: n.instagram.error }, 502) : json({ ok: true, instagram: n.instagram });
+  }
+  /* Mandar a Facebook una nota que ya está publicada (en la web o en Instagram) */
+  const mf = ruta.match(/^\/api\/notas\/([^/]+)\/facebook$/);
+  if (mf && metodo === 'POST') {
+    const lista = await leerNotas(env), n = lista.find(x => x.id === decodeURIComponent(mf[1]));
+    if (!n) return json({ error: 'No encontramos esa nota.' }, 404);
+    if (n.borrador || n.programada) return json({ error: 'Esta nota todavía no está publicada. Publicala primero.' }, 400);
+    if (n.facebook && !n.facebook.error) return json({ error: 'Esta nota ya está publicada en Facebook.' }, 400);
+    const redes = estadoMeta(env, req);
+    if (!redes.facebook) return json({ error: 'Facebook no está conectado.' }, 400);
+    if (!redes.urlAccesible) return json({ error: 'Para publicar en redes, el sitio tiene que estar en una dirección pública con https.' }, 400);
+    await difundir(env, req, n, { facebook: true });
+    /* se vuelve a leer para no pisar cambios hechos mientras se publicaba (sin mover la nota de lugar) */
+    const nueva = await leerNotas(env), x = nueva.find(y => y.id === n.id);
+    if (x) { x.facebook = n.facebook; await guardarNotas(env, nueva); }
+    return n.facebook.error ? json({ error: n.facebook.error }, 502) : json({ ok: true, facebook: n.facebook });
   }
   const m = ruta.match(/^\/api\/notas\/([^/]+)\/ocultar$/);
   if (m && metodo === 'POST') {
