@@ -336,7 +336,8 @@ a:hover .mini-f img{transform:scale(1.05)}
 /* ============================ Lector de notas ============================ */
 .lector{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .lector-barra{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
-.lector-barra .wrap{display:flex;align-items:center;gap:14px;min-height:58px}
+.lector-barra .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;min-height:58px}
+.lector-barra .volver{justify-self:start}
 .volver{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:0 15px 0 11px;min-height:40px;cursor:pointer;font:600 14px/1 var(--s)}
 .volver svg{width:18px;height:18px}
 .lector-barra .logo{margin:0 auto}
@@ -480,6 +481,71 @@ a:hover .mini-f img{transform:scale(1.05)}
   .tt-label span{display:none}
   .tt{font-size:14px}
   .firma .compartir{margin-left:0;width:100%}
+}
+
+/* ============================ Celular: ajustes finos ============================ */
+@media (max-width:760px){
+  /* Cabecera más compacta: la primera noticia aparece enseguida */
+  .util-in{min-height:36px}
+  .mast-in{padding-top:12px;padding-bottom:14px;gap:6px}
+  .mast .logo-svg{height:46px}
+  .lema{margin-top:-2px;font-size:12.5px}
+  .lados{margin-top:4px;padding:3px}
+  .lados button{font-size:12px;padding:4px 11px 4px 4px;gap:7px}
+  .lados .k{width:26px;height:26px;font-size:12px}
+  .mast .pub[data-pub-grupo="central"]{margin-top:4px}
+  .pub{margin:16px auto}
+  .pub[data-pub-grupo="superior"]{margin:12px auto 0}
+  .tt-in{min-height:44px;gap:12px}
+  .tt{font-size:13.5px}
+  .ciudades-top{padding-top:20px}
+  /* Cada sección arranca con su noticia principal grande, foto de lado a lado */
+  .ciudad,.ciudad:first-child,.ciudad:last-child{margin-bottom:22px}
+  .ciudad header{padding:14px 0 12px;margin-bottom:0;border-bottom:0}
+  .ciudad h2{font-size:27px}
+  .cuadros{gap:0}
+  .cuadros .cuadro{grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--linea)}
+  .cuadros .cuadro .txt{gap:6px}
+  .cuadros .cuadro h3{font-size:15px;line-height:1.3;letter-spacing:-.02em}
+  .cuadros .cuadro:first-child{display:flex;flex-direction:column;gap:12px;padding:0 0 16px;border-top:0}
+  .cuadros .cuadro:first-child .corte{aspect-ratio:3/2;width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut))}
+  .cuadros .cuadro:first-child h3{font-size:22px;line-height:1.18;letter-spacing:-.02em}
+  .ver-mas{margin:8px 0 4px}
+  /* Últimas noticias: la hora arriba y el título con todo el ancho */
+  .ultimas li a{grid-template-columns:minmax(0,1fr) 76px;column-gap:14px;row-gap:2px}
+  .ultimas .h{grid-column:1;grid-row:1;font-size:12px;padding:0}
+  .ultimas li a > span:nth-child(2){grid-column:1;grid-row:2}
+  .ultimas .mini-f{grid-column:2;grid-row:1/3}
+  .ultimas .t{display:block;font-size:15px;line-height:1.3;letter-spacing:-.02em}
+  .top5 .t{font-size:14.5px;letter-spacing:-.02em}
+  /* Todas las noticias: tarjetas más livianas para que entren mejor los títulos */
+  .mosaico{gap:12px}
+  .pieza{padding:7px 7px 12px;margin-bottom:14px;gap:10px}
+  .pieza .txt{padding:0 3px;gap:6px}
+  .pieza .kicker{font-size:9.5px;letter-spacing:.06em;gap:6px}
+  .pieza .kicker::before{width:7px;height:7px}
+  .pieza h3,.pieza.a h3{font-size:14px;line-height:1.28;letter-spacing:-.03em}
+  .pieza.g h3{font-size:17px}
+  .pieza.t h3{font-size:16px}
+  .pieza .tiempo{font-size:11.5px}
+  /* Nota: título a medida, foto y placas de lado a lado, texto sin justificar */
+  .lector-barra .wrap{min-height:52px}
+  .volver{min-height:38px;padding:0 13px 0 9px}
+  .lector-barra .logo-svg{height:24px}
+  .nota{padding:22px 0 16px}
+  .nota h1{font-size:27px;line-height:1.16;margin-top:12px}
+  .nota .bajada{font-size:17px;line-height:1.5;margin-top:14px}
+  .firma{margin-top:18px;padding:12px 0;gap:10px}
+  .nota-fig,.nota-video,.car{margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut))}
+  .nota-fig .corte{--cut:0px}
+  .nota-fig figcaption,.car-pista-txt{padding-left:var(--gut);padding-right:var(--gut)}
+  .car-pista{box-shadow:none;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .cuerpo{margin-top:24px;font-size:17px;line-height:1.65}
+  .cuerpo p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+  .cuerpo h2{font-size:21px}
+  .pub-col{gap:20px;padding-bottom:10px}
+  .relacionadas{padding-bottom:50px}
+  .relacionadas .cuadro h3{font-size:15px;letter-spacing:-.02em}
 }
 </style>
 </head>
@@ -1005,7 +1071,10 @@ let ultimoFoco = null, navegoDentro = false;
 function parrafos(t) {   // párrafos separados por línea en blanco; "## Título" es un subtítulo
   return String(t || '').split(/\n{2,}/).map(p => p.trim()).filter(Boolean).map(p => {
     const m = p.match(/^#{2,3}\s+(.+)$/s);
-    return m ? `<h2>${esc(m[1].trim())}</h2>` : `<p>${esc(p).replace(/\n/g, '<br>')}</p>`;
+    if (m) return `<h2>${esc(m[1].trim())}</h2>`;
+    const ls = p.split('\n');   // un bloque donde todas las líneas empiezan con "- " es una lista
+    if (ls.every(l => /^\s*[-–•]\s+\S/.test(l))) return `<ul class="lista-a">${ls.map(l => `<li>${esc(l.replace(/^\s*[-–•]\s+/, ''))}</li>`).join('')}</ul>`;
+    return `<p>${esc(p).replace(/\n/g, '<br>')}</p>`;
   }).join('');
 }
 const GUIA = `<p class="copete">Este es el copete: el primer párrafo responde qué pasó, dónde, cuándo y a quién afecta. Si alguien lee solo estas líneas, ya tiene lo esencial de la noticia.</p>
@@ -1099,7 +1168,7 @@ function abrirNota(id) {
   $('#copiar').addEventListener('click', async () => { try { await navigator.clipboard.writeText(compartible); aviso('Enlace copiado'); } catch (e) { aviso('No se pudo copiar'); } });
   document.title = n.titulo + ' · LADO A';
   lector.hidden = false; document.body.classList.add('lock'); lector.scrollTop = 0; progreso();
-  $('#volver').focus({ preventScroll:true });
+  $('#volver').focus({ preventScroll:true, focusVisible:false });
   if (n.real && servidor) fetch(`/api/notas/${encodeURIComponent(n.id)}/vista`, { method:'POST', headers:{ 'X-LadoA':'1' } }).catch(() => {});
 }
 function cerrarNota() {
