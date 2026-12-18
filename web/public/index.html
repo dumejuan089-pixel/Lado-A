@@ -547,6 +547,24 @@ a:hover .mini-f img{transform:scale(1.05)}
   .relacionadas{padding-bottom:50px}
   .relacionadas .cuadro h3{font-size:15px;letter-spacing:-.02em}
 }
+
+/* ---- Celular: Provinciales, Nacionales e Internacionales en carrusel de costado ---- */
+.col-tabs{display:none}
+@media (max-width:760px){
+  .col-tabs{display:flex;gap:3px;margin:0 0 12px;position:sticky;top:calc(var(--alto-mer) + 8px);z-index:5;box-shadow:0 6px 16px -10px rgba(20,20,20,.35);background:var(--papel);border:1px solid var(--linea);border-radius:999px;padding:3px}
+  .col-tabs button{appearance:none;flex:1 1 0;min-width:0;border:0;background:none;border-radius:999px;min-height:36px;padding:0 6px;cursor:pointer;font:600 13px/1 var(--s);color:var(--tx3);white-space:nowrap;transition:background .2s,color .2s}
+  .col-tabs button[aria-selected="true"]{background:var(--tinta);color:#fff}
+  #g-ciudades{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin:0 calc(-1*var(--gut));padding:0 var(--gut) 4px;scroll-padding:0 var(--gut);overscroll-behavior-x:contain}
+  #g-ciudades::-webkit-scrollbar{display:none}
+  #g-ciudades .ciudad{flex:0 0 87%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;margin-bottom:0}
+  #g-ciudades .ciudad header{padding:12px 0 10px}
+  #g-ciudades .ciudad h2{font-size:23px}
+  #g-ciudades .cuadros .cuadro:first-child .corte{width:100%;margin:0}
+  #g-ciudades .cuadros .cuadro:first-child h3{font-size:20px}
+  #g-ciudades .cuadros .cuadro{grid-template-columns:84px 1fr}
+  #g-ciudades .cuadros .cuadro h3{font-size:14.5px}
+}
 </style>
 </head>
 <body class="lado-a">
@@ -600,7 +618,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   <!-- ======================= LADO A ======================= -->
   <div class="cara" id="cara-a">
     <!-- 1. Las tres ciudades, lo primero -->
-    <section class="wrap ciudades-top" id="ciudades" aria-label="Provinciales, Nacionales e Internacionales"><div class="ciudades" id="g-ciudades"></div></section>
+    <section class="wrap ciudades-top" id="ciudades" aria-label="Provinciales, Nacionales e Internacionales"><div class="col-tabs" id="col-tabs" role="tablist" aria-label="Secciones"></div><div class="ciudades" id="g-ciudades"></div></section>
 
     <div class="pub" data-pub-grupo="portada-1"><span class="pub-rot">Publicidad</span><div class="pub-fila dos"><a class="pub-caja" data-pub="portada-1a" href="#"></a><a class="pub-caja" data-pub="portada-1b" href="#"></a></div></div>
 
@@ -887,6 +905,26 @@ document.addEventListener('click', e => {
   [...tmp.children].forEach((el, i) => { el.classList.add('extra'); el.style.animationDelay = (i * 60) + 'ms'; col.querySelector('.cuadros').appendChild(el); });
   const nombre = col.querySelector('h2').textContent; b.outerHTML = botonMas(id, nombre);
 });
+/* En el celular las tres columnas se pasan de costado, como un carrusel, con pestañas arriba */
+let giroListo = false;
+function giratorio() {
+  const pista = $('#g-ciudades'), tabs = $('#col-tabs');
+  const marcar = () => {
+    const cols = [...pista.children]; if (!cols.length) return;
+    const x = pista.scrollLeft, i = cols.reduce((m, c, k) => Math.abs(c.offsetLeft - pista.offsetLeft - x) < Math.abs(cols[m].offsetLeft - pista.offsetLeft - x) ? k : m, 0);
+    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  };
+  if (giroListo) { marcar(); return; }
+  giroListo = true;
+  let t; pista.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(marcar); }, { passive:true });
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button[data-col]'); if (!b) return;
+    const c = document.getElementById(b.dataset.col); if (!c) return;
+    pista.scrollTo({ left:c.offsetLeft - pista.offsetLeft, behavior:'smooth' });
+    const arriba = pista.getBoundingClientRect().top - tabs.offsetHeight - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--alto-mer')) - 24;
+    if (arriba < 0) scrollTo({ top:scrollY + arriba, behavior:'smooth' });   // si estaba más abajo, vuelve al principio de la columna
+  });
+}
 function renderSecciones(A) {
   /* Provinciales, Nacional e Internacional, una al lado de la otra */
   /* Provinciales: todo lo de la provincia, incluidas las notas de Río Grande, Ushuaia y Tolhuin */
@@ -894,6 +932,8 @@ function renderSecciones(A) {
     ['nacional', 'Nacionales', n => /nacional/i.test(n.sec || '') && !/internacional/i.test(n.sec || '')],
     ['internacional', 'Internacionales', n => n.sec === 'Internacional']];
   $('#g-ciudades').innerHTML = COLS.map(([id, nom, f], k) => columna(id, nom, A.filter(f), k)).join('');
+  $('#col-tabs').innerHTML = COLS.map(([id, nom], k) => `<button type="button" role="tab" data-col="${id}" aria-selected="${k === 0}">${esc(nom)}</button>`).join('');
+  giratorio();
 }
 
 /* Mezcladas: todas las noticias al azar, sin secciones, como recortes sobre la mesa de la redacción.
