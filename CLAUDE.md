@@ -37,7 +37,7 @@ Instagram **@ladoa.tdf** · web **https://ladoanoticias.com.ar** · WhatsApp del
   - `web/public/index.html` portada y notas · `web/public/redaccion.html` panel de Redacción · `web/cloudflare/worker.js` servidor.
   - `agenda/armar-pdf.js` + `agenda/ejemplo.json` arman el PDF «Agenda LADO A».
 - Sitio en **Cloudflare Workers**: Worker `ladoanoticias`, cuenta `da5ecb9bd808e34a91d9a36d17aab970`, KV `DATOS` (`d1d954173ae34d218fcb0cfcd29c61e6`).
-  - Claves del KV: `notas` (lista, la más nueva primero), `banners` ({espacio: {img, url, alt}}), `img:<nombre>` (se ven en `/subidas/<nombre>`), `usuarios`.
+  - Claves del KV: `notas` (lista, la más nueva primero), `banners` ({espacio: {img, url, alt, imgCel?}}; `imgCel` = imagen aparte para celular, ≤760 px), `img:<nombre>` (se ven en `/subidas/<nombre>`), `usuarios`.
   - Variables: PUBLIC_URL, REDACCION_RUTA (`red4ccion`), META_GRAPH_VERSION (`v26.0`), SITIO_CERRADO (`no`).
   - Secretos (solo en Cloudflare): SESSION_SECRET, REDACCION_USUARIO, REDACCION_CLAVE, INSTAGRAM_TOKEN, INSTAGRAM_USER_ID, FACEBOOK_PAGE_ID, FACEBOOK_PAGE_TOKEN.
   - Redacción: https://ladoanoticias.com.ar/red4ccion — publica en web, Instagram y Facebook, guarda borradores y programa.
@@ -46,6 +46,9 @@ Instagram **@ladoa.tdf** · web **https://ladoanoticias.com.ar** · WhatsApp del
   - `subir-sitio.py`: deploy del Worker (antes: `node web/scripts/armar-worker.js`). Repone los cron `17 9 * * 1` y `*/5 * * * *` y conserva los secretos.
   - `armar-placas.js`: arma las placas de una nota con el motor real (Playwright + copia local, ver `herramientas/prueba-local/LEEME.md`).
   - `texto-png.js`, `logo-png.js`: banda y logo para videos vintage.
+  - `cargar-token.ps1`: guarda el token de Cloudflare en las variables de entorno del usuario (lo pide oculto y lo prueba). Usa el token «LADO A» (renovado el 18/12/2026).
+  - `cargar-facebook.ps1`: pide el token largo de usuario de Meta (Depurador › «Ampliar token de acceso»), saca el de la página LADO A (ID 1540125052517374, está en un portfolio comercial y no sale en `me/accounts`), verifica que no venza y lo carga como secreto del Worker. Correrlos con `powershell -ExecutionPolicy Bypass -File herramientas\<archivo>.ps1` en una terminal de la app.
+  - En la sesión local de la app (desde el 18/12/2026) se puede manejar Chrome del dueño; login, contraseñas y «Permitir» los hace él.
 
 ## Cómo subir una nota (después del OK del dueño)
 1. Armar `pubs.json` (titulo, bajada, cuerpo para la web, copy, pags) y las placas. Mostrárselas.
@@ -54,6 +57,10 @@ Instagram **@ladoa.tdf** · web **https://ladoanoticias.com.ar** · WhatsApp del
    Borrador: `web:false` + `borrador:{cuando, por}`. Video: `video:"/subidas/<id>-video.mp4"` (menos de 25 MB).
 4. Esperar a que el KV muestre el cambio (hasta 1 minuto). Instagram y Facebook los publica el dueño desde Redacción.
 
+## Publicidad (`publicidad/`)
+- `banner-central/`: banner propio «Publicitá en LADO A» (pantalla + radio + web + redes), cargado el 18/12/2026 en el espacio `central` (compu 1180 × 120, celular 320 × 100). Se edita `banner.html` y se exporta con `bash exportar.sh`. Lleva al WhatsApp de LADO A.
+- Los archivos de la carpeta para vender publicidad (tapa, contratapa con fotos de pantalla, web, radio y redes, tarifario) se hicieron en la sesión en la nube y no están en esta compu.
+
 ## Respaldo (`backup/`)
 - `datos/notas.json`: las 153 notas del sitio al 18/12/2026. `datos/banners.json`. `datos/imagenes.txt`: lista de imágenes y videos.
 - `subidas/`: copia de todas las imágenes y videos (se baja con `python backup/descargar-imagenes.py`; no va a GitHub).
@@ -61,12 +68,9 @@ Instagram **@ladoa.tdf** · web **https://ladoanoticias.com.ar** · WhatsApp del
 - `agenda/tarea-agenda.txt`: instrucciones de la Agenda diaria (la tarea programada se borró a pedido).
 
 ## Pendientes al 18/12/2026
-1. **Facebook**: la página LADO A ya está conectada a Redacción, pero el token cargado no sirve («token no válido»).
-   - Falta: developers.facebook.com › app «Lado A Redacción» › Casos de uso › «Administrar todos los aspectos de tu página» › Personalizar › agregar `pages_manage_posts` y `pages_read_engagement`.
-   - Después, en el Explorador de la API Graph: token con esos permisos + `pages_show_list` → ampliarlo en el depurador → `me/accounts` → `access_token` de LADO A (tipo Page, vence nunca).
-   - Cargarlo en Cloudflare › ladoanoticias › Variables y secretos › `FACEBOOK_PAGE_TOKEN`.
-   - En Redacción cada nota publicada tiene el botón azul «Publicar en Facebook»: el dueño quiere subir las de ayer y hoy.
-2. **Nota de YPF**: en `backup/nota-YPF`, esperando OK.
+1. **Facebook**: RESUELTO el 18/12/2026. Token de página LADO A cargado (no vence), con `pages_manage_posts` y `pages_read_engagement`.
+   - Falta probarlo publicando: en Redacción cada nota publicada tiene el botón azul «Publicar en Facebook». El dueño quiere subir las de ayer y hoy.
+2. **Nota de YPF**: figura en la web desde el 18/12/2026 13:08 (`web:true`). Confirmar con el dueño que la subió él.
 3. **Video La Mendocina** (Río Grande vintage, cumple Matu 2006): listo, con caras tapadas, en `Escritorio\videograbadora Sony\_ladoa\ladoa-la-mendocina.mp4` (84 s, 64 MB). Falta que el dueño lo mire; para Redacción, comprimirlo a menos de 25 MB.
 4. Río Grande vintage ya cargadas como borrador: Suma (foto) y la rotonda/Taikré (video).
 5. Otros: actualizar la nota del Presupuesto cuando vote Diputados · CEPA · notas 30/31 sin foto · Desempleo del 3.er trimestre.

@@ -935,7 +935,7 @@ async function enviarPublicacion(guardar) {
   }
   const envio = {
     instagram:['Instagram', N > 1 ? (historia ? `Subiendo ${N} historias…` : `Subiendo el carrusel de ${N} fotos…`) : 'Enviando…'],
-    facebook:['Facebook', N > 1 ? `Subiendo ${N} fotos…` : 'Enviando…'],
+    facebook:['Facebook', N > 1 ? 'Subiendo la portada con el link a la nota…' : 'Enviando…'],
     web:['Web de LADO A', 'Guardando…']
   };
   const dlg = $('#progreso');

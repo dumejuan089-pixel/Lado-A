@@ -232,12 +232,21 @@ async function nota(req, env, id) {
 /* ---------------------------- API ---------------------------- */
 const MAX_COPY_IG = 2200;               // límite de Instagram y Facebook para el texto de la publicación
 const MAX_COPY = 20000, MAX_CUERPO = 60000;   // en la web el texto puede ser mucho más largo
+/* En Facebook va solo la portada (varias fotos juntas arman un collage que recorta las placas)
+   y el link a la nota completa en la web, antes de los hashtags. */
+function copyFacebook(copy, link) {
+  const partes = String(copy || '').trimEnd().split(/\n{2,}/), renglon = `📲 Nota completa: ${link}`;
+  const ultima = (partes[partes.length - 1] || '').trim();
+  if (partes.length > 1 && /^(#[\p{L}\p{N}_]+\s*)+$/u.test(ultima)) partes.splice(partes.length - 1, 0, renglon);
+  else partes.push(renglon);
+  return partes.filter(p => p.trim()).join('\n\n');
+}
 /* Manda una nota ya guardada a Instagram y Facebook. Devuelve la nota con los resultados. */
 async function difundir(env, req, n, destinos) {
   const redes = estadoMeta(env, req), copy = n.copy || '';
   const urls = (n.placas || [n.placa]).filter(Boolean).map(p => redes.urlPublica + p), M = meta(env, await tokenInstagram(env));
   const largo = copy.length > MAX_COPY_IG ? `El texto tiene ${copy.length} caracteres y Instagram y Facebook aceptan hasta ${MAX_COPY_IG}. Acortá el copy (el texto completo puede ir en la web).` : '';
-  if (destinos.facebook) { try { if (largo) throw new Error(largo); n.facebook = await M.facebook(urls, copy, n.video ? redes.urlPublica + n.video : ''); } catch (e) { n.facebook = { error: e.message }; } }
+  if (destinos.facebook) { try { if (largo) throw new Error(largo); n.facebook = await M.facebook(urls.slice(0, 1), copyFacebook(copy, `${redes.urlPublica}/nota/${n.id}`), n.video ? redes.urlPublica + n.video : ''); } catch (e) { n.facebook = { error: e.message }; } }
   if (destinos.instagram) {
     try { if (largo) throw new Error(largo); n.instagram = n.video ? await M.reel(redes.urlPublica + n.video, copy, urls[0]) : await M.instagram(urls, copy, n.formato === '9:16'); }
     catch (e) { n.instagram = { error: e.message }; }
