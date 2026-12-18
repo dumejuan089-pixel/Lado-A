@@ -387,7 +387,6 @@ a:hover .mini-f img{transform:scale(1.05)}
 /* Espacios para banners. Cada uno tiene un tamaño estándar en compu y otro en celular.
    Si el espacio no tiene banner cargado, muestra "Publicitá acá". */
 .pub{max-width:var(--max);margin:28px auto;padding:0 var(--gut);text-align:center}
-.pub-rot{display:block;font:600 10px/1 var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
 .pub-caja{position:relative;margin:0 auto;width:100%;max-width:var(--w-pc);aspect-ratio:var(--r-pc);background:var(--papel);border:1px dashed var(--linea);display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none;color:var(--tx3)}
 .pub-caja img{width:100%;height:100%;object-fit:cover}
 .pub-caja picture{display:block;width:100%;height:100%}
@@ -402,7 +401,7 @@ a:hover .mini-f img{transform:scale(1.05)}
 .pub-fila.dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pub[data-pub-grupo="lateral"]{--w-pc:300px;--r-pc:300/250;--w-cel:300px;--r-cel:300/250;padding:0;margin:26px 0 0}
 .pub[data-pub-grupo="pie"]{margin:10px auto 40px}
-/* arriba de todo: tres banners chicos, uno al lado del otro */
+/* arriba de todo: dos banners, uno al lado del otro (en el celular, uno abajo del otro) */
 .pub[data-pub-grupo="superior"]{--w-pc:none;--r-pc:3/1;--w-cel:none;--r-cel:3/1;margin:18px auto 6px}
 .pub-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:970px;margin:0 auto}
 /* en cada nota: la columna de banners a la derecha */
@@ -597,7 +596,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   <div class="wrap mast-in">
     <a class="logo" href="#" id="logo" aria-label="LADO A, ir a la portada"></a>
     <p class="lema" id="lema">Noticias de Tierra del Fuego AIAS<span class="cursor" aria-hidden="true"></span></p>
-    <div class="pub" data-pub-grupo="central"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="central" href="#"></a></div>
+    <div class="pub" data-pub-grupo="central"><a class="pub-caja" data-pub="central" href="#"></a></div>
     <div class="lados" role="tablist" aria-label="Elegí el lado">
       <button role="tab" aria-selected="true" data-lado="A"><span class="k">A</span><span>Lado A<small>Noticias</small></span></button>
       <button role="tab" aria-selected="false" data-lado="B"><span class="k">B</span><span>Lado B<small>Historias y opinión</small></span></button>
@@ -613,7 +612,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   <div class="wrap tt-in"><span class="tt-label"><i></i><span>ÚLTIMO MOMENTO</span></span><a class="tt" id="tt" href="#"><span class="h"></span><span class="c"></span><span class="t"></span><span class="cursor" aria-hidden="true"></span></a></div>
 </div>
 
-<div class="pub" data-pub-grupo="superior"><span class="pub-rot">Publicidad</span><div class="pub-fila"><a class="pub-caja" data-pub="superior-1" href="#"></a><a class="pub-caja" data-pub="superior-2" href="#"></a><a class="pub-caja" data-pub="superior-3" href="#"></a></div></div>
+<div class="pub" data-pub-grupo="superior"><div class="pub-fila dos"><a class="pub-caja" data-pub="superior-1" href="#"></a><a class="pub-caja" data-pub="superior-2" href="#"></a></div></div>
 
 <main id="contenido">
   <!-- ======================= LADO A ======================= -->
@@ -621,17 +620,17 @@ a:hover .mini-f img{transform:scale(1.05)}
     <!-- 1. Las tres ciudades, lo primero -->
     <section class="wrap ciudades-top" id="ciudades" aria-label="Provinciales, Nacionales e Internacionales"><div class="col-tabs" id="col-tabs" role="tablist" aria-label="Secciones"></div><div class="ciudades" id="g-ciudades"></div></section>
 
-    <div class="pub" data-pub-grupo="portada-1"><span class="pub-rot">Publicidad</span><div class="pub-fila dos"><a class="pub-caja" data-pub="portada-1a" href="#"></a><a class="pub-caja" data-pub="portada-1b" href="#"></a></div></div>
+    <div class="pub" data-pub-grupo="portada-1"><div class="pub-fila dos"><a class="pub-caja" data-pub="portada-1a" href="#"></a><a class="pub-caja" data-pub="portada-1b" href="#"></a></div></div>
 
     <!-- 2. Las últimas noticias y lo más leído -->
     <section class="wrap bloque" id="ultimas-noticias" aria-labelledby="h-ult">
       <div class="ult-grid">
         <div class="ultimas"><h2 class="sec" id="h-ult">Las últimas noticias</h2><ol id="ultimas"></ol></div>
-        <aside class="top5" aria-labelledby="h-top"><h2 class="sec" id="h-top">Lo más leído</h2><ol id="top5"></ol><div class="pub" data-pub-grupo="lateral"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="lateral" href="#"></a></div></aside>
+        <aside class="top5" aria-labelledby="h-top"><h2 class="sec" id="h-top">Lo más leído</h2><ol id="top5"></ol><div class="pub" data-pub-grupo="lateral"><a class="pub-caja" data-pub="lateral" href="#"></a></div></aside>
       </div>
     </section>
 
-    <div class="pub" data-pub-grupo="portada-2"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="portada-2" href="#"></a></div>
+    <div class="pub" data-pub-grupo="portada-2"><a class="pub-caja" data-pub="portada-2" href="#"></a></div>
 
     <!-- 4. Todas las noticias: por secciones o mezcladas al azar -->
     <section class="wrap bloque" id="noticias" aria-labelledby="h-todas">
@@ -657,7 +656,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   </div>
 </main>
 
-<div class="pub" data-pub-grupo="pie"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="pie" href="#"></a></div>
+<div class="pub" data-pub-grupo="pie"><a class="pub-caja" data-pub="pie" href="#"></a></div>
 
 <footer class="pie">
   <div class="wrap">
@@ -679,7 +678,7 @@ a:hover .mini-f img{transform:scale(1.05)}
   </div>
   <div class="nota-grid">
     <article class="nota" id="nota"></article>
-    <aside class="pub-col" aria-label="Publicidad"><div class="pub" data-pub-grupo="nota-1"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-1" href="#"></a></div><div class="pub alto" data-pub-grupo="nota-2"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-2" href="#"></a></div><div class="pub" data-pub-grupo="nota-3"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-3" href="#"></a></div><div class="pub cuadrado" data-pub-grupo="nota-4"><span class="pub-rot">Publicidad</span><a class="pub-caja" data-pub="nota-4" href="#"></a></div></aside>
+    <aside class="pub-col" aria-label="Publicidad"><div class="pub" data-pub-grupo="nota-1"><a class="pub-caja" data-pub="nota-1" href="#"></a></div><div class="pub alto" data-pub-grupo="nota-2"><a class="pub-caja" data-pub="nota-2" href="#"></a></div><div class="pub" data-pub-grupo="nota-3"><a class="pub-caja" data-pub="nota-3" href="#"></a></div><div class="pub cuadrado" data-pub-grupo="nota-4"><a class="pub-caja" data-pub="nota-4" href="#"></a></div></aside>
   </div>
   <section class="relacionadas" aria-labelledby="h-rel"><h2 class="sec" id="h-rel">Seguí leyendo</h2><div class="g4" id="relacionadas"></div></section>
 </div>
@@ -832,11 +831,11 @@ function item(n) { return `<a class="item" href="${href(n)}"><span class="kicker
 
 /* ============================ Datos ============================ */
 /* ---------- Publicidad: banners cargados en /api/banners ({ espacio: { img, url, alt } }) ---------- */
-const MEDIDAS_PUB = { central:'1180 × 120 · celular 320 × 100', 'superior-1':'300 × 100', 'superior-2':'300 × 100', 'superior-3':'300 × 100', 'portada-1a':'580 × 300', 'portada-1b':'580 × 300', lateral:'300 × 250',
+const MEDIDAS_PUB = { central:'1180 × 120 · celular 320 × 100', 'superior-1':'480 × 160', 'superior-2':'480 × 160', 'portada-1a':'580 × 300', 'portada-1b':'580 × 300', lateral:'300 × 250',
   'portada-2':'970 × 90 · celular 320 × 100', 'nota-1':'300 × 250', 'nota-2':'300 × 600', 'nota-3':'300 × 250', 'nota-4':'300 × 300', pie:'970 × 90 · celular 320 × 100' };
 /* Link a WhatsApp con el mensaje ya escrito, diciendo qué espacio le interesa */
 function waPublicidad(k) {
-  const NOM = { central:'banner principal de arriba', 'superior-1':'banner chico de arriba (1)', 'superior-2':'banner chico de arriba (2)', 'superior-3':'banner chico de arriba (3)',
+  const NOM = { central:'banner principal de arriba', 'superior-1':'banner de arriba (1)', 'superior-2':'banner de arriba (2)',
     'portada-1a':'banner de portada (1)', 'portada-1b':'banner de portada (2)', lateral:'banner de Lo más leído', 'portada-2':'banner del medio de la portada', pie:'banner del pie',
     'nota-1':'banner en las notas (1)', 'nota-2':'banner alto en las notas', 'nota-3':'banner en las notas (3)', 'nota-4':'banner cuadrado en las notas' };
   const txt = k ? `Hola LADO A, quiero publicitar en la web: ${NOM[k] || k} (${MEDIDAS_PUB[k] || ''})` : 'Hola LADO A, quiero publicitar en la web';

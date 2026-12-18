@@ -59,6 +59,9 @@ Instagram **@ladoa.tdf** · web **https://ladoanoticias.com.ar** · WhatsApp del
 
 ## Publicidad (`publicidad/`)
 - `banner-central/`: banner propio «Publicitá en LADO A» (pantalla + radio + web + redes), cargado el 18/12/2026 en el espacio `central` (compu 1180 × 120, celular 320 × 100). Se edita `banner.html` y se exporta con `bash exportar.sh`. Lleva al WhatsApp de LADO A.
+- Fila de arriba (`superior`): desde el 18/12/2026 son **2 banners** de 3:1 (480 × 160; en el celular, uno abajo del otro). `superior-1` = Armarium, `superior-2` = A Punto Car Service.
+- Desde el 18/12/2026 los banners van **sin la palabra «Publicidad»** arriba (lo pidió el dueño).
+- `apunto-car-service/`: banner animado del taller de un amigo del dueño (`banner-apunto.webp`, 8 s). Se arma con `python armar-banner.py`, que usa `foto-taller.webp` y `logo-recortado.png`. Las patentes están difuminadas. Lleva a instagram.com/apuntocarservice.
 - Los archivos de la carpeta para vender publicidad (tapa, contratapa con fotos de pantalla, web, radio y redes, tarifario) se hicieron en la sesión en la nube y no están en esta compu.
 
 ## Respaldo (`backup/`)
